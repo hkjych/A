@@ -4,9 +4,9 @@
 
 - 单来源订阅：每个来源一个 `output/<来源>/clash.yaml`
 - **爬虫订阅 T**：`scripts/scraper.py` 抓 Telegram 频道 + 网页模糊 + 直连订阅，抓到的全部节点清洗后发布到 `output/T/clash.yaml`
-- **AIO 精选**：所有来源合并、去重，只有通过可达性与测速的节点才会留下
-- **AIO 不精选**：所有来源直接去重合并，不做任何测试
-- **sing-box 版**：`output/aio/box.json`，只对 AIO 精选生成（`aio-all` 只发 `clash.yaml`，不转 box.json），由同目录 `clash.yaml` 逐条节点翻出来（只要 `outbounds` + `endpoints`）
+- **A 精选**：所有来源合并、去重，只有通过可达性与测速的节点才会留下
+- **ALL**：所有来源直接去重合并，不做任何测试
+- **sing-box 版**：`output/A/box.json`，只对 A 精选生成（`ALL` 只发 `clash.yaml`，不转 box.json），由同目录 `clash.yaml` 逐条节点翻出来（只要 `outbounds` + `endpoints`）
 
 产物都带 `mihomo -t` 内核门禁，过不了的配置不会发布。
 
@@ -15,13 +15,13 @@
 1. **抓取** `scripts/scraper.py`（爬虫：TG 频道 + 网页模糊 + 直连订阅 → `output/T`；同时抓 yoyapai 文章页）、`scripts/fetch_sources.py`（固定订阅）、`scripts/scrape_page_sources.py`（每日文章页来源）
 2. **清洗** `scripts/sanitize.py`：控制字符、垃圾顶层键、重名、悬空引用、节点名去网址、老字段翻译（`fingerprint`→`client-fingerprint`、REALITY 补 TLS、非法 alpn 丢弃）
 3. **内核门禁** 每个来源单独 `mihomo -t`，通过才替换已发布文件，否则保留上一版
-4. **合并** `scripts/test_nodes.py`：AIO 精选做可达性 + 20MB 测速；AIO 不精选只去重合并
-5. **转 sing-box** `scripts/clash_to_singbox.py --nodes-only`：把 AIO 的 `clash.yaml` 翻成同目录 `box.json`，`sing-box check` 过关才替换
+4. **合并** `scripts/test_nodes.py`：A 精选做可达性 + 20MB 测速；ALL 只去重合并
+5. **转 sing-box** `scripts/clash_to_singbox.py --nodes-only`：把 A 的 `clash.yaml` 翻成同目录 `box.json`，`sing-box check` 过关才替换
 
 
 ## 分组结构
 
-AIO 精选是「总模式 + 七个出口」，AIO 不精选少两个测速分组（高速/优质），其余一致。
+A 精选是「总模式 + 七个出口」，ALL 少两个测速分组（高速/优质），其余一致。
 
 | 分组 | 类型 | 说明 |
 |------|------|------|
@@ -80,7 +80,7 @@ rules:
 
 ## sing-box 版（box.json）
 
-`output/aio/` 里的 `clash.yaml` 会翻成同目录的 `box.json`（`output/aio-all/` 只发 `clash.yaml`，不转）：
+`output/A/` 里的 `clash.yaml` 会翻成同目录的 `box.json`（`output/ALL/` 只发 `clash.yaml`，不转）：
 文件只有 `outbounds` 和 `endpoints` 两层，`proxies` 里每条节点一个出站，`tag` 沿用节点名，
 wireguard 节点落在 `endpoints`。
 
@@ -121,9 +121,9 @@ output/
   <来源>/clash.yaml        # 单来源订阅（清洗 + 门禁通过后才更新）
   T/clash.yaml             # 爬虫抓到的全部节点（TG 频道 + 网页模糊 + 直连订阅）
   T/collected_nodes.txt    # 爬虫历史节点池（不入库）
-  aio/clash.yaml           # AIO 精选（可达性 + 测速过滤）
-  aio/box.json             # 上面那份的 sing-box 节点清单
-  aio-all/clash.yaml       # AIO 不精选（直接合并全部来源；不转 box.json）
+  A/clash.yaml             # A 精选（可达性 + 测速过滤）
+  A/box.json               # 上面那份的 sing-box 节点清单
+  ALL/clash.yaml           # ALL（直接合并全部来源；不转 box.json）
 scripts/
   sources.py               # 来源清单 + GitHub 镜像支持
   scraper.py               # 爬虫（TG 频道 + 网页模糊 + 直连订阅 → output/T）+ yoyapai 文章
@@ -134,7 +134,7 @@ scripts/
   uri_to_clash.py          # ss/vmess/vless/trojan/hysteria2/tuic → Clash proxies
   audit_ports.py           # 端口审计（1..65535）：clash.yaml / box.json 门禁
   sanitize.py              # 清洗 + 名称唯一性 + 字段规范化 + 内核门禁
-  test_nodes.py            # 合并 / 测速 / 生成 AIO（支持 --merge-only、--no-delay）
+  test_nodes.py            # 合并 / 测速 / 生成 A（支持 --merge-only、--no-delay）
   list_inputs.py           # 列出可参与合并的已发布订阅（跳过已下线目录）
   check_sources.py         # 校验 output/ 与来源清单一致
   ensure_speedtest_asset.sh# 确保 release:test 的 20MB 测速文件存在
@@ -158,7 +158,7 @@ Actions → 定时抓取清洗节点 → Run workflow：
 | `test_latency` | true | false = 跳过延迟测试 |
 | `test_bandwidth` | true | false = 跳过 20MB 测速 |
 
-两个都设 false 时，AIO 精选退化为「直接合并」（与不精选相同）。
+两个都设 false 时，A 精选退化为「直接合并」（与不精选相同）。
 
 ## 本地运行
 
@@ -175,12 +175,12 @@ for f in output/*/clash.raw.yaml; do
   python scripts/sanitize.py "$f" "output/$src/clash.yaml" --source "$src" --gate \
     --mihomo "$MIHOMO_BIN" --mihomo-dir "$MIHOMO_DIR"
 done
-python scripts/test_nodes.py $(python scripts/list_inputs.py) -o output/aio/clash.yaml
-python scripts/test_nodes.py $(python scripts/list_inputs.py) -o output/aio-all/clash.yaml --merge-only
+python scripts/test_nodes.py $(python scripts/list_inputs.py) -o output/A/clash.yaml
+python scripts/test_nodes.py $(python scripts/list_inputs.py) -o output/ALL/clash.yaml --merge-only
 
 # 生成 sing-box 节点清单（有内核时顺便校验）
 bash scripts/install_singbox.sh
-python scripts/clash_to_singbox.py output/aio/clash.yaml -o output/aio/box.json --nodes-only
+python scripts/clash_to_singbox.py output/A/clash.yaml -o output/A/box.json --nodes-only
 ```
 
 ## 说明

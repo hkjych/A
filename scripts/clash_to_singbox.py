@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""把 AIO 的 clash.yaml 转成 sing-box 的 box.json（放在同目录）。
+"""把 A 的 clash.yaml 转成 sing-box 的 box.json（放在同目录）。
 
 只做「协议/分组/规则」的等价翻译，不做测速、不改节点名：
 
@@ -12,10 +12,10 @@
   sing-box 1.14 已去掉内置 geoip 规则，改用远程 geoip-cn 规则集。
 
 用法：
-  python scripts/clash_to_singbox.py output/aio/clash.yaml -o output/aio/box.json --nodes-only
+  python scripts/clash_to_singbox.py output/A/clash.yaml -o output/A/box.json --nodes-only
       只出节点列表：{"outbounds": [...], "endpoints": []}，tag 沿用节点名，
       tag 放在每个出站的第一位；wireguard 进 endpoints。发布用这个。
-  python scripts/clash_to_singbox.py output/aio/clash.yaml   # 默认同名 box.json
+  python scripts/clash_to_singbox.py output/A/clash.yaml   # 默认同名 box.json
       完整可运行配置（log/dns/inbounds/route/分组），自己跑 sing-box 用这个。
 """
 

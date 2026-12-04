@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""用 Clash.Meta (mihomo) 内核测试节点可达性与下载速度,合并生成 AIO 精选订阅。
+"""用 Clash.Meta (mihomo) 内核测试节点可达性与下载速度,合并生成 A 精选订阅。
 
 用法:
-  python scripts/test_nodes.py <cleaned1.yaml> [<cleaned2.yaml> ...] -o output/aio/clash.yaml
+  python scripts/test_nodes.py <cleaned1.yaml> [<cleaned2.yaml> ...] -o output/A/clash.yaml
 
 流程:
   1. 合并各来源清洗后的节点(按完整配置去重,忽略节点名);
@@ -14,7 +14,7 @@
      并发下载 20MB 测试文件,实测每个节点的 MB/s;
   5. 汇总:节点名统一加 "[x.xMB/s]" 标注,按 高速 -> 延迟 排序,生成
      "⚡ 高速节点(>阈值)" 独立分组 + 节点选择 + 自动选择;
-  6. 注入说明节点,写出 AIO 精选订阅。
+  6. 注入说明节点,写出 A 精选订阅。
 
 mihomo 二进制:环境变量 MIHOMO_BIN,否则自动探测 /usr/local/bin/mihomo、/tmp/mihomo、PATH。
 """
@@ -304,7 +304,7 @@ def node_country(proxy):
 
 REPO_SLUG = "hkjych/Z"      # 说明节点里只写 owner/repo,不带网址
 
-# AIO 节点名标注:重新生成时可重复运行(先剥掉旧标注)
+# A 节点名标注:重新生成时可重复运行(先剥掉旧标注)
 ANNOTATION_RE = None
 
 
@@ -601,7 +601,7 @@ def load_inputs(inputs):
             if missing_required_fields(p) or invalid_port(p):
                 dropped_invalid += 1
                 continue
-            # 上游 AIO节点名带本项目的
+            # 上游 A 节点名带本项目的
             # "[12.3MB/s] / [测速失败] / [未测速]" 标注。它和原始来源里的同名节点
             # (例如 🇮🇹IT意大利丨yoyapai.com)会在 annotate() 里被 strip_annotation()
             # 剥成同一个名字,再被贴上同样的标签,最终生成两条完全同名的 proxy,
@@ -654,22 +654,22 @@ def dedupe_names(proxies):
     return out
 
 
-def write_aio(aio, path):
-    """原子写出 AIO(先写 .tmp 再替换),避免半截文件被客户端读到。"""
+def write_a(a, path):
+    """原子写出 A(先写 .tmp 再替换),避免半截文件被客户端读到。"""
     import yaml
 
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
-        yaml.dump(aio, f, Dumper=SafeDumper, allow_unicode=True,
+        yaml.dump(a, f, Dumper=SafeDumper, allow_unicode=True,
                   default_flow_style=False, sort_keys=False)
     os.replace(tmp, path)
 
 
 def build_merge_only(proxies, n_inputs, src_of_name, net_label=""):
-    """不测延迟/带宽,直接把各来源节点合并成 AIO(仅去重、名唯一、分组)。
+    """不测延迟/带宽,直接把各来源节点合并成 A(仅去重、名唯一、分组)。
 
-    与 build_aio 的区别:不过滤任何节点、节点名不加 [x.xMB/s] 标注;
+    与 build_a 的区别:不过滤任何节点、节点名不加 [x.xMB/s] 标注;
     分组与精选版完全一致(手动/自动/延迟最低/故障转移/负载均衡)。
     """
     annotated = dedupe_names([dict(p, name=strip_annotation(p["name"])) for p in proxies])
@@ -750,7 +750,7 @@ def build_groups(names, fast_names=None, quality_names=None):
     return [master] + picks
 
 
-def build_aio(good, speeds, tested, threshold, n_inputs, speed_label, speed_enabled,
+def build_a(good, speeds, tested, threshold, n_inputs, speed_label, speed_enabled,
               src_of_name, quality_min_speed, quality_max_delay, target_summary="",
               tested_names=None, net_label="", delay_tested=True):
     tested_names = tested_names or set()
@@ -860,9 +860,9 @@ def run_speed_batch(mihomo, batch, speed_urls, args, ports, weights=None):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="mihomo 内核节点可达性 + 下载测速 + AIO 合并")
+    ap = argparse.ArgumentParser(description="mihomo 内核节点可达性 + 下载测速 + A 合并")
     ap.add_argument("inputs", nargs="+", help="清洗后的各来源 clash.yaml")
-    ap.add_argument("-o", "--output", required=True, help="输出 AIO clash.yaml")
+    ap.add_argument("-o", "--output", required=True, help="输出 A clash.yaml")
     ap.add_argument("--mihomo", default=None, help="mihomo 内核路径(默认 MIHOMO_BIN 或自动探测)")
     ap.add_argument("--concurrency", type=int, default=96, help="可达性(延迟)测试并发")
     ap.add_argument("--timeout-ms", type=int, default=4500, help="单节点延迟测试超时")
@@ -871,7 +871,7 @@ def main():
     ap.add_argument("--no-delay", action="store_true",
                     help="跳过延迟/可达性测试(所有节点视为可用)")
     ap.add_argument("--merge-only", action="store_true",
-                    help="直接合并模式:不测延迟/带宽,只去重合并生成 AIO(不精选)")
+                    help="直接合并模式:不测延迟/带宽,只去重合并生成 A(不精选)")
     ap.add_argument("--speed-url", default=os.environ.get("SPEED_TEST_URL", ""),
                     help="测速文件 URL(逗号分隔可多个,默认 20MB Cloudflare 文件)")
     ap.add_argument("--speed-concurrency", type=int, default=96, help="测速并发(同时下载的节点数)")
@@ -922,10 +922,10 @@ def main():
 
     if args.merge_only:
         print("[1.5/5] 直接合并模式: 跳过延迟与测速,只做去重/改名/分组")
-        aio, src_stat = build_merge_only(proxies, len(args.inputs), src_of_name, args.net_label)
-        write_aio(aio, args.output)
-        print(f"[5/5] AIO 已写入 {args.output}: {len(proxies)} 个节点"
-              f"({len(aio['proxy-groups'])} 个分组),耗时 {time.monotonic()-t_start:.0f}s")
+        a, src_stat = build_merge_only(proxies, len(args.inputs), src_of_name, args.net_label)
+        write_a(a, args.output)
+        print(f"[5/5] A 已写入 {args.output}: {len(proxies)} 个节点"
+              f"({len(a['proxy-groups'])} 个分组),耗时 {time.monotonic()-t_start:.0f}s")
         for label, n in src_stat.items():
             print(f"        📦 {label}: {n} 个节点")
         return
@@ -967,7 +967,7 @@ def main():
                               f"({time.monotonic()-t_start:.0f}s)", flush=True)
             print(f"        可达节点: {len(ok)}/{total}")
             if not ok:
-                raise SystemExit("[FAIL] 全部节点不可达,不生成 AIO")
+                raise SystemExit("[FAIL] 全部节点不可达,不生成 A")
 
     # 3) 测速
     by_name = {p["name"]: p for p in proxies}
@@ -1024,22 +1024,22 @@ def main():
 
     # 4) 排序 / 分组 / 标注(延时用测速前复测的新鲜值)
     good = [(by_name[n], delays[n]) for n in ok]
-    aio, n_fast, n_quality, src_stat = build_aio(
+    a, n_fast, n_quality, src_stat = build_a(
         good, speeds, total, args.fast_threshold, len(args.inputs),
         speed_label, speed_enabled, src_of_name,
         args.quality_min_speed, args.quality_max_delay, target_summary,
         tested_names=speed_tested, net_label=args.net_label,
         delay_tested=not args.no_delay,
     )
-    print(f"[4/5] 生成 AIO: 全部精选 {len(good)} 个,"
+    print(f"[4/5] 生成 A: 全部精选 {len(good)} 个,"
           f"高速(>{args.fast_threshold:g}MB/s) {n_fast} 个,优质 {n_quality} 个")
     for label, n in src_stat.items():
         print(f"        📦 {label}: {n} 个精选节点")
 
     # 5) 写出
-    write_aio(aio, args.output)
-    n_groups = len(aio["proxy-groups"])
-    print(f"[5/5] AIO 已写入 {args.output}: {len(good)} 个可用节点"
+    write_a(a, args.output)
+    n_groups = len(a["proxy-groups"])
+    print(f"[5/5] A 已写入 {args.output}: {len(good)} 个可用节点"
           f"(高速 {n_fast} 个 / 优质 {n_quality} 个 / {n_groups} 个分组),"
           f"耗时 {time.monotonic()-t_start:.0f}s")
 

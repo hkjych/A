@@ -19,7 +19,7 @@ on:
         description: 是否测带宽(20MB 测速,false=跳过测速)
         type: boolean
         default: true
-      # 两个都选 false 时:AIO 直接合并(不测延迟/带宽)
+      # 两个都选 false 时:A 直接合并(不测延迟/带宽)
 
 # 同一时间只跑一轮,避免两次运行互相 push 冲突
 concurrency:
@@ -175,26 +175,26 @@ jobs:
       - name: 来源清单一致性检查
         run: python scripts/check_sources.py
 
-      - name: 可达性 + 测速 + 生成 AIO
+      - name: 可达性 + 测速 + 生成 A
         run: |
           INPUTS=$(python scripts/list_inputs.py)
           echo "输入: $INPUTS"
           if [ -z "$INPUTS" ]; then
             echo "::error::没有可用的来源文件"; exit 1
           fi
-          # 手动触发时可以关掉延迟/带宽测试;两个都关 = 直接合并(AIO 不精选走另一步)
+          # 手动触发时可以关掉延迟/带宽测试;两个都关 = 直接合并(ALL 走另一步)
           TEST_LATENCY="${{ inputs.test_latency }}"
           TEST_BANDWIDTH="${{ inputs.test_bandwidth }}"
           FLAGS=""
           if [ "$TEST_LATENCY" = "false" ] && [ "$TEST_BANDWIDTH" = "false" ]; then
             FLAGS="--merge-only"
-            echo "手动参数: 不测延迟/带宽 -> AIO 直接合并"
+            echo "手动参数: 不测延迟/带宽 -> A 直接合并"
           else
             if [ "$TEST_LATENCY" = "false" ]; then FLAGS="$FLAGS --no-delay"; fi
             if [ "$TEST_BANDWIDTH" = "false" ]; then FLAGS="$FLAGS --no-speed"; fi
             echo "手动参数: test_latency=${TEST_LATENCY:-true} test_bandwidth=${TEST_BANDWIDTH:-true}"
           fi
-          python scripts/test_nodes.py $INPUTS -o output/aio/clash.yaml $FLAGS \
+          python scripts/test_nodes.py $INPUTS -o output/A/clash.yaml $FLAGS \
             --mihomo "$MIHOMO_BIN" \
             --concurrency 128 \
             --timeout-ms 4500 \
@@ -204,30 +204,30 @@ jobs:
             --speed-latency-timeout 3 \
             --fast-threshold 2.0 \
             --speed-bytes 20000000 \
-            || echo "::warning::AIO 生成失败（节点测试异常），保留上一版"
+            || echo "::warning::A 生成失败（节点测试异常），保留上一版"
 
       # 不精选版:不做延迟/带宽测试,把所有来源节点直接去重合并
-      - name: 生成 AIO 不精选（直接合并）
+      - name: 生成 ALL（直接合并）
         run: |
           INPUTS=$(python scripts/list_inputs.py)
           echo "输入: $INPUTS"
           if [ -z "$INPUTS" ]; then
             echo "::error::没有可用的来源文件"; exit 1
           fi
-          python scripts/test_nodes.py $INPUTS -o output/aio-all/clash.yaml --merge-only \
-            || echo "::warning::AIO 不精选生成失败，保留上一版"
+          python scripts/test_nodes.py $INPUTS -o output/ALL/clash.yaml --merge-only \
+            || echo "::warning::ALL 生成失败，保留上一版"
 
-      - name: 校验 AIO（精选 + 不精选）
+      - name: 校验 A / ALL
         run: |
           if [ "${MIHOMO_GATE:-0}" = "1" ]; then
-            for f in output/aio/clash.yaml output/aio-all/clash.yaml; do
+            for f in output/A/clash.yaml output/ALL/clash.yaml; do
               [ -f "$f" ] || { echo "::warning::$f 不存在，跳过"; continue; }
               "$MIHOMO_BIN" -t -d "$MIHOMO_DIR" -f "$f" \
                 && echo "[OK] $f 内核校验通过" \
                 || { echo "::error::$f 未通过内核校验"; exit 1; }
             done
           else
-            echo "::warning::跳过 AIO 内核校验（地理库不可用）"
+            echo "::warning::跳过 A / ALL 内核校验（地理库不可用）"
           fi
 
       # 端口必须是 1..65535:sing-box 的 server_port 是 uint16,
@@ -235,7 +235,7 @@ jobs:
       - name: 端口审计（sing-box uint16 门禁）
         run: |
           set -euo pipefail
-          for f in output/aio/clash.yaml; do
+          for f in output/A/clash.yaml; do
             if [ ! -f "$f" ]; then
               echo "::warning::$f 不存在，跳过端口审计"
               continue
@@ -243,8 +243,8 @@ jobs:
             python scripts/audit_ports.py --strict "$f"
           done
 
-      # 只把 AIO 精选翻成 sing-box 的 box.json（精简格式：只有 outbounds +
-      # endpoints，tag 沿用节点名）。aio-all 只发 clash.yaml，不做转换。
+      # 只把 A 精选翻成 sing-box 的 box.json（精简格式：只有 outbounds +
+      # endpoints，tag 沿用节点名）。ALL 只发 clash.yaml，不做转换。
       # 逐份过两道门:
       #   1) 端口审计（uint16 越界/非数字）
       #   2) sing-box check
@@ -255,7 +255,7 @@ jobs:
           set -uo pipefail
           converted=0
           failed=0
-          for src in output/aio/clash.yaml; do
+          for src in output/A/clash.yaml; do
             if [ ! -f "$src" ]; then
               echo "::warning::$src 不存在，跳过"
               continue
@@ -302,10 +302,10 @@ jobs:
           import yaml
 
           def _order(path):
-              # sing-box 清单：aio → aio-all → hkjychY，其余按名字
-              pri = {"output/aio/clash.yaml": 0, "output/aio-all/clash.yaml": 1,
+              # sing-box 清单：A → ALL → hkjychY，其余按名字
+              pri = {"output/A/clash.yaml": 0, "output/ALL/clash.yaml": 1,
                      "output/hkjychY/clash.yaml": 2,
-                     "output/aio/box.json": 0}
+                     "output/A/box.json": 0}
               return (pri.get(path, 9), path)
 
           print("## 本轮产物\n")
@@ -318,8 +318,8 @@ jobs:
                   rows_c.append((f, len(d.get("proxies") or []), os.path.getsize(f) / 1024 / 1024))
               except Exception as e:
                   bad_c.append((f, str(e)))
-          # aio 置顶，其余（含 aio-all / hkjychY）按节点数从多到少
-          rows_c.sort(key=lambda t: (0, 0, "") if t[0] == "output/aio/clash.yaml" else (1, -t[1], t[0]))
+          # A 置顶，其余（含 ALL / hkjychY）按节点数从多到少
+          rows_c.sort(key=lambda t: (0, 0, "") if t[0] == "output/A/clash.yaml" else (1, -t[1], t[0]))
           for f, n, size in rows_c:
               print(f"| `{f}` | {n} | {size:.2f} MB |")
           for f, err in bad_c:
@@ -411,8 +411,8 @@ jobs:
 
           # 只报这三份产物的节点数与大小，其它不推
           wanted = [
-              "output/aio/clash.yaml",
-              "output/aio-all/clash.yaml",
+              "output/A/clash.yaml",
+              "output/ALL/clash.yaml",
               "output/T/clash.yaml",
           ]
           rows = []
@@ -432,11 +432,11 @@ jobs:
                   rows.append(f"<code>{name}</code> {size:.2f} MB")
               else:
                   rows.append(f"<code>{name}</code> {count} 个 · {size:.2f} MB")
-              if name == "aio":
-                  # aio 的 sing-box 清单紧跟在 aio 那行后面
-                  boxf = "output/aio/box.json"
+              if name == "A":
+                  # A 的 sing-box 清单紧跟在 A 那行后面
+                  boxf = "output/A/box.json"
                   if not os.path.exists(boxf):
-                      rows.append("<code>aio-box</code> 未生成")
+                      rows.append("<code>A-box</code> 未生成")
                   else:
                       bsize = os.path.getsize(boxf) / 1024 / 1024
                       bcount = None
@@ -447,9 +447,9 @@ jobs:
                       except Exception:
                           bcount = None
                       if bcount is None:
-                          rows.append(f"<code>aio-box</code> {bsize:.2f} MB")
+                          rows.append(f"<code>A-box</code> {bsize:.2f} MB")
                       else:
-                          rows.append(f"<code>aio-box</code> {bcount} 个 · {bsize:.2f} MB")
+                          rows.append(f"<code>A-box</code> {bcount} 个 · {bsize:.2f} MB")
 
           # 任务开始时间与运行消耗时间
           # JOB_STARTED_AT 来自第一步的 date -u（不含排队）；

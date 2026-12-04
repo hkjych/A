@@ -46,7 +46,7 @@ _KEEP_RAW_KEYS = {"Host", "serviceName", "server",
                   "password", "uuid", "auth", "psk", "obfs-password", "secret"}
 
 # mihomo 强校验的必填字段:缺一个整份配置就加载失败("proxy N: '' has unset fields:
-# cipher, password"),一个坏节点能把 3 万多个节点的 AIO 直接拖死。这类节点本身也
+# cipher, password"),一个坏节点能把 3 万多个节点的 A 直接拖死。这类节点本身也
 # 连不上,清洗阶段就丢掉。
 REQUIRED_FIELDS = {
     "ss": ("cipher", "password"),

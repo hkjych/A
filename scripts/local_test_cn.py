@@ -6,13 +6,13 @@
      yoyapai 直连);抓取失败/无需要的来源自动跳过;
   2. 清洗:控制字符/重名/悬空引用修复(可选 mihomo -t 门禁);
   3. 实测:用 mihomo 内核在本机(国内网络)测可达性 + 20MB 文件测速,
-     生成一份"国内视角"的 AIO 订阅(节点名带 [x.xMB/s] 标注)。
+     生成一份"国内视角"的 A 订阅(节点名带 [x.xMB/s] 标注)。
 
 注意:
   * ghproxy 只用于"抓节点文件",节点测速始终直连真实测试文件
     (本仓库 release:test 的 speedtest-20mb.bin + Cloudflare),否则测到的是镜像速度;
-  * 默认输出 output/aio/clash-cn.yaml(已 gitignore,不会提交到仓库),
-    这是本机网络下的产物,不替代线上发布的 AIO。
+  * 默认输出 output/A/clash-cn.yaml(已 gitignore,不会提交到仓库),
+    这是本机网络下的产物,不替代线上发布的 A。
 
 常用:
   python scripts/local_test_cn.py                       # 全流程(推荐)
@@ -36,7 +36,7 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GH_PROXY = "https://ghproxy.net"
-DEFAULT_OUTPUT = os.path.join("output", "aio", "clash-cn.yaml")
+DEFAULT_OUTPUT = os.path.join("output", "A", "clash-cn.yaml")
 NET_LABEL = "国内本地网络"
 
 # 国内模式(--cn-speed)的测速目标:国内镜像大文件 + Cloudflare。
@@ -91,7 +91,7 @@ def ensure_mihomo(env):
 
 def main():
     ap = argparse.ArgumentParser(
-        description="国内本地测试:抓取(ghproxy) -> 清洗 -> 本机实测 -> 生成国内可用 AIO")
+        description="国内本地测试:抓取(ghproxy) -> 清洗 -> 本机实测 -> 生成国内可用 A")
     ap.add_argument("--no-fetch", action="store_true", help="跳过抓取,直接用现有 output/*/clash.yaml")
     ap.add_argument("--input", nargs="*", default=None, help="直接指定要测的订阅文件(跳过抓取)")
     ap.add_argument("--gate", action="store_true", help="清洗时额外用 mihomo -t 校验")
@@ -176,7 +176,7 @@ def main():
     if inputs is None:
         inputs = sorted(
             p for p in glob.glob(os.path.join(ROOT, "output", "*", "clash.yaml"))
-            if os.path.basename(os.path.dirname(p)) not in ("aio", "aio-all")
+            if os.path.basename(os.path.dirname(p)) not in ("A", "ALL")
         )
     inputs = [p for p in inputs if os.path.isfile(p)]
     if not inputs:
@@ -208,7 +208,7 @@ def main():
         cmd += ["--speed-url", ",".join(CN_SPEED_URLS)]
         print(f"  [INFO] 国内模式测速文件: {CN_SPEED_URLS}")
     if run(cmd, env) != 0:
-        raise SystemExit("[FAIL] AIO 生成失败,请查看上面的日志")
+        raise SystemExit("[FAIL] A 生成失败,请查看上面的日志")
 
     # ---------- 汇总 ----------
     out_path = args.output if os.path.isabs(args.output) else os.path.join(ROOT, args.output)

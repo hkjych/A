@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """校验 output/ 目录与 sources.py 来源清单一致,防止再出现"孤儿来源目录"。
 
-  * output/<name>/ 必须能在 SOURCES 里找到(只有 output/aio、output/aio-all 例外);
+  * output/<name>/ 必须能在 SOURCES 里找到(只有 output/A、output/ALL 例外);
   * 已下线来源(RETIRED)保留旧目录不删,只告警,不影响构建;
   * 每个来源都应有已发布的 clash.yaml,缺失只告警(v1 可自动重建)。
 
@@ -13,7 +13,7 @@ import sys
 
 from sources import SOURCES
 
-ALLOWED_EXTRA = {"aio", "aio-all"}
+ALLOWED_EXTRA = {"A", "ALL"}
 # 已下线/改名的来源:目录里还留着上一版 clash.yaml(老订阅链接仍可用),但不再抓取。
 # 想彻底清掉就 git rm 掉目录,再把名字从这里删掉。
 RETIRED = {"GA", "GB", "GC", "GD", "GE", "GF", "shaoyouvip", "anzm"}
