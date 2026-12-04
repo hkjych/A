@@ -44,6 +44,29 @@ from sources import SOURCES
 _KEEP_RAW_KEYS = {"Host", "serviceName", "server",
                   "password", "uuid", "auth", "psk", "obfs-password", "secret"}
 
+# mihomo 强校验的必填字段:缺一个整份配置就加载失败("proxy N: '' has unset fields:
+# cipher, password"),一个坏节点能把 3 万多个节点的 AIO 直接拖死。这类节点本身也
+# 连不上,清洗阶段就丢掉。
+REQUIRED_FIELDS = {
+    "ss": ("cipher", "password"),
+    "ssr": ("cipher", "password"),
+    "vmess": ("uuid",),
+    "vless": ("uuid",),
+    "trojan": ("password",),
+    "tuic": ("uuid", "password"),
+}
+
+
+def missing_required_fields(proxy):
+    """返回节点缺失的必填字段列表(空列表=通过)。"""
+    if not isinstance(proxy, dict):
+        return ["not-a-mapping"]
+    need = REQUIRED_FIELDS.get(str(proxy.get("type", "")).strip().lower())
+    if not need:
+        return []
+    return [k for k in need if not str(proxy.get(k, "") or "").strip()]
+
+
 REPO = "https://github.com/hkjych/A"
 AUTHOR = "github"             # 上游作者
 REPO_SLUG = "hkjych/A"          # 说明节点里只写 owner/repo,不带网址
@@ -951,6 +974,11 @@ def clean_yaml(src, dst, source, gate=False, mihomo_bin=None, mihomo_dir=None):
             bad = [k for k, v in p.items() if isinstance(v, str) and find_bad_codepoints(v)]
             if bad:
                 dropped_nodes.append((p.get("name", "?"), bad))
+                continue
+            # 必填字段缺失(ss 少 cipher/password 等):内核拒绝加载整份配置
+            missing = missing_required_fields(p)
+            if missing:
+                dropped_nodes.append((p.get("name", "?"), ["missing " + "/".join(missing)]))
                 continue
             # hysteria2 配了 obfs 却没有 obfs-password:mihomo 报 "missing obfs password"
             # 拒绝加载整份配置,而这种节点本身也连不上,直接丢弃

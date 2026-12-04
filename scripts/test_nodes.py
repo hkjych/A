@@ -37,7 +37,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from functools import lru_cache
 
-from sanitize import SafeDumper, clean_label, clean_proxy_name
+from sanitize import SafeDumper, clean_label, clean_proxy_name, missing_required_fields
 from sources import SOURCES
 
 TEST_URL = "https://www.gstatic.com/generate_204"
@@ -584,6 +584,7 @@ def load_inputs(inputs):
     import yaml
 
     merged, seen_cfg, per_source, dup_names, src_of_name = {}, set(), {}, 0, {}
+    dropped_invalid = 0
     for inp in inputs:
         src = os.path.basename(os.path.dirname(os.path.abspath(inp)))
         with open(inp, encoding="utf-8") as f:
@@ -593,6 +594,11 @@ def load_inputs(inputs):
             if not isinstance(p, dict) or not p.get("name") or not p.get("server"):
                 continue
             if str(p["name"]).startswith("说明-"):
+                continue
+            # 兜底:必填字段不全的节点会让 mihomo 拒绝加载整份待测配置,
+            # 这里再拦一次(正常应在 sanitize.py 就被丢掉)
+            if missing_required_fields(p):
+                dropped_invalid += 1
                 continue
             # 上游 AIO节点名带本项目的
             # "[12.3MB/s] / [测速失败] / [未测速]" 标注。它和原始来源里的同名节点
@@ -621,6 +627,8 @@ def load_inputs(inputs):
             src_of_name[name] = src
             n += 1
         per_source[inp] = n
+    if dropped_invalid:
+        print(f"      跳过字段不全的节点 {dropped_invalid} 个(ss 缺 cipher/password 等)")
     return list(merged.values()), per_source, dup_names, src_of_name
 
 
