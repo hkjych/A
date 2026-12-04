@@ -48,7 +48,7 @@ TEST_URL = "https://www.gstatic.com/generate_204"
 #   2. Cloudflare 20MB 下载端点
 # 两个文件都测,按权重(CF 0.6 / release 0.4)加权平均作为节点最终速度。
 RELEASE_SPEED_URL = (
-    "https://github.com/hkjych/Z/releases/download/test/speedtest-20mb.bin"
+    "https://github.com/hkjych/A/releases/download/test/speedtest-20mb.bin"
 )
 SPEED_BYTES = 20_000_000
 
@@ -81,7 +81,7 @@ GROUP_TYPES = {
     "Pass", "ShadowTLS", "Reject", "Direct",
 }
 SKIP_NAMES = {"GLOBAL", "DIRECT", "REJECT", "PASS"}
-REPO = "https://github.com/hkjych/Z"
+REPO = "https://github.com/hkjych/A"
 AUTHOR = ""          # 上游作者,写进 说明-作者
 # ---- 按国家编排:从名字里认出国家/地区,排序时聚在一起 -------------------
 # 顺序按国内用户常用程度排;不在表里的国家排在最后,再按名字排。
@@ -302,7 +302,7 @@ def node_country(proxy):
     return code or country_of(proxy.get("name", ""))
 
 
-REPO_SLUG = "hkjych/Z"      # 说明节点里只写 owner/repo,不带网址
+REPO_SLUG = "hkjych/A"      # 说明节点里只写 owner/repo,不带网址
 
 # A 节点名标注:重新生成时可重复运行(先剥掉旧标注)
 ANNOTATION_RE = None
