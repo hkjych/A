@@ -34,7 +34,7 @@ env:
 jobs:
   scrape:
     runs-on: ubuntu-26.04
-    timeout-minutes: 50
+    timeout-minutes: 90
     permissions:
       contents: write
     steps:
