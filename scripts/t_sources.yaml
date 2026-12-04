@@ -1,4 +1,3 @@
-# 爬虫种子来源（从 hkjych/Y 的 config.yaml 同步，2026-12-04）
 # tgchannel: Telegram 频道，自动转成 https://t.me/s/<频道> 抓
 # subscribe: 直连订阅（固定地址，直接下载）
 # web_pages: 网页模糊抓取（从页面里找订阅链接与节点分享链接）
