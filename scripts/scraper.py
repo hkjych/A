@@ -476,7 +476,7 @@ def crawl(seeds_path, only="", limit=0, max_nodes=0, dry_run=False):
     limit_bytes = max(1, limit_mb) * 1024 * 1024
     min_nodes = int(qc.get("min_nodes", 3))
     quality = bool(qc.get("enable_quality_check", True))
-    max_candidates = int(limits.get("max_candidates", 800))
+    max_candidates = int(limits.get("max_candidates", 0))  # 0 = 不限
     max_output = max_nodes or int(limits.get("max_output_nodes", 0))  # 0 = 不限
     max_pool = int(limits.get("max_pool_nodes", 10000))
     max_fail_log = int(limits.get("max_failures_logged", 2000))
@@ -542,7 +542,7 @@ def crawl(seeds_path, only="", limit=0, max_nodes=0, dry_run=False):
         candidates.extend(subscribe)
 
     candidates = dedupe_candidates(candidates)
-    if len(candidates) > max_candidates:
+    if max_candidates and len(candidates) > max_candidates:
         print(f"      候选 {len(candidates)} 超过上限 {max_candidates}，截断")
         candidates = candidates[:max_candidates]
     print(f"[2/3] 候选订阅 {len(candidates)} 个")
