@@ -15,7 +15,7 @@
   python scripts/clash_to_singbox.py output/aio/clash.yaml -o output/aio/box.json --nodes-only
       只出节点列表：{"outbounds": [...], "endpoints": []}，tag 沿用节点名，
       tag 放在每个出站的第一位；wireguard 进 endpoints。发布用这个。
-  python scripts/clash_to_singbox.py output/aio-all/clash.yaml   # 默认同名 box.json
+  python scripts/clash_to_singbox.py output/aio/clash.yaml   # 默认同名 box.json
       完整可运行配置（log/dns/inbounds/route/分组），自己跑 sing-box 用这个。
 """
 

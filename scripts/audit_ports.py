@@ -11,8 +11,8 @@
 
 用法:
   python scripts/audit_ports.py output/T/clash.yaml
-  python scripts/audit_ports.py --strict output/aio-all/clash.yaml output/aio-all/box.json
-  python scripts/audit_ports.py --strict output/aio-all/box.json.tmp   # CI 门禁
+  python scripts/audit_ports.py --strict output/aio/clash.yaml output/aio/box.json
+  python scripts/audit_ports.py --strict output/aio/box.json.tmp   # CI 门禁
 """
 import argparse
 import json

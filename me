@@ -6,7 +6,7 @@
 - **爬虫订阅 T**：`scripts/scraper.py` 抓 Telegram 频道 + 网页模糊 + 直连订阅，抓到的全部节点清洗后发布到 `output/T/clash.yaml`
 - **AIO 精选**：所有来源合并、去重，只有通过可达性与测速的节点才会留下
 - **AIO 不精选**：所有来源直接去重合并，不做任何测试
-- **sing-box 版**：`output/aio/box.json`、`output/aio-all/box.json`，由同目录 `clash.yaml` 逐条节点翻出来（只要 `outbounds` + `endpoints`）
+- **sing-box 版**：`output/aio/box.json`，只对 AIO 精选生成（`aio-all` 只发 `clash.yaml`，不转 box.json），由同目录 `clash.yaml` 逐条节点翻出来（只要 `outbounds` + `endpoints`）
 
 产物都带 `mihomo -t` 内核门禁，过不了的配置不会发布。
 
@@ -80,7 +80,7 @@ rules:
 
 ## sing-box 版（box.json）
 
-`output/aio/` 和 `output/aio-all/` 里的 `clash.yaml` 会同步翻成同目录的 `box.json`：
+`output/aio/` 里的 `clash.yaml` 会翻成同目录的 `box.json`（`output/aio-all/` 只发 `clash.yaml`，不转）：
 文件只有 `outbounds` 和 `endpoints` 两层，`proxies` 里每条节点一个出站，`tag` 沿用节点名，
 wireguard 节点落在 `endpoints`。
 
@@ -123,8 +123,7 @@ output/
   T/collected_nodes.txt    # 爬虫历史节点池（不入库）
   aio/clash.yaml           # AIO 精选（可达性 + 测速过滤）
   aio/box.json             # 上面那份的 sing-box 节点清单
-  aio-all/clash.yaml       # AIO 不精选（直接合并全部来源）
-  aio-all/box.json         # 上面那份的 sing-box 节点清单
+  aio-all/clash.yaml       # AIO 不精选（直接合并全部来源；不转 box.json）
 scripts/
   sources.py               # 来源清单 + GitHub 镜像支持
   scraper.py               # 爬虫（TG 频道 + 网页模糊 + 直连订阅 → output/T）+ yoyapai 文章
@@ -182,7 +181,6 @@ python scripts/test_nodes.py $(python scripts/list_inputs.py) -o output/aio-all/
 # 生成 sing-box 节点清单（有内核时顺便校验）
 bash scripts/install_singbox.sh
 python scripts/clash_to_singbox.py output/aio/clash.yaml -o output/aio/box.json --nodes-only
-python scripts/clash_to_singbox.py output/aio-all/clash.yaml -o output/aio-all/box.json --nodes-only
 ```
 
 ## 说明

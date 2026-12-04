@@ -235,7 +235,7 @@ jobs:
       - name: 端口审计（sing-box uint16 门禁）
         run: |
           set -euo pipefail
-          for f in output/aio/clash.yaml output/aio-all/clash.yaml; do
+          for f in output/aio/clash.yaml; do
             if [ ! -f "$f" ]; then
               echo "::warning::$f 不存在，跳过端口审计"
               continue
@@ -243,8 +243,9 @@ jobs:
             python scripts/audit_ports.py --strict "$f"
           done
 
-      # 把同目录的 clash.yaml 翻成 sing-box 的 box.json（精简格式：只有
-      # outbounds + endpoints，tag 沿用节点名）。逐份过两道门:
+      # 只把 AIO 精选翻成 sing-box 的 box.json（精简格式：只有 outbounds +
+      # endpoints，tag 沿用节点名）。aio-all 只发 clash.yaml，不做转换。
+      # 逐份过两道门:
       #   1) 端口审计（uint16 越界/非数字）
       #   2) sing-box check
       # 任一不过:保留上一版,但本轮 run 记失败 —— 不再用 ::warning:: 把
@@ -254,7 +255,7 @@ jobs:
           set -uo pipefail
           converted=0
           failed=0
-          for src in output/aio/clash.yaml output/aio-all/clash.yaml; do
+          for src in output/aio/clash.yaml; do
             if [ ! -f "$src" ]; then
               echo "::warning::$src 不存在，跳过"
               continue
@@ -304,8 +305,7 @@ jobs:
               # sing-box 清单：aio → aio-all → hkjychY，其余按名字
               pri = {"output/aio/clash.yaml": 0, "output/aio-all/clash.yaml": 1,
                      "output/hkjychY/clash.yaml": 2,
-                     "output/aio/box.json": 0, "output/aio-all/box.json": 1,
-                     "output/hkjychY/box.json": 2}
+                     "output/aio/box.json": 0}
               return (pri.get(path, 9), path)
 
           print("## 本轮产物\n")
