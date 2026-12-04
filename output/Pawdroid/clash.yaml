@@ -1,16 +1,18 @@
 proxies:
-- name: 英国+
-  type: vless
-  server: 46.247.109.135
+- name: 德国+阿里云
+  type: ss
+  server: 47.254.149.88
   port: 443
-  uuid: e5827b6d-aa77-4ab8-a670-24193cfd1ec5
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
   udp: true
-  tls: true
-  servername: graff.cosmograff.com
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: K41mxSIT1WcM8QEiZQxs7n_qOroaPucFMHamzWICKVQ
-    short-id: ''
+- name: 新西兰+
+  type: ss
+  server: 202.50.253.90
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
 - name: 伊朗+
   type: vless
   server: 217.60.57.76
@@ -24,35 +26,9 @@ proxies:
   reality-opts:
     public-key: 17-fqcIIoH1zjdxdokN-V7uOGx4aHzggiApZKyLXqQM
     short-id: "c41e35299956dfb4"
-- name: 新西兰+
-  type: ss
-  server: 202.50.253.36
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 塞舌尔+
-  type: vless
-  server: 196.242.3.9
-  port: 443
-  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
-  udp: true
-  tls: true
-  servername: c12d96t.es7.h1clayd.click
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: 9XQoqN7-WFqEQyy7qCfnduEISTbInIc3O-JOCB7PM2w
-    short-id: "81aa48dc17a132ee"
-- name: 德国+阿里云
-  type: ss
-  server: 47.254.149.216
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  udp: true
 - name: '新西兰+ #2'
   type: ss
-  server: 202.50.253.99
+  server: 202.50.253.72
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=

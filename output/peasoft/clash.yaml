@@ -113,7 +113,7 @@ proxies:
   - h3
   auth-str: dongtaiwang.com
   down: 55 Mbps
-  name: alvin9999
+  name: alvin9999.com
   port: 24667
   protocol: udp
   server: 62.210.124.132
@@ -2238,7 +2238,7 @@ proxy-groups:
   - '🇺🇸 美国 | USA #7'
   - 🇫🇮 ss-FI-1621...
   - '@OutlineReleasedKey #3'
-  - alvin9999
+  - alvin9999.com
   - '🇫🇮 vless-FI-1... #1'
   - 'Telegram@vpnjey #8'
   - 🇱🇰 vless-LK-7...
@@ -2483,7 +2483,7 @@ proxy-groups:
   - '🇺🇸 美国 | USA #7'
   - 🇫🇮 ss-FI-1621...
   - '@OutlineReleasedKey #3'
-  - alvin9999
+  - alvin9999.com
   - '🇫🇮 vless-FI-1... #1'
   - 'Telegram@vpnjey #8'
   - 🇱🇰 vless-LK-7...
@@ -2728,7 +2728,7 @@ proxy-groups:
   - '🇺🇸 美国 | USA #7'
   - 🇫🇮 ss-FI-1621...
   - '@OutlineReleasedKey #3'
-  - alvin9999
+  - alvin9999.com
   - '🇫🇮 vless-FI-1... #1'
   - 'Telegram@vpnjey #8'
   - 🇱🇰 vless-LK-7...
