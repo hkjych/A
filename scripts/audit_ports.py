@@ -5,12 +5,14 @@
 一条 port 越界的垃圾节点(例如 vmess port=114514)能让整份 box.json 在
 `sing-box check` 时 FATAL:
     outbounds[57197].server_port: cannot unmarshal number 114514 into uint16
-整份产物作废,而 run 仍然显示成功(只打了一条 ::warning::)。
+
+注意:按**内容**判断格式,不看后缀 —— 生成中的 `box.json.tmp` 也是 JSON,
+按后缀会误当 YAML 解析,结果 entries=0 假通过。
 
 用法:
   python scripts/audit_ports.py output/T/clash.yaml
   python scripts/audit_ports.py --strict output/aio-all/clash.yaml output/aio-all/box.json
-  python scripts/audit_ports.py --strict output/aio-all/box.json   # CI 门禁
+  python scripts/audit_ports.py --strict output/aio-all/box.json.tmp   # CI 门禁
 """
 import argparse
 import json
@@ -28,10 +30,11 @@ def bad_port(value):
     return port is None or not (PORT_MIN <= port <= PORT_MAX)
 
 
-def audit_json(path):
+def audit_json(data):
     """box.json -> (条目数, [(index, type, tag, server_port), ...])"""
-    data = json.loads(Path(path).read_text(encoding="utf-8"))
-    outbounds = data.get("outbounds") or []
+    outbounds = data.get("outbounds")
+    if not isinstance(outbounds, list):
+        raise ValueError("JSON 里没有 outbounds 列表")
     bad = [
         (i, ob.get("type"), ob.get("tag"), ob.get("server_port"))
         for i, ob in enumerate(outbounds)
@@ -42,12 +45,11 @@ def audit_json(path):
     return len(outbounds), bad
 
 
-def audit_yaml(path):
+def audit_yaml(data):
     """clash.yaml -> (节点数, [(index, type, name, port), ...])"""
-    import yaml
-
-    data = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
-    proxies = data.get("proxies") or []
+    proxies = data.get("proxies")
+    if not isinstance(proxies, list):
+        raise ValueError("YAML 里没有 proxies 列表")
     bad = [
         (i, p.get("type"), p.get("name"), p.get("port"))
         for i, p in enumerate(proxies)
@@ -56,9 +58,20 @@ def audit_yaml(path):
     return len(proxies), bad
 
 
+def audit_file(path):
+    text = Path(path).read_text(encoding="utf-8", errors="replace")
+    if not text.strip():
+        raise ValueError("文件为空")
+    if text.lstrip().startswith(("{", "[")):
+        return audit_json(json.loads(text))
+    import yaml
+
+    return audit_yaml(yaml.safe_load(text) or {})
+
+
 def main():
     ap = argparse.ArgumentParser(description="端口审计(1..65535)")
-    ap.add_argument("paths", nargs="+", help="clash.yaml 或 box.json")
+    ap.add_argument("paths", nargs="+", help="clash.yaml / box.json / box.json.tmp")
     ap.add_argument("--strict", action="store_true", help="发现越界端口即 exit 1")
     ap.add_argument("--limit", type=int, default=50, help="每份文件最多打印多少条")
     args = ap.parse_args()
@@ -66,16 +79,13 @@ def main():
     total_bad = 0
     for path in args.paths:
         try:
-            if Path(path).suffix.lower() == ".json":
-                count, bad = audit_json(path)
-            else:
-                count, bad = audit_yaml(path)
+            count, bad = audit_file(path)
         except FileNotFoundError:
             print(f"[FAIL] 文件不存在: {path}")
             total_bad += 1
             continue
-        except Exception as e:  # noqa: BLE001 - 解析失败同样算门禁失败
-            print(f"[FAIL] {path} 解析失败: {e}")
+        except Exception as e:  # noqa: BLE001 - 解析失败/结构不对同样算门禁失败
+            print(f"[FAIL] {path} 无法审计: {e}")
             total_bad += 1
             continue
 

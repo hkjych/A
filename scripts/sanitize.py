@@ -113,6 +113,24 @@ def invalid_port(proxy):
     return ""
 
 
+_BAD_PERCENT = re.compile(r"%(?![0-9A-Fa-f]{2})")
+
+
+def bad_path_escape(proxy):
+    """ws/http/h2 的 path 里出现非法百分号转义(%2. 之类)时,sing-box 直接 FATAL:
+    create client transport: ws: parse path: invalid URL escape "%2." """
+    if not isinstance(proxy, dict):
+        return ""
+    for key in ("ws-opts", "http-opts", "h2-opts"):
+        opts = proxy.get(key)
+        if not isinstance(opts, dict):
+            continue
+        path = opts.get("path")
+        if isinstance(path, str) and _BAD_PERCENT.search(path):
+            return f"{key}.path 非法百分号转义"
+    return ""
+
+
 def missing_required_fields(proxy):
     """返回节点缺失的必填字段列表(空列表=通过)。"""
     if not isinstance(proxy, dict):
@@ -1080,6 +1098,10 @@ def clean_yaml(src, dst, source, gate=False, mihomo_bin=None, mihomo_dir=None):
         port_bad = invalid_port(p)
         if port_bad:
             dropped_nodes.append((p.get("name", "?"), [port_bad]))
+            continue
+        path_bad = bad_path_escape(p)
+        if path_bad:
+            dropped_nodes.append((p.get("name", "?"), [path_bad]))
             continue
         survivors.append(p)
     data["proxies"] = survivors

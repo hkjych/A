@@ -29,7 +29,7 @@ from collections import Counter
 
 import yaml
 
-from sanitize import invalid_port
+from sanitize import bad_path_escape, invalid_port
 
 # ---------------------------------------------------------------- 常量表
 
@@ -663,6 +663,10 @@ def build_nodes(clash, tag_first=False):
         bad_port = invalid_port(p)
         if bad_port:
             skipped["%s: %s" % (ptype or "未知", bad_port)] += 1
+            continue
+        bad_path = bad_path_escape(p)
+        if bad_path:
+            skipped["%s: %s" % (ptype or "未知", bad_path)] += 1
             continue
         if ptype in UNSUPPORTED_TYPES:
             skipped[ptype] += 1
