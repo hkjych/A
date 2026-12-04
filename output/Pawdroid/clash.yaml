@@ -1,0 +1,98 @@
+proxies:
+- name: 新西兰+
+  type: ss
+  server: 202.50.253.99
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 伊朗+
+  type: vless
+  server: 217.60.57.76
+  port: 8443
+  uuid: d6f86ea2-e932-4ee8-aa54-e5203d42c173
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: glyphs.larchstatic.com
+  client-fingerprint: edge
+  reality-opts:
+    public-key: 17-fqcIIoH1zjdxdokN-V7uOGx4aHzggiApZKyLXqQM
+    short-id: "c41e35299956dfb4"
+- name: '新西兰+ #2'
+  type: ss
+  server: 202.50.253.90
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '新西兰+ #3'
+  type: ss
+  server: 202.50.253.36
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '新西兰+ #4'
+  type: ss
+  server: 202.50.253.54
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 美国+
+  type: vless
+  server: 168.113.143.80
+  port: 443
+  uuid: d6f86ea2-e932-1b61-aa54-e5203d42c173
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: charts.larchstatic.com
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: pI3tt1STrFmME-DWvLyRNkv1cOMvhjvZivgUUVb0uHw
+    short-id: "165001f96060b6bd"
+- name: '新西兰+ #5'
+  type: ss
+  server: 202.50.253.27
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '说明-来源: Pawdroid/Free-servers'
+  type: trojan
+  server: 127.0.0.1
+  port: 443
+  password: dummy
+  udp: true
+  skip-cert-verify: true
+- name: '说明-清洗结果: 清理 0 个节点、修复 0 处引用、含 19 个非 ASCII 字符'
+  type: trojan
+  server: 127.0.0.1
+  port: 443
+  password: dummy
+  udp: true
+  skip-cert-verify: true
+- name: '说明-作者: github'
+  type: trojan
+  server: 127.0.0.1
+  port: 443
+  password: dummy
+  udp: true
+  skip-cert-verify: true
+- name: '说明-仓库: hkjych/A'
+  type: trojan
+  server: 127.0.0.1
+  port: 443
+  password: dummy
+  udp: true
+  skip-cert-verify: true
+proxy-groups:
+- name: 说明
+  type: select
+  proxies:
+  - '说明-来源: Pawdroid/Free-servers'
+  - '说明-清洗结果: 清理 0 个节点、修复 0 处引用、含 19 个非 ASCII 字符'
+  - '说明-作者: github'
+  - '说明-仓库: hkjych/A'

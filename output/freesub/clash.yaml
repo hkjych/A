@@ -1,0 +1,712 @@
+allow-lan: false
+mixed-port: 7890
+mode: rule
+proxies:
+- name: D🔴🇮🇪hos[🤖💬🧩🎵]_37e4a848
+  port: 443
+  server: 34.249.214.108
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  x-toolall-mihomo: true
+- name: D🔴🇷🇴hos[🤖💬🔮🧩]_5e718bf2
+  password: "null"
+  port: 9002
+  server: 193.176.84.26
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: "null"
+- name: D🔴🇷🇴hos[🤖💬🔮🧩]_834e9703
+  port: 9002
+  server: 193.176.84.37
+  skip-cert-verify: true
+  tls: true
+  type: http
+- name: U⚪🏳️ukn_4cc7e454
+  password: ''
+  port: 9443
+  server: 38.95.111.226
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: ''
+  x-toolall-mihomo: true
+- name: D🔴🇺🇸hos[🤖💬🧩🎵]_4e5e3974
+  password: "null"
+  port: 9002
+  server: 138.199.35.198
+  skip-cert-verify: true
+  sni: 138.199.35.198
+  tls: true
+  type: http
+  username: "null"
+- name: D🔴🇷🇴hos[🤖💬🔮🧩]_cf95381b
+  password: "null"
+  port: 9002
+  server: 193.176.84.27
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: "null"
+- name: D🔴🇷🇴hos[🤖💬🔮🧩]_c52f2f9b
+  password: "null"
+  port: 9002
+  server: 193.176.84.31
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: "null"
+- name: D🔴🇳🇱hos[🤖💬🔮🧩]_86fd6822
+  port: 9002
+  server: 84.17.47.125
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  x-toolall-mihomo: true
+- name: D🔴🇷🇴hos[🤖💬🔮🧩]_12ca5365
+  port: 9002
+  server: 193.176.84.34
+  skip-cert-verify: true
+  tls: true
+  type: http
+- name: D🔴🇷🇴hos[🤖💬🔮🧩]_9b101db6
+  password: "null"
+  port: 9002
+  server: 193.176.84.35
+  skip-cert-verify: true
+  sni: 193.176.84.35
+  tls: true
+  type: http
+  username: "null"
+- name: D🔴🇷🇴hos[🤖💬🔮🧩]_e42a580a
+  port: 9002
+  server: 193.176.84.39
+  skip-cert-verify: true
+  tls: true
+  type: http
+- cipher: aes-256-gcm
+  name: D🔴🇮🇹hos[🤖💬🔮🧩]_ae9a4420
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.90
+  type: ss
+  udp: true
+  x-toolall-mihomo: true
+- name: D🔴🇷🇴hos[🤖💬🔮🧩]_49894881
+  port: 9002
+  server: 193.176.84.25
+  skip-cert-verify: true
+  tls: true
+  type: http
+- cipher: aes-256-gcm
+  name: D🔴🇮🇹hos[🤖💬🔮🧩]_48d202d9
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.63
+  type: ss
+- cipher: aes-256-gcm
+  name: D🔴🇮🇹hos[🤖💬🔮🧩]_8817c7e2
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.72
+  skip-cert-verify: false
+  tls: false
+  type: ss
+  udp: true
+  x-toolall-mihomo: true
+- cipher: aes-256-gcm
+  name: D🔴🇮🇹hos[🤖💬🔮🧩]_d027a441
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.72
+  type: ss
+- name: D🔴🇺🇸hos[🤖💬🧩🎵]_7b64c972
+  password: ''
+  port: 9002
+  server: 138.199.35.212
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: ''
+  x-toolall-mihomo: true
+- cipher: aes-256-gcm
+  name: D🔴🇮🇹hos[🤖💬🔮🧩]_544fdd46
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.54
+  type: ss
+  udp: true
+  x-toolall-mihomo: true
+- cipher: aes-256-gcm
+  name: D🔴🇮🇹hos[🤖💬🔮🧩]_885d389b
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.18
+  type: ss
+  udp: true
+  x-toolall-mihomo: true
+- name: D🔴🇷🇴hos[🤖💬🔮🧩]_beaebbc0
+  password: "null"
+  port: 9002
+  server: 193.176.84.19
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: "null"
+- cipher: aes-256-gcm
+  name: D🔴🇮🇹hos[🤖💬🔮🧩]_92c172b4
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.45
+  type: ss
+- name: D🔴🇹🇭hos_021435aa
+  password: YlRoWvE0dL_cUqS94wPeKnA4
+  port: 62000
+  server: 87.84.49.245
+  type: socks5
+  username: ks878449260d
+- name: D🔴🇷🇴hos[🤖💬🔮🧩]_b09c9850
+  port: 9002
+  server: 193.176.84.31
+  skip-cert-verify: true
+  tls: true
+  type: http
+- cipher: aes-256-gcm
+  name: D🔴🇮🇹hos[🤖💬🔮🧩]_04808d3a
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.18
+  type: ss
+- name: D🔴🇺🇸hos[🎞️🐙]_4e17894f
+  password: gs4BXwT6SW
+  port: 10988
+  server: 154.26.192.123
+  type: http
+  username: fQ67Dpe5dU
+- name: D🔴🇧🇷hos_936e7dd6
+  password: 0mvrt5jb
+  port: 62000
+  server: 191.7.129.133
+  type: socks5
+  username: uwrgfkwg
+- name: D🔴🇺🇸hos[🤖💬🧩🎵]_c6a884b6
+  password: "null"
+  port: 9002
+  server: 138.199.35.219
+  skip-cert-verify: true
+  sni: 138.199.35.219
+  tls: true
+  type: http
+  username: "null"
+- cipher: aes-256-gcm
+  name: D🔴🇮🇹hos[🤖💬🔮🧩]_8ed40d75
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.90
+  type: ss
+- name: D🔴🇷🇴hos[🤖💬🔮📺]_caa83497
+  password: "null"
+  port: 9002
+  server: 193.176.84.23
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: "null"
+- name: D🔴🇺🇸hos[🤖💬🔮🧩]_1188f394
+  port: 443
+  server: fan.226278.xyz
+  tls: true
+  type: http
+- client-fingerprint: firefox
+  name: D🔴🇳🇱hos[🤖💬🔮🎮]_e0876948
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
+    short-id: "361d0dd59c70516f"
+  server: 196.196.148.85
+  servername: 5d0319t.nl7.h1clayd.click
+  tls: true
+  type: vless
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  x-toolall-mihomo: true
+- client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  name: U⚪🏳️ukn[✈️]_2ffaa05b
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
+  server: edge.bookmai.com
+  servername: mother-earth.fyi
+  tls: true
+  type: vless
+  uuid: b9bfa54d-bc44-4592-a6d6-89a9665d286f
+  x-toolall-mihomo: true
+- name: D🔴🇹🇭hos_5acf8d13
+  password: KT5hiU8o
+  port: 42000
+  server: 104.234.70.82
+  type: socks5
+  username: rnt2L4XO
+- name: D🔴🇹🇭hos_18746d5d
+  password: zdnivBaI
+  port: 62000
+  server: 109.66.136.42
+  type: socks5
+  username: r3ZzP8WW
+- name: U⚪🇳🇱ukn[🤖🔮🧩🎮]_1b492461
+  password: freeuser1
+  port: 9251
+  server: nl205.freeconnect.link
+  sni: nl205.freeconnect.link
+  tls: true
+  type: http
+  username: freeuser1
+- name: '说明-来源: Ruk1ng001/freeSub'
+  type: trojan
+  server: 127.0.0.1
+  port: 443
+  password: dummy
+  udp: true
+  skip-cert-verify: true
+- name: '说明-清洗结果: 清理 0 个节点、修复 0 处引用、含 1013 个非 ASCII 字符'
+  type: trojan
+  server: 127.0.0.1
+  port: 443
+  password: dummy
+  udp: true
+  skip-cert-verify: true
+- name: '说明-作者: github'
+  type: trojan
+  server: 127.0.0.1
+  port: 443
+  password: dummy
+  udp: true
+  skip-cert-verify: true
+- name: '说明-仓库: hkjych/A'
+  type: trojan
+  server: 127.0.0.1
+  port: 443
+  password: dummy
+  udp: true
+  skip-cert-verify: true
+proxy-groups:
+- name: 说明
+  type: select
+  proxies:
+  - '说明-来源: Ruk1ng001/freeSub'
+  - '说明-清洗结果: 清理 0 个节点、修复 0 处引用、含 1013 个非 ASCII 字符'
+  - '说明-作者: github'
+  - '说明-仓库: hkjych/A'
+- name: ♻️
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  lazy: true
+  proxies:
+  - D🔴🇮🇪hos[🤖💬🧩🎵]_37e4a848
+  - D🔴🇷🇴hos[🤖💬🔮🧩]_5e718bf2
+  - D🔴🇷🇴hos[🤖💬🔮🧩]_834e9703
+  - U⚪🏳️ukn_4cc7e454
+  - D🔴🇺🇸hos[🤖💬🧩🎵]_4e5e3974
+  - D🔴🇷🇴hos[🤖💬🔮🧩]_cf95381b
+  - D🔴🇷🇴hos[🤖💬🔮🧩]_c52f2f9b
+  - D🔴🇳🇱hos[🤖💬🔮🧩]_86fd6822
+  - D🔴🇷🇴hos[🤖💬🔮🧩]_12ca5365
+  - D🔴🇷🇴hos[🤖💬🔮🧩]_9b101db6
+  - D🔴🇷🇴hos[🤖💬🔮🧩]_e42a580a
+  - D🔴🇮🇹hos[🤖💬🔮🧩]_ae9a4420
+  - D🔴🇷🇴hos[🤖💬🔮🧩]_49894881
+  - D🔴🇮🇹hos[🤖💬🔮🧩]_48d202d9
+  - D🔴🇮🇹hos[🤖💬🔮🧩]_8817c7e2
+  - D🔴🇮🇹hos[🤖💬🔮🧩]_d027a441
+  - D🔴🇺🇸hos[🤖💬🧩🎵]_7b64c972
+  - D🔴🇮🇹hos[🤖💬🔮🧩]_544fdd46
+  - D🔴🇮🇹hos[🤖💬🔮🧩]_885d389b
+  - D🔴🇷🇴hos[🤖💬🔮🧩]_beaebbc0
+  - D🔴🇮🇹hos[🤖💬🔮🧩]_92c172b4
+  - D🔴🇹🇭hos_021435aa
+  - D🔴🇷🇴hos[🤖💬🔮🧩]_b09c9850
+  - D🔴🇮🇹hos[🤖💬🔮🧩]_04808d3a
+  - D🔴🇺🇸hos[🎞️🐙]_4e17894f
+  - D🔴🇧🇷hos_936e7dd6
+  - D🔴🇺🇸hos[🤖💬🧩🎵]_c6a884b6
+  - D🔴🇮🇹hos[🤖💬🔮🧩]_8ed40d75
+  - D🔴🇷🇴hos[🤖💬🔮📺]_caa83497
+  - D🔴🇺🇸hos[🤖💬🔮🧩]_1188f394
+  - U⚪🏳️ukn[✈️]_2ffaa05b
+  - D🔴🇹🇭hos_18746d5d
+  - U⚪🇳🇱ukn[🤖🔮🧩🎮]_1b492461
+- name: 🇺🇸
+  type: fallback
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 150
+  lazy: true
+  proxies:
+  - D🔴🇺🇸hos[🤖💬🧩🎵]_4e5e3974
+  - ♻️
+- name: 🎬
+  type: fallback
+  url: https://www.netflix.com/title/81215567
+  interval: 600
+  tolerance: 150
+  lazy: true
+  proxies:
+  - ♻️
+- name: 📺
+  type: fallback
+  url: https://www.youtube.com/generate_204
+  interval: 300
+  tolerance: 100
+  lazy: true
+  proxies:
+  - D🔴🇷🇴hos[🤖💬🔮🧩]_834e9703
+  - ♻️
+- name: 🎭
+  type: fallback
+  url: https://www.disneyplus.com
+  interval: 600
+  tolerance: 150
+  lazy: true
+  proxies:
+  - ♻️
+- name: 🎵
+  type: fallback
+  url: https://www.gstatic.com/generate_204
+  interval: 400
+  tolerance: 80
+  lazy: true
+  proxies:
+  - D🔴🇮🇪hos[🤖💬🧩🎵]_37e4a848
+  - D🔴🇷🇴hos[🤖💬🔮🧩]_5e718bf2
+  - D🔴🇷🇴hos[🤖💬🔮🧩]_834e9703
+  - D🔴🇺🇸hos[🤖💬🧩🎵]_4e5e3974
+  - D🔴🇷🇴hos[🤖💬🔮🧩]_cf95381b
+  - D🔴🇷🇴hos[🤖💬🔮🧩]_c52f2f9b
+  - D🔴🇳🇱hos[🤖💬🔮🧩]_86fd6822
+  - D🔴🇷🇴hos[🤖💬🔮🧩]_12ca5365
+  - D🔴🇷🇴hos[🤖💬🔮🧩]_9b101db6
+  - D🔴🇷🇴hos[🤖💬🔮🧩]_e42a580a
+  - D🔴🇮🇹hos[🤖💬🔮🧩]_ae9a4420
+  - D🔴🇷🇴hos[🤖💬🔮🧩]_49894881
+  - D🔴🇮🇹hos[🤖💬🔮🧩]_48d202d9
+  - D🔴🇮🇹hos[🤖💬🔮🧩]_8817c7e2
+  - D🔴🇮🇹hos[🤖💬🔮🧩]_d027a441
+  - D🔴🇺🇸hos[🤖💬🧩🎵]_7b64c972
+  - D🔴🇮🇹hos[🤖💬🔮🧩]_544fdd46
+  - D🔴🇮🇹hos[🤖💬🔮🧩]_885d389b
+  - D🔴🇷🇴hos[🤖💬🔮🧩]_beaebbc0
+  - D🔴🇮🇹hos[🤖💬🔮🧩]_92c172b4
+  - ♻️
+- name: 🎪
+  type: fallback
+  url: https://www.gstatic.com/generate_204
+  interval: 400
+  tolerance: 100
+  lazy: true
+  proxies:
+  - 🇺🇸
+  - ♻️
+- name: 📹
+  type: select
+  proxies:
+  - 🎬
+  - 📺
+  - 🎭
+  - 🎵
+  - 🎪
+  - ♻️
+- name: 🤖
+  type: fallback
+  url: https://ios.chat.openai.com/public-api/mobile/server_status/v1
+  interval: 300
+  tolerance: 100
+  lazy: true
+  proxies:
+  - D🔴🇮🇪hos[🤖💬🧩🎵]_37e4a848
+  - 🇺🇸
+  - ♻️
+- name: ✨
+  type: fallback
+  url: https://www.genspark.ai/
+  interval: 600
+  tolerance: 150
+  lazy: true
+  proxies:
+  - 🇺🇸
+  - ♻️
+- name: 🔀
+  type: fallback
+  url: https://anyrouter.top/
+  interval: 600
+  tolerance: 150
+  lazy: true
+  proxies:
+  - 🇺🇸
+  - ♻️
+- name: 🐧
+  type: fallback
+  url: https://linux.do
+  interval: 300
+  tolerance: 100
+  lazy: true
+  proxies:
+  - ♻️
+- name: 💬
+  type: fallback
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  lazy: true
+  proxies:
+  - D🔴🇮🇪hos[🤖💬🧩🎵]_37e4a848
+  - ♻️
+- name: 📥
+  type: load-balance
+  url: https://www.gstatic.com/generate_204
+  interval: 600
+  lazy: true
+  strategy: consistent-hashing
+  proxies:
+  - D🔴🇮🇪hos[🤖💬🧩🎵]_37e4a848
+  - ♻️
+- name: 🎯
+  type: select
+  proxies:
+  - DIRECT
+- name: 🧑‍💻
+  type: fallback
+  url: https://github.com
+  interval: 300
+  tolerance: 100
+  lazy: true
+  proxies:
+  - D🔴🇮🇪hos[🤖💬🧩🎵]_37e4a848
+  - D🔴🇷🇴hos[🤖💬🔮🧩]_5e718bf2
+  - D🔴🇷🇴hos[🤖💬🔮🧩]_834e9703
+  - U⚪🏳️ukn_4cc7e454
+  - D🔴🇺🇸hos[🤖💬🧩🎵]_4e5e3974
+  - D🔴🇷🇴hos[🤖💬🔮🧩]_cf95381b
+  - D🔴🇷🇴hos[🤖💬🔮🧩]_c52f2f9b
+  - D🔴🇳🇱hos[🤖💬🔮🧩]_86fd6822
+  - D🔴🇷🇴hos[🤖💬🔮🧩]_12ca5365
+  - D🔴🇷🇴hos[🤖💬🔮🧩]_9b101db6
+  - D🔴🇷🇴hos[🤖💬🔮🧩]_e42a580a
+  - D🔴🇮🇹hos[🤖💬🔮🧩]_ae9a4420
+  - D🔴🇷🇴hos[🤖💬🔮🧩]_49894881
+  - D🔴🇮🇹hos[🤖💬🔮🧩]_48d202d9
+  - D🔴🇮🇹hos[🤖💬🔮🧩]_8817c7e2
+  - D🔴🇮🇹hos[🤖💬🔮🧩]_d027a441
+  - D🔴🇺🇸hos[🤖💬🧩🎵]_7b64c972
+  - D🔴🇮🇹hos[🤖💬🔮🧩]_544fdd46
+  - D🔴🇮🇹hos[🤖💬🔮🧩]_885d389b
+  - D🔴🇷🇴hos[🤖💬🔮🧩]_beaebbc0
+  - D🔴🇮🇹hos[🤖💬🔮🧩]_92c172b4
+  - D🔴🇹🇭hos_021435aa
+  - D🔴🇷🇴hos[🤖💬🔮🧩]_b09c9850
+  - D🔴🇮🇹hos[🤖💬🔮🧩]_04808d3a
+  - D🔴🇺🇸hos[🎞️🐙]_4e17894f
+  - D🔴🇧🇷hos_936e7dd6
+  - D🔴🇺🇸hos[🤖💬🧩🎵]_c6a884b6
+  - D🔴🇮🇹hos[🤖💬🔮🧩]_8ed40d75
+  - D🔴🇷🇴hos[🤖💬🔮📺]_caa83497
+  - D🔴🇺🇸hos[🤖💬🔮🧩]_1188f394
+  - U⚪🏳️ukn[✈️]_2ffaa05b
+  - D🔴🇹🇭hos_18746d5d
+  - U⚪🇳🇱ukn[🤖🔮🧩🎮]_1b492461
+  - ♻️
+- name: 🌍
+  type: select
+  proxies:
+  - ♻️
+  - 🇺🇸
+  - DIRECT
+- name: 🚀
+  type: select
+  proxies:
+  - ♻️
+  - 📹
+  - 🤖
+  - ✨
+  - 🔀
+  - 🐧
+  - 🧑‍💻
+  - 🇺🇸
+  - DIRECT
+- name: 🛡️
+  type: select
+  proxies:
+  - REJECT
+  - DIRECT
+- name: 🐟
+  type: select
+  proxies:
+  - DIRECT
+  - 🚀
+  - ♻️
+rule-providers:
+  ai_non_ip:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./sukkaw_ruleset/ai_non_ip.txt
+    url: https://ruleset.skk.moe/Clash/non_ip/ai.txt
+  cdn_domainset:
+    type: http
+    behavior: domain
+    format: text
+    interval: 86400
+    path: ./sukkaw_ruleset/cdn_domainset.txt
+    url: https://ruleset.skk.moe/Clash/domainset/cdn.txt
+  direct_non_ip:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./sukkaw_ruleset/direct_non_ip.txt
+    url: https://ruleset.skk.moe/Clash/non_ip/direct.txt
+  domestic_ip:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./sukkaw_ruleset/domestic_ip.txt
+    url: https://ruleset.skk.moe/Clash/ip/domestic.txt
+  domestic_non_ip:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./sukkaw_ruleset/domestic_non_ip.txt
+    url: https://ruleset.skk.moe/Clash/non_ip/domestic.txt
+  download_domainset:
+    type: http
+    behavior: domain
+    format: text
+    interval: 86400
+    path: ./sukkaw_ruleset/download_domainset.txt
+    url: https://ruleset.skk.moe/Clash/domainset/download.txt
+  download_non_ip:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./sukkaw_ruleset/download_non_ip.txt
+    url: https://ruleset.skk.moe/Clash/non_ip/download.txt
+  global_non_ip:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./sukkaw_ruleset/global_non_ip.txt
+    url: https://ruleset.skk.moe/Clash/non_ip/global.txt
+  reject_non_ip:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./sukkaw_ruleset/reject_non_ip.txt
+    url: https://ruleset.skk.moe/Clash/non_ip/reject.txt
+  stream_ip:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./sukkaw_ruleset/stream_ip.txt
+    url: https://ruleset.skk.moe/Clash/ip/stream.txt
+  stream_non_ip:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./sukkaw_ruleset/stream_non_ip.txt
+    url: https://ruleset.skk.moe/Clash/non_ip/stream.txt
+  telegram_ip:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./sukkaw_ruleset/telegram_ip.txt
+    url: https://ruleset.skk.moe/Clash/ip/telegram.txt
+rules:
+- DOMAIN-SUFFIX,local,🎯
+- DOMAIN-SUFFIX,localhost,🎯
+- DOMAIN-SUFFIX,lan,🎯
+- IP-CIDR,127.0.0.0/8,🎯
+- IP-CIDR,10.0.0.0/8,🎯
+- IP-CIDR,172.16.0.0/12,🎯
+- IP-CIDR,192.168.0.0/16,🎯
+- IP-CIDR,100.64.0.0/10,🎯
+- DOMAIN-KEYWORD,997268,🎯
+- RULE-SET,direct_non_ip,🎯
+- RULE-SET,domestic_non_ip,🎯
+- RULE-SET,cdn_domainset,🎯
+- RULE-SET,domestic_ip,🎯
+- RULE-SET,reject_non_ip,🛡️
+- DOMAIN-SUFFIX,youtube.com,📺
+- DOMAIN-SUFFIX,googlevideo.com,📺
+- DOMAIN-SUFFIX,ytimg.com,📺
+- DOMAIN-SUFFIX,ggpht.com,📺
+- DOMAIN-SUFFIX,spotify.com,🎵
+- DOMAIN-SUFFIX,scdn.co,🎵
+- DOMAIN-SUFFIX,linux.do,🐧
+- RULE-SET,telegram_ip,💬
+- RULE-SET,download_domainset,📥
+- RULE-SET,download_non_ip,📥
+- DOMAIN-SUFFIX,github.com,🧑‍💻
+- DOMAIN-SUFFIX,githubusercontent.com,🧑‍💻
+- DOMAIN-SUFFIX,githubassets.com,🧑‍💻
+- DOMAIN-SUFFIX,github.io,🧑‍💻
+- DOMAIN-SUFFIX,github.dev,🧑‍💻
+- DOMAIN-SUFFIX,gitlab.com,🧑‍💻
+- DOMAIN-SUFFIX,docker.io,🧑‍💻
+- DOMAIN-SUFFIX,registry-1.docker.io,🧑‍💻
+- DOMAIN-SUFFIX,ghcr.io,🧑‍💻
+- DOMAIN-SUFFIX,cloudflare.com,🧑‍💻
+- DOMAIN-SUFFIX,cloudflare-dns.com,🧑‍💻
+- DOMAIN-SUFFIX,workers.dev,🧑‍💻
+- DOMAIN-SUFFIX,pages.dev,🧑‍💻
+- DOMAIN-SUFFIX,vercel.app,🧑‍💻
+- DOMAIN-SUFFIX,vercel.com,🧑‍💻
+- DOMAIN-SUFFIX,npmjs.com,🧑‍💻
+- DOMAIN-SUFFIX,npmjs.org,🧑‍💻
+- DOMAIN-SUFFIX,netflix.com,🎬
+- DOMAIN-SUFFIX,nflxvideo.net,🎬
+- DOMAIN-SUFFIX,disneyplus.com,🎭
+- DOMAIN-SUFFIX,disney-plus.net,🎭
+- DOMAIN-SUFFIX,tiktok.com,🎪
+- DOMAIN-SUFFIX,tiktokcdn.com,🎪
+- RULE-SET,ai_non_ip,🤖
+- DOMAIN-SUFFIX,openai.com,🤖
+- DOMAIN-SUFFIX,chatgpt.com,🤖
+- DOMAIN-SUFFIX,oaistatic.com,🤖
+- DOMAIN-SUFFIX,anthropic.com,🤖
+- DOMAIN-SUFFIX,claude.ai,🤖
+- DOMAIN-SUFFIX,perplexity.ai,🤖
+- DOMAIN-SUFFIX,oaiusercontent.com,🤖
+- DOMAIN-SUFFIX,auth0.openai.com,🤖
+- DOMAIN-SUFFIX,gemini.google.com,🤖
+- DOMAIN-SUFFIX,generativelanguage.googleapis.com,🤖
+- DOMAIN-SUFFIX,ai.google.dev,🤖
+- DOMAIN-SUFFIX,makersuite.google.com,🤖
+- DOMAIN-SUFFIX,poe.com,🤖
+- DOMAIN-SUFFIX,poecdn.net,🤖
+- DOMAIN-SUFFIX,grok.com,🤖
+- DOMAIN-SUFFIX,x.ai,🤖
+- DOMAIN-SUFFIX,copilot.microsoft.com,🤖
+- DOMAIN-SUFFIX,genspark.ai,✨
+- DOMAIN-SUFFIX,anyrouter.top,🔀
+- RULE-SET,global_non_ip,🌍
+- RULE-SET,stream_non_ip,📹
+- RULE-SET,stream_ip,📹
+- GEOIP,CN,🎯
+- MATCH,🐟

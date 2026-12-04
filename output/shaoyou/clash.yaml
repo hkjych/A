@@ -1,0 +1,199 @@
+proxies:
+- cipher: aes-256-gcm
+  name: 🇮🇹IT_1|1.1MB/s
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.54
+  type: ss
+  udp: true
+- client-fingerprint: chrome
+  encryption: none
+  grpc-opts:
+    grpc-service-name: api.v1.StreamService
+  name: 🇩🇪DE_1|1.3MB/s
+  network: grpc
+  port: "443"
+  reality-opts:
+    public-key: _wDeY8MJpq1lLCBqD8y7nL_R0ajK8ha8hH3xR0ARnGs
+    short-id: "a2c90a606765ae2f"
+  server: main.novaencrypt.com
+  servername: main.novaencrypt.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: 0bd8c571-79e9-413a-8d82-e59ee8654834
+  xudp: true
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 🇳🇱NL_1|1.3MB/s
+  network: tcp
+  port: "443"
+  reality-opts:
+    public-key: zeZf6bnLcEpYCIlOEMiJ5o7Owuk3x9JQY7Ue6poH1Ac
+    short-id: "033233b3381b9dfc"
+  server: 153.56.231.163
+  servername: fd3bbft.nl22.h1clayd.shop
+  tls: true
+  type: vless
+  udp: true
+  uuid: e894c08a-fecc-46f5-bf03-c95d0274c79d
+  xudp: true
+- name: 🇩🇪DE_2|2.1MB/s
+  port: 443
+  server: 172.64.69.89
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- name: 🇨🇿CZ_1|1.2MB/s
+  port: 443
+  server: 185.216.35.66
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  x-toolall-mihomo: true
+- name: 🇨🇿CZ_2|1.6MB/s
+  password: None
+  port: 9443
+  server: 152.233.16.174
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- client-fingerprint: firefox
+  grpc-opts:
+    grpc-mode: gun
+    grpc-service-name: api.v1.StreamService
+  name: 🇩🇪DE_3|1.1MB/s
+  network: grpc
+  port: 443
+  reality-opts:
+    public-key: _wDeY8MJpq1lLCBqD8y7nL_R0ajK8ha8hH3xR0ARnGs
+    short-id: "a2c90a606765ae2f"
+  server: 88.216.211.210
+  servername: main.novaencrypt.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: 0bd8c571-79e9-413a-8d82-e59ee8654834
+- client-fingerprint: firefox
+  grpc-opts:
+    grpc-mode: gun
+    grpc-service-name: "d82a55782c0f"
+  name: 🇳🇱NL_2|2.9MB/s
+  network: grpc
+  port: 443
+  reality-opts:
+    public-key: EEayhttEF7IN1mW93BA8WSrHU_UFW1PfxUCwSR1j-CE
+    short-id: "318f411330b7bdfd"
+  server: 230f3cg.nl22.h1clayd.shop
+  servername: 230f3cg.nl22.h1clayd.shop
+  tls: true
+  type: vless
+  udp: true
+  uuid: e894c08a-fecc-46f5-bf03-c95d0274c79d
+- client-fingerprint: ios
+  flow: xtls-rprx-vision
+  name: 🇫🇮FI_1|1.1MB/s
+  port: 443
+  reality-opts:
+    public-key: tZoiwNSZeaVBoLJJcXe9A-GzCtbvU95fKkAJLc0vrgU
+    short-id: "6fddab1e1e358290"
+  server: 45.92.143.2
+  servername: f309e0t.fi24.h1clayd.shop
+  skip-cert-verify: false
+  sni: f309e0t.fi24.h1clayd.shop
+  tls: true
+  type: vless
+  udp: true
+  uuid: e894c08a-fecc-46f5-bf03-c95d0274c79d
+- client-fingerprint: firefox
+  grpc-opts:
+    grpc-service-name: "a8925b14bd1b"
+  name: 🇳🇱NL_3|2.0MB/s
+  network: grpc
+  port: 443
+  reality-opts:
+    public-key: IaCHYhMsOQBbiUkDFvSLUP9jCfmkSgfbh2ng_iJHSH8
+    short-id: "eb65f78c05ca55ff"
+  server: a6225ag.nl22.h1clayd.shop
+  servername: a6225ag.nl22.h1clayd.shop
+  skip-cert-verify: false
+  sni: a6225ag.nl22.h1clayd.shop
+  tls: true
+  type: vless
+  udp: true
+  uuid: e894c08a-fecc-46f5-bf03-c95d0274c79d
+- client-fingerprint: firefox
+  encryption: none
+  grpc-opts:
+    grpc-service-name: "a8925b14bd1b"
+  name: 🇳🇱NL_4|1022KB/s
+  network: grpc
+  port: "443"
+  reality-opts:
+    public-key: IaCHYhMsOQBbiUkDFvSLUP9jCfmkSgfbh2ng_iJHSH8
+    short-id: "eb65f78c05ca55ff"
+  server: a6225ag.nl22.h1clayd.shop
+  servername: a6225ag.nl22.h1clayd.shop
+  tls: true
+  type: vless
+  udp: true
+  uuid: e894c08a-fecc-46f5-bf03-c95d0274c79d
+  xudp: true
+- down: ''
+  name: 🇺🇸US_1|3.5MB/s
+  obfs: ''
+  obfs-password: ''
+  password: "367513f0"
+  port: "10696"
+  server: 142.249.78.7
+  skip-cert-verify: true
+  type: hysteria2
+  up: ''
+- name: 🇺🇸US_2|2.8MB/s
+  password: 16955d72-1794-11f0-a035-f23c95b6f51d
+  port: "443"
+  server: 87992eef-te9j40-teq7xb-dnss.fmtdc1.sghuawei.com
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: 16955d72-1794-11f0-a035-f23c95b6f51d
+- name: '说明-来源: shaoyouvip/free'
+  type: trojan
+  server: 127.0.0.1
+  port: 443
+  password: dummy
+  udp: true
+  skip-cert-verify: true
+- name: '说明-清洗结果: 清理 0 个节点、修复 0 处引用、含 26 个非 ASCII 字符'
+  type: trojan
+  server: 127.0.0.1
+  port: 443
+  password: dummy
+  udp: true
+  skip-cert-verify: true
+- name: '说明-作者: github'
+  type: trojan
+  server: 127.0.0.1
+  port: 443
+  password: dummy
+  udp: true
+  skip-cert-verify: true
+- name: '说明-仓库: hkjych/A'
+  type: trojan
+  server: 127.0.0.1
+  port: 443
+  password: dummy
+  udp: true
+  skip-cert-verify: true
+proxy-groups:
+- name: 说明
+  type: select
+  proxies:
+  - '说明-来源: shaoyouvip/free'
+  - '说明-清洗结果: 清理 0 个节点、修复 0 处引用、含 26 个非 ASCII 字符'
+  - '说明-作者: github'
+  - '说明-仓库: hkjych/A'
