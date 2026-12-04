@@ -29,6 +29,8 @@ def mirror_url(url: str) -> str:
 SOURCES = {
     # 页面型来源(订阅地址每日变化,由 scrape_page_sources.py 解析)
     "yoyapai": ("yoyapai.com", "https://yoyapai.com/category/mianfeijiedian"),
+    # 爬虫抓取:TG 频道 + 网页模糊 + 直连订阅,见 scripts/scraper.py
+    "T": ("爬虫抓取(TG+网页)", "https://github.com/hkjych/A/tree/main/output/T"),
     "nodetoolbox": ("NodeToolBox", "https://nodetoolbox.net/free-nodes/"),
     "freesub": ("Ruk1ng001/freeSub", "https://github.com/Ruk1ng001/freeSub"),
     "ripaojiedian": ("ripaojiedian/freenode", "https://github.com/ripaojiedian/freenode"),
@@ -47,9 +49,6 @@ SOURCES = {
     "wzmwayne": ("wzmwayne/proxy-node", "https://raw.githubusercontent.com/wzmwayne/proxy-node/"),
     "lanzm": ("lanzm/MetaFetch", "https://raw.githubusercontent.com/lanzm/MetaFetch/"),
     "Eleven1985": ("Eleven1985/Scrape-By-Country","https://raw.githubusercontent.com/Eleven1985/Scrape-By-Country/"),
-    # 爬虫抓取(移植自 hkjych/Y):TG 频道 + 网页模糊 + 直连订阅,见 scripts/scraper.py
-    "T": ("爬虫抓取(TG+网页)", "https://github.com/hkjych/A/tree/main/output/T"),
-    "Y": ("hkjych/Y", "https://gist.githubusercontent.com/hkjych/y/"),
 }
 
 FETCH_URLS = {
@@ -70,5 +69,4 @@ FETCH_URLS = {
     "wzmwayne": "https://raw.githubusercontent.com/wzmwayne/proxy-node/refs/heads/main/output/aio-all/clash.yaml",
     "lanzm": "https://raw.githubusercontent.com/lanzm/MetaFetch/refs/heads/master/list.meta.yml",
     "Eleven1985": "https://raw.githubusercontent.com/Eleven1985/Scrape-By-Country/refs/heads/main/configs/protocols/AllProtocols.txt",
-    "Y": "https://raw.githubusercontent.com/hkjych/y/refs/heads/main/sub/sub_all_url_check.txt",
 }
