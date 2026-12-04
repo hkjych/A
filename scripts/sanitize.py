@@ -49,11 +49,15 @@ _KEEP_RAW_KEYS = {"Host", "serviceName", "server",
 # 连不上,清洗阶段就丢掉。
 REQUIRED_FIELDS = {
     "ss": ("cipher", "password"),
-    "ssr": ("cipher", "password"),
+    "ssr": ("cipher", "password", "protocol", "obfs"),
     "vmess": ("uuid",),
     "vless": ("uuid",),
     "trojan": ("password",),
     "tuic": ("uuid", "password"),
+    "anytls": ("password",),
+    "hysteria": ("up", "down"),
+    "hysteria2": ("password",),
+    "wireguard": ("private-key", "public-key", "up", "down"),
 }
 
 
@@ -971,9 +975,11 @@ def clean_yaml(src, dst, source, gate=False, mihomo_bin=None, mihomo_dir=None):
         for p in data["proxies"]:
             if not isinstance(p, dict):
                 continue
-            bad = [k for k, v in p.items() if isinstance(v, str) and find_bad_codepoints(v)]
+            # 递归检查:ws-opts.path 这类嵌套字段里的控制字符同样会让 yaml.v3 拒绝
+            bad = check_values(p)
             if bad:
-                dropped_nodes.append((p.get("name", "?"), bad))
+                dropped_nodes.append((p.get("name", "?"),
+                                      [f"{path}={cps}" for path, cps in bad[:3]]))
                 continue
             # 必填字段缺失(ss 少 cipher/password 等):内核拒绝加载整份配置
             missing = missing_required_fields(p)
@@ -1005,6 +1011,19 @@ def clean_yaml(src, dst, source, gate=False, mihomo_bin=None, mihomo_dir=None):
     for p in data["proxies"]:
         if isinstance(p, dict):
             field_fixes.extend(normalize_proxy_fields(p))
+
+    # 2.45) 字段规范化会把 %81%90 这类值解码成控制字符(go-yaml 直接拒绝),
+    #       再递归查一遍;坏节点当场丢掉,不要留到二次校验让整份订阅作废。
+    survivors = []
+    for p in data["proxies"]:
+        viol = check_values(p)
+        if viol:
+            dropped_nodes.append((p.get("name", "?"),
+                                  [f"规范化后非法码点 {viol[0][0]}"]))
+            continue
+        survivors.append(p)
+    data["proxies"] = survivors
+    dropped_names = {name for name, _ in dropped_nodes}
 
     # 2.5) 名称去网址:节点名彻底删掉域名,分组名退化成首段,并同步改写引用
     rename = {}
