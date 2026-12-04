@@ -37,7 +37,8 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from functools import lru_cache
 
-from sanitize import SafeDumper, clean_label, clean_proxy_name, missing_required_fields
+from sanitize import (SafeDumper, clean_label, clean_proxy_name, invalid_port,
+                      missing_required_fields)
 from sources import SOURCES
 
 TEST_URL = "https://www.gstatic.com/generate_204"
@@ -597,7 +598,7 @@ def load_inputs(inputs):
                 continue
             # 兜底:必填字段不全的节点会让 mihomo 拒绝加载整份待测配置,
             # 这里再拦一次(正常应在 sanitize.py 就被丢掉)
-            if missing_required_fields(p):
+            if missing_required_fields(p) or invalid_port(p):
                 dropped_invalid += 1
                 continue
             # 上游 AIO节点名带本项目的

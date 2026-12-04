@@ -29,6 +29,8 @@ from collections import Counter
 
 import yaml
 
+from sanitize import invalid_port
+
 # ---------------------------------------------------------------- 常量表
 
 # shadowsocks 支持的加密方式（sing-box 1.14 的 method 枚举）
@@ -657,6 +659,11 @@ def build_nodes(clash, tag_first=False):
             tag = tag + " ·"
         used.add(tag)
 
+        # 端口越界(>65535)在 mihomo 里能过,sing-box 的 uint16 直接 FATAL
+        bad_port = invalid_port(p)
+        if bad_port:
+            skipped["%s: %s" % (ptype or "未知", bad_port)] += 1
+            continue
         if ptype in UNSUPPORTED_TYPES:
             skipped[ptype] += 1
             continue

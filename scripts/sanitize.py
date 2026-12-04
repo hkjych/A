@@ -80,6 +80,20 @@ def bad_reality_public_key(proxy):
     return "public-key 非法"
 
 
+def invalid_port(proxy):
+    """端口必须在 1..65535:sing-box 的 server_port 是 uint16,越界直接加载失败。"""
+    raw = proxy.get("port")
+    if raw is None or str(raw).strip() == "":
+        return ""            # 缺 port 交给后续/内核判断
+    try:
+        port = int(str(raw).strip())
+    except Exception:
+        return f"port 非数字({raw!r})"
+    if not 1 <= port <= 65535:
+        return f"port 越界({port})"
+    return ""
+
+
 def missing_required_fields(proxy):
     """返回节点缺失的必填字段列表(空列表=通过)。"""
     if not isinstance(proxy, dict):
@@ -1043,6 +1057,10 @@ def clean_yaml(src, dst, source, gate=False, mihomo_bin=None, mihomo_dir=None):
         reality_bad = bad_reality_public_key(p)
         if reality_bad:
             dropped_nodes.append((p.get("name", "?"), [f"REALITY {reality_bad}"]))
+            continue
+        port_bad = invalid_port(p)
+        if port_bad:
+            dropped_nodes.append((p.get("name", "?"), [port_bad]))
             continue
         survivors.append(p)
     data["proxies"] = survivors
