@@ -44,9 +44,9 @@ from sources import SOURCES
 _KEEP_RAW_KEYS = {"Host", "serviceName", "server",
                   "password", "uuid", "auth", "psk", "obfs-password", "secret"}
 
-REPO = "https://github.com/hkjych/Z"
+REPO = "https://github.com/hkjych/A"
 AUTHOR = "github"             # 上游作者
-REPO_SLUG = "hkjych/Z"          # 说明节点里只写 owner/repo,不带网址
+REPO_SLUG = "hkjych/A"          # 说明节点里只写 owner/repo,不带网址
 
 # 节点名里不允许出现网址/域名(yoyapai.com、https://xxx 之类)。
 # 只认"带点的主机名",所以 IPv4(1.2.3.4)、版本号(v1.19.9)不会被误伤。

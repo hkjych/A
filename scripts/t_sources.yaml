@@ -15,7 +15,7 @@ quality_control:
 
 limits:
   max_candidates: 800      # 一轮最多下载多少个候选订阅
-  max_output_nodes: 3000   # output/T/clash.raw.yaml 最多保留多少节点（--max-nodes 可覆盖）
+  max_output_nodes: 0      # 0 = 不限；output/T/clash.raw.yaml 保留抓到的全部节点（--max-nodes 可覆盖）
   max_pool_nodes: 10000    # collected_nodes.txt 历史节点池上限（Y 的默认值）
   max_failures_logged: 2000
 

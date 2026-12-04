@@ -477,7 +477,7 @@ def crawl(seeds_path, only="", limit=0, max_nodes=0, dry_run=False):
     min_nodes = int(qc.get("min_nodes", 3))
     quality = bool(qc.get("enable_quality_check", True))
     max_candidates = int(limits.get("max_candidates", 800))
-    max_output = max_nodes or int(limits.get("max_output_nodes", 3000))
+    max_output = max_nodes or int(limits.get("max_output_nodes", 0))  # 0 = 不限
     max_pool = int(limits.get("max_pool_nodes", 10000))
     max_fail_log = int(limits.get("max_failures_logged", 2000))
 

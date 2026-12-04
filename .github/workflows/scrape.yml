@@ -382,7 +382,7 @@ jobs:
           wanted = [
               "output/aio/clash.yaml",
               "output/aio-all/clash.yaml",
-              "output/Y/clash.yaml",
+              "output/T/clash.yaml",
           ]
           rows = []
           for f in wanted:
