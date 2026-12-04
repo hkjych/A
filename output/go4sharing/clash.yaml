@@ -96,39 +96,4 @@ proxies:
   skip-cert-verify: true
   udp: true
   delay: 2867
-- name: '说明-来源: go4sharing/sub'
-  type: trojan
-  server: 127.0.0.1
-  port: 443
-  password: dummy
-  udp: true
-  skip-cert-verify: true
-- name: '说明-清洗结果: 清理 0 个节点、修复 0 处引用、含 59 个非 ASCII 字符'
-  type: trojan
-  server: 127.0.0.1
-  port: 443
-  password: dummy
-  udp: true
-  skip-cert-verify: true
-- name: '说明-作者: github'
-  type: trojan
-  server: 127.0.0.1
-  port: 443
-  password: dummy
-  udp: true
-  skip-cert-verify: true
-- name: '说明-仓库: hkjych/A'
-  type: trojan
-  server: 127.0.0.1
-  port: 443
-  password: dummy
-  udp: true
-  skip-cert-verify: true
-proxy-groups:
-- name: 说明
-  type: select
-  proxies:
-  - '说明-来源: go4sharing/sub'
-  - '说明-清洗结果: 清理 0 个节点、修复 0 处引用、含 59 个非 ASCII 字符'
-  - '说明-作者: github'
-  - '说明-仓库: hkjych/A'
+proxy-groups: []

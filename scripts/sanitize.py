@@ -11,7 +11,7 @@
      "proxy xxx is the duplicate name",整份配置加载失败);
   4. 悬空引用:丢弃节点/分组后,修复 group->proxy、group->group、rule->目标
      的失效引用(否则 mihomo 报 "proxy group[0]: xxx: 'yyy' not found");
-  5. 说明节点:注入"说明-"假节点与"说明"分组,承载来源/清洗结果/时间/仓库;
+  5. 说明节点:历史版本注入的"说明-"假节点与"说明"分组一律剔除(不再生成);
   6. 输出为可读 UTF-8 YAML(中文 / emoji 原样写入,不再转义成 \\uXXXX);
   7. 写入前二次解析校验 + 可选 mihomo 内核 `-t` 门禁,任一不过即拒绝发布。
   8. 字段类型纠正:http-opts.path、http-opts.headers、h2-opts.host/path、
@@ -140,10 +140,6 @@ def missing_required_fields(proxy):
         return []
     return [k for k in need if not str(proxy.get(k, "") or "").strip()]
 
-
-REPO = "https://github.com/hkjych/A"
-AUTHOR = "github"             # 上游作者
-REPO_SLUG = "hkjych/A"          # 说明节点里只写 owner/repo,不带网址
 
 # 节点名里不允许出现网址/域名(yoyapai.com、https://xxx 之类)。
 # 只认"带点的主机名",所以 IPv4(1.2.3.4)、版本号(v1.19.9)不会被误伤。
@@ -708,12 +704,6 @@ def _represent_str(dumper, data):
 SafeDumper.add_representer(str, _represent_str)
 
 
-def beijing_now():
-    from datetime import datetime, timedelta, timezone
-
-    return datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
-
-
 def count_non_ascii(node):
     """统计结构中所有字符串值的非 ASCII 字符数(仅用于日志展示)。"""
     if isinstance(node, str):
@@ -725,21 +715,8 @@ def count_non_ascii(node):
     return 0
 
 
-def fake_proxy(name):
-    """构造一个承载说明信息的假节点(无法实际使用,仅用于展示说明)。"""
-    return {
-        "name": name,
-        "type": "trojan",
-        "server": "127.0.0.1",
-        "port": 443,
-        "password": "dummy",
-        "udp": True,
-        "skip-cert-verify": True,
-    }
-
-
 def strip_injected(data):
-    """移除上一轮注入的"说明-"假节点与"说明"分组(保证脚本可重复运行)。"""
+    """移除历史版本注入的"说明-"假节点与"说明"分组(脚本可重复运行,不生成新节点)。"""
     proxies = data.get("proxies")
     if isinstance(proxies, list):
         data["proxies"] = [
@@ -752,28 +729,6 @@ def strip_injected(data):
             g for g in groups
             if not (isinstance(g, dict) and g.get("name") == "说明")
         ]
-
-
-def inject_fake_nodes(data, source_label, dropped_count, escaped_chars, time_str, fixes=0):
-    """注入一组"说明-"假节点与"说明"分组,承载来源/清洗结果/仓库。
-
-    不再写"说明-更新时间":节点名里一律不带日期时间(时间戳看仓库的提交时间即可)。
-    """
-    names = [
-        f"说明-来源: {clean_label(source_label)}",
-        f"说明-清洗结果: 清理 {dropped_count} 个节点、修复 {fixes} 处引用、含 {escaped_chars} 个非 ASCII 字符",
-        f"说明-作者: {AUTHOR}",
-        f"说明-仓库: {REPO_SLUG}",
-    ]
-    proxies = data.get("proxies")
-    if isinstance(proxies, list):
-        data["proxies"] = proxies + [fake_proxy(n) for n in names]
-
-    groups = data.get("proxy-groups")
-    if isinstance(groups, list):
-        data["proxy-groups"] = [{"name": "说明", "type": "select", "proxies": names}] + groups
-    else:
-        data["proxy-groups"] = [{"name": "说明", "type": "select", "proxies": names}]
 
 
 def is_allowed(cp: int) -> bool:
@@ -1175,15 +1130,8 @@ def clean_yaml(src, dst, source, gate=False, mihomo_bin=None, mihomo_dir=None):
     dup_nodes, dup_groups, renamed_nodes = unique_names(data)
     fixes = repair_references(data)
 
-    # 7) 统计清洗结果,注入"说明-"假节点与"说明"分组
+    # 7) 只统计清洗结果:不再注入"说明-"假节点与"说明"分组(纯净订阅)
     escaped_chars = count_non_ascii(data)
-    inject_fake_nodes(
-        data, source_label,
-        dropped_count=len(dropped_nodes) + len(dup_nodes),
-        escaped_chars=escaped_chars,
-        time_str=beijing_now(),
-        fixes=len(fixes),
-    )
 
     # 8) 输出为可读 UTF-8 YAML(中文 / emoji 原样保留,不再转义成 \\uXXXX)
     def render():
@@ -1243,6 +1191,7 @@ def clean_yaml(src, dst, source, gate=False, mihomo_bin=None, mihomo_dir=None):
         + dropped_rules + len(dropped_other) + len(junk_keys) + len(fixes) + len(rename) \
         + len(field_fixes) + len(gate_pruned)
     print(f"[OK] {src} -> {dst} (来源: {source_label})")
+    print(f"     非 ASCII 字符 {escaped_chars} 个(仅统计,不再写进节点名)")
     print(f"     节点: 丢弃 {len(dropped_nodes)} 个(控制字符)、{len(dup_nodes)} 个(无名/重复)")
     if dropped_names:
         print(f"     被丢弃节点示例: {[n for n, _ in dropped_nodes][:5]}")
@@ -1276,7 +1225,7 @@ def clean_yaml(src, dst, source, gate=False, mihomo_bin=None, mihomo_dir=None):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="清洗 Clash 订阅 YAML(控制字符/重名/悬空引用)并注入说明节点")
+    ap = argparse.ArgumentParser(description="清洗 Clash 订阅 YAML(控制字符/重名/悬空引用)并剔除说明节点")
     ap.add_argument("src")
     ap.add_argument("dst")
     ap.add_argument("--source", required=True, choices=list(SOURCES), help="订阅来源标识")

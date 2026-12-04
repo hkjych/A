@@ -187,5 +187,6 @@ python scripts/clash_to_singbox.py output/A/clash.yaml -o output/A/box.json --no
 
 - 所有节点来自公开来源，仅做聚合与清洗，不保证可用性与安全性。
 - 已下线的来源目录会被 `check_sources.py` 记为告警（`RETIRED`），不再参与合并。
+- 订阅里不再注入「说明-来源／清洗结果／作者／仓库」假节点与「说明」分组；历史版本写进去的会在下一轮清洗时剔除。
 - 内核与地理库每轮重新获取，配置每次都用真实内核校验。
 

@@ -268,42 +268,7 @@ proxies:
   tls: true
   type: http
   username: freeuser1
-- name: '说明-来源: Ruk1ng001/freeSub'
-  type: trojan
-  server: 127.0.0.1
-  port: 443
-  password: dummy
-  udp: true
-  skip-cert-verify: true
-- name: '说明-清洗结果: 清理 0 个节点、修复 0 处引用、含 1013 个非 ASCII 字符'
-  type: trojan
-  server: 127.0.0.1
-  port: 443
-  password: dummy
-  udp: true
-  skip-cert-verify: true
-- name: '说明-作者: github'
-  type: trojan
-  server: 127.0.0.1
-  port: 443
-  password: dummy
-  udp: true
-  skip-cert-verify: true
-- name: '说明-仓库: hkjych/A'
-  type: trojan
-  server: 127.0.0.1
-  port: 443
-  password: dummy
-  udp: true
-  skip-cert-verify: true
 proxy-groups:
-- name: 说明
-  type: select
-  proxies:
-  - '说明-来源: Ruk1ng001/freeSub'
-  - '说明-清洗结果: 清理 0 个节点、修复 0 处引用、含 1013 个非 ASCII 字符'
-  - '说明-作者: github'
-  - '说明-仓库: hkjych/A'
 - name: ♻️
   type: url-test
   url: https://www.gstatic.com/generate_204
