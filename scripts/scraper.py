@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""抓取：爬虫（TG 频道 + 网页模糊 + 直连订阅，移植自 hkjych/Y）→ output/T/clash.yaml，
+"""抓取：爬虫（TG 频道 + 网页模糊 + 直连订阅）→ output/T/clash.yaml，
 另外保留原有的 yoyapai.com 每日文章抓取。
 
-爬虫流程（移植自 hkjych/Y 的 SubscriptionCollector）：
+爬虫流程：
   1. 种子来源（scripts/t_sources.yaml）：
        tgchannel  Telegram 频道，自动转成 https://t.me/s/<频道> 抓
        web_pages  网页模糊抓取，从 HTML 里找订阅链接与节点分享链接
