@@ -29,6 +29,7 @@
   字符 —— 仅靠字节扫描发现不了,必须在解码后的值层面检查。
 """
 import argparse
+import base64
 import os
 import re
 import shutil
@@ -59,6 +60,24 @@ REQUIRED_FIELDS = {
     "hysteria2": ("password",),
     "wireguard": ("private-key", "public-key", "up", "down"),
 }
+
+
+def bad_reality_public_key(proxy):
+    """REALITY 的 public-key 必须是 32 字节(base64/base64url),否则内核拒绝整份配置。"""
+    reality = proxy.get("reality-opts")
+    if not isinstance(reality, dict):
+        return ""
+    text = str(reality.get("public-key") or "").strip()
+    if not text:
+        return "缺 public-key"
+    pad = "=" * (-len(text) % 4)
+    for decoder in (base64.urlsafe_b64decode, base64.b64decode):
+        try:
+            if len(decoder(text + pad)) == 32:
+                return ""
+        except Exception:
+            continue
+    return "public-key 非法"
 
 
 def missing_required_fields(proxy):
@@ -1020,6 +1039,10 @@ def clean_yaml(src, dst, source, gate=False, mihomo_bin=None, mihomo_dir=None):
         if viol:
             dropped_nodes.append((p.get("name", "?"),
                                   [f"规范化后非法码点 {viol[0][0]}"]))
+            continue
+        reality_bad = bad_reality_public_key(p)
+        if reality_bad:
+            dropped_nodes.append((p.get("name", "?"), [f"REALITY {reality_bad}"]))
             continue
         survivors.append(p)
     data["proxies"] = survivors

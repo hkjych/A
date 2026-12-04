@@ -198,6 +198,7 @@ jobs:
             --mihomo "$MIHOMO_BIN" \
             --concurrency 128 \
             --timeout-ms 4500 \
+            --speed-max-nodes 6000 \
             --speed-concurrency 128 \
             --speed-timeout 5 \
             --speed-latency-timeout 3 \
