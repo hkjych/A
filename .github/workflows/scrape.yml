@@ -138,8 +138,8 @@ jobs:
           PY
 
       # 私有仓库: release 资产匿名不可读, 测速统一用 Cloudflare
-      - name: Scrape yoyapai
-        run: python scripts/scraper.py || echo "::warning::yoyapai 抓取失败，跳过该来源"
+      - name: 爬取节点（爬虫 TG/网页/订阅 + yoyapai）
+        run: python scripts/scraper.py || echo "::warning::scraper 抓取失败，跳过该来源"
 
       - name: Fetch other sources
         run: python scripts/fetch_sources.py || echo "::warning::部分来源下载失败，继续处理已下载的来源"

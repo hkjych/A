@@ -47,6 +47,8 @@ SOURCES = {
     "wzmwayne": ("wzmwayne/proxy-node", "https://raw.githubusercontent.com/wzmwayne/proxy-node/"),
     "lanzm": ("lanzm/MetaFetch", "https://raw.githubusercontent.com/lanzm/MetaFetch/"),
     "Eleven1985": ("Eleven1985/Scrape-By-Country","https://raw.githubusercontent.com/Eleven1985/Scrape-By-Country/"),
+    # 爬虫抓取(移植自 hkjych/Y):TG 频道 + 网页模糊 + 直连订阅,见 scripts/scraper.py
+    "T": ("爬虫抓取(TG+网页)", "https://github.com/hkjych/A/tree/main/output/T"),
     "Y": ("hkjych/Y", "https://gist.githubusercontent.com/hkjych/y/"),
 }
 

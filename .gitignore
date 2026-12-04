@@ -7,3 +7,8 @@ output/*/clash.raw.yaml
 
 # 国内本地测试产物(不提交)
 output/aio/clash-cn.yaml
+
+# 爬虫中间产物(不入库;只发布 output/T/clash.yaml)
+output/T/collected_nodes.txt
+output/T/sources.json
+output/T/failed.log
