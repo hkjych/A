@@ -80,16 +80,35 @@ def bad_reality_public_key(proxy):
     return "public-key 非法"
 
 
+PORT_MIN, PORT_MAX = 1, 65535
+
+
+def parse_port(value):
+    """端口值 -> int;bool/负数/小数/非数字一律返回 None。"""
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return value
+    if isinstance(value, float):
+        return int(value) if value.is_integer() else None
+    if isinstance(value, str):
+        text = value.strip()
+        if text.isdigit():
+            return int(text)
+    return None
+
+
 def invalid_port(proxy):
-    """端口必须在 1..65535:sing-box 的 server_port 是 uint16,越界直接加载失败。"""
+    """端口必须 1..65535:sing-box 的 server_port 是 uint16,越界/字符串都会加载失败。"""
+    if not isinstance(proxy, dict):
+        return "节点不是映射"
     raw = proxy.get("port")
     if raw is None or str(raw).strip() == "":
         return ""            # 缺 port 交给后续/内核判断
-    try:
-        port = int(str(raw).strip())
-    except Exception:
+    port = parse_port(raw)
+    if port is None:
         return f"port 非数字({raw!r})"
-    if not 1 <= port <= 65535:
+    if not PORT_MIN <= port <= PORT_MAX:
         return f"port 越界({port})"
     return ""
 

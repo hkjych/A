@@ -230,12 +230,30 @@ jobs:
             echo "::warning::跳过 AIO 内核校验（地理库不可用）"
           fi
 
+      # 端口必须是 1..65535:sing-box 的 server_port 是 uint16,
+      # 一条 port=114514 的垃圾节点就能让整份 box.json FATAL。
+      - name: 端口审计（sing-box uint16 门禁）
+        run: |
+          set -euo pipefail
+          for f in output/aio/clash.yaml output/aio-all/clash.yaml; do
+            if [ ! -f "$f" ]; then
+              echo "::warning::$f 不存在，跳过端口审计"
+              continue
+            fi
+            python scripts/audit_ports.py --strict "$f"
+          done
+
       # 把同目录的 clash.yaml 翻成 sing-box 的 box.json（精简格式：只有
-      # outbounds + endpoints，tag 沿用节点名）；有 sing-box 内核时逐份
-      # `sing-box check`，不过就保留上一版。
+      # outbounds + endpoints，tag 沿用节点名）。逐份过两道门:
+      #   1) 端口审计（uint16 越界/非数字）
+      #   2) sing-box check
+      # 任一不过:保留上一版,但本轮 run 记失败 —— 不再用 ::warning:: 把
+      # 失败吞成“绿色的 run + 旧的产物”。
       - name: 生成 sing-box 节点清单（box.json）
         run: |
+          set -uo pipefail
           converted=0
+          failed=0
           for src in output/aio/clash.yaml output/aio-all/clash.yaml; do
             if [ ! -f "$src" ]; then
               echo "::warning::$src 不存在，跳过"
@@ -244,13 +262,21 @@ jobs:
             dst="$(dirname "$src")/box.json"
             if ! python scripts/clash_to_singbox.py "$src" -o "$dst.tmp" --nodes-only; then
               rm -f "$dst.tmp"
-              echo "::warning::$src 转 sing-box 失败，保留上一版 $dst"
+              echo "::error::$src 转 sing-box 失败，保留上一版 $dst"
+              failed=1
+              continue
+            fi
+            if ! python scripts/audit_ports.py --strict "$dst.tmp"; then
+              rm -f "$dst.tmp"
+              echo "::error::$dst 仍有越界端口，保留上一版"
+              failed=1
               continue
             fi
             if [ -n "${SINGBOX_BIN:-}" ] && [ -x "${SINGBOX_BIN:-}" ]; then
               if ! "$SINGBOX_BIN" check -c "$dst.tmp"; then
-                echo "::warning::$dst 未通过 sing-box 内核校验，保留上一版"
+                echo "::error::$dst 未通过 sing-box 内核校验，保留上一版"
                 rm -f "$dst.tmp"
+                failed=1
                 continue
               fi
               echo "[OK] $dst 内核校验通过"
@@ -260,7 +286,11 @@ jobs:
             mv -f "$dst.tmp" "$dst"
             converted=$((converted+1))
           done
-          echo "本轮生成 box.json: $converted 个"
+          echo "本轮生成 box.json: $converted 个（失败 $failed 个）"
+          if [ "$failed" -ne 0 ]; then
+            echo "::error::有 $failed 份 box.json 未通过校验，本轮失败"
+            exit 1
+          fi
 
       - name: 结果汇总
         if: always()
