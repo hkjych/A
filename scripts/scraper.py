@@ -631,7 +631,7 @@ def crawl(seeds_path, only="", limit=0, max_nodes=0, dry_run=False):
 BASE_URL = "https://yoyapai.com"
 CATEGORY_URL = SOURCES["yoyapai"][1]
 RAW_PATH = os.path.join(ROOT, "output", "yoyapai", "clash.raw.yaml")
-LATEST_JSON = os.path.join(ROOT, "latest_urls.json")
+LATEST_JSON = os.path.join(ROOT, "scripts", "latest_urls.json")
 WORKERS = 4
 RETRIES = 2
 
@@ -761,7 +761,7 @@ def scrape_yoyapai(limit=0):
     }
     with open(LATEST_JSON, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
-    print(f"      [OK] latest_urls.json 已更新({data['date']}),"
+    print(f"      [OK] scripts/latest_urls.json 已更新({data['date']}),"
           f"耗时 {time.monotonic() - t0:.0f}s")
 
 

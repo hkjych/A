@@ -347,7 +347,7 @@ jobs:
         run: |
           git config user.name "proxy-node-bot"
           git config user.email "bot@proxy-node.dev"
-          git add -A output/ latest_urls.json
+          git add -A output/ scripts/latest_urls.json
           if git diff --cached --quiet; then
             echo "没有需要提交的变更"
             exit 0

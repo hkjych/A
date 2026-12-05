@@ -131,6 +131,7 @@ scripts/
   fetch_sources.py         # 抓固定订阅（含分享链接转 Clash、内容自检、失败重试）
   page_sources.py          # 页面型来源解析器（nodetoolbox / jichangg）
   scrape_page_sources.py   # 抓页面型来源的每日订阅
+  latest_urls.json         # yoyapai 最新文章信息（脚本生成）
   uri_to_clash.py          # ss/vmess/vless/trojan/hysteria2/tuic → Clash proxies
   audit_ports.py           # 端口审计（1..65535）：clash.yaml / box.json 门禁
   sanitize.py              # 清洗 + 名称唯一性 + 字段规范化 + 内核门禁
@@ -143,7 +144,6 @@ scripts/
   install_singbox.sh       # 取最新 sing-box 内核（只用于校验 box.json）
   mihomo.sha256            # 离线兜底校验和
 me                         # 本文
-latest_urls.json           # yoyapai 最新文章信息
 requirements.txt           # Python 依赖
 .github/workflows/scrape.yml
 ```
