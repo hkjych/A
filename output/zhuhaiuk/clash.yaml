@@ -1,0 +1,296 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+external-controller: 127.0.0.1:9090
+proxies:
+- name: NL
+  type: http
+  server: 161.129.60.66
+  port: 9443
+  tls: true
+  skip-cert-verify: true
+- name: US
+  type: http
+  server: brd.superproxy.io
+  port: 44445
+  username: brd-customer-hl_13d646af-zone-isp_proxy1-ip-176.100.139.152
+  password: 8h8yiwjh7k1k
+  tls: true
+- name: NL - 02
+  type: http
+  server: 45.11.56.133
+  port: 443
+  tls: true
+  sni: 45.11.56.133
+  skip-cert-verify: true
+- name: CZ
+  type: http
+  server: 193.35.104.196
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: TH
+  type: socks5
+  server: 102.129.139.97
+  port: 42000
+  username: 6ymFhLgB
+  password: wJEDdr08
+- name: US - 02
+  type: http
+  server: 138.199.35.196
+  port: 9002
+  tls: true
+  skip-cert-verify: true
+- name: IT
+  type: ss
+  server: 202.50.253.63
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: TH - 02
+  type: socks5
+  server: 151.246.109.86
+  port: 42000
+  username: AJ3d9gJw
+  password: 1pB7HV6u
+- name: SG
+  type: http
+  server: 154.26.139.14
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: NL - 03
+  type: vless
+  server: 13.141.51.162
+  port: 443
+  uuid: 1921f41b-3860-4a73-93c1-2d89e7b44b0b
+  tls: true
+  servername: 55661dt.nl9.hopnode.icu
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: 9e1s10bsHZ6Vj7yNyMOvwi0M-94A8REhBIOke_zJFRY
+    short-id: "e1fe01eaac657173"
+- name: TH - 03
+  type: socks5
+  server: 45.201.36.125
+  port: 62000
+  username: y2stTQnf
+  password: wj2sNvDu
+- name: HK
+  type: http
+  server: 202.85.53.25
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: NL - 04
+  type: http
+  server: 51.159.225.197
+  port: 19362
+  username: "null"
+  password: "null"
+  tls: true
+  skip-cert-verify: true
+- name: LT
+  type: http
+  server: 89.124.11.9
+  port: 443
+  tls: true
+  sni: 89.124.11.9
+  skip-cert-verify: true
+- name: NL - 05
+  type: http
+  server: 89.150.35.94
+  port: 443
+  username: "null"
+  password: "null"
+  tls: true
+  sni: 89.150.35.94
+  skip-cert-verify: true
+- name: JP
+  type: vless
+  server: 139.162.91.137
+  port: 443
+  uuid: 5e6575a1-459c-4077-ac3d-92dea966ad7c
+  tls: true
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+  reality-opts:
+    public-key: 4LfX16VwHkHQzoZ04o2VnO85N1o_Y8OcoJwfYdfaIGw
+    short-id: "0c0c806b"
+- name: NL - 06
+  type: http
+  server: 185.140.209.235
+  port: 443
+  username: "null"
+  password: "null"
+  tls: true
+  sni: 185.140.209.235
+  skip-cert-verify: true
+- name: NL - 07
+  type: http
+  server: 51.158.243.91
+  port: 443
+  username: "null"
+  password: None
+  tls: true
+  skip-cert-verify: true
+- name: NL - 08
+  type: http
+  server: 51.158.243.91
+  port: 443
+  username: "null"
+  password: "null"
+  tls: true
+  skip-cert-verify: true
+- name: VN
+  type: socks5
+  server: 221.133.22.51
+  port: 62000
+  username: KUs4xRXd
+  password: 480w0Yy4
+- name: NL - 09
+  type: http
+  server: 84.17.47.125
+  port: 9002
+  tls: true
+  sni: 84.17.47.125
+  skip-cert-verify: true
+- name: US - 03
+  type: http
+  server: brd.superproxy.io
+  port: 44445
+  username: brd-customer-hl_9221adb1-zone-isp_proxy1-ip-158.46.209.96
+  password: d0rfia3gczd6
+  tls: true
+- name: FR
+  type: http
+  server: 80.124.109.22
+  port: 8090
+  tls: true
+  skip-cert-verify: true
+- name: NL - 10
+  type: vless
+  server: 196.196.148.85
+  port: 443
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  tls: true
+  servername: 5d0319t.nl7.h1clayd.click
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
+    short-id: "361d0dd59c70516f"
+- name: NL - 11
+  type: vless
+  server: 5d0319t.nl7.h1clayd.click
+  port: 443
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  tls: true
+  servername: 5d0319t.nl7.h1clayd.click
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
+    short-id: "361d0dd59c70516f"
+- name: KR
+  type: http
+  server: by-us-fmt-5-edge-1.bringyour.com
+  port: 7167
+  username: 06H2VK1M24UEOEIK4IDHB9M81L8F4FO9BF0ALSHG28D1P0GJRV5UI7FBHO
+  password: x
+  tls: true
+  sni: by-us-fmt-5-edge-1.bringyour.com
+- name: KR - 02
+  type: http
+  server: by-us-fmt-5-edge-1.bringyour.com
+  port: 7167
+  username: 06H2VK1M24UEOEIK4IDHB9M81L8F4FO9BF0ALSHG28D1P0GJRV5UI7FBHO
+  password: x
+  tls: true
+- name: IT - 01
+  type: vless
+  server: 172.213.240.54
+  port: 443
+  uuid: 385773c5-dcda-436f-a271-7226ec6da178
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  servername: dl.google.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: NQNGpXmYPxeXuLlEQhWppsXRqCiv1MT2M5ry7gmVSAE
+    short-id: "8d068b86dc62227f"
+- name: SG - 01
+  type: vless
+  server: 163.128.99.186
+  port: 443
+  uuid: 08e8f802-15b1-4874-8ed5-724a869a359e
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.apple.com
+  client-fingerprint: safari
+  reality-opts:
+    public-key: PoU5h5MDdFiwPAjLSl0CkT4IKS_-UzfiAajXTerGv00
+    short-id: "52cec7b7cc6880ad"
+- name: FI - 01
+  type: vless
+  server: 185.223.57.105
+  port: 443
+  uuid: 92be0508-c375-42d1-a2ed-717ac362fd73
+  udp: true
+  network: grpc
+  tls: true
+  servername: b7fc52g.fi16.safetunn.shop
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: gNzfcjuvYxhC5lvUYrr_c4g4PvM0P8fHPU2onruZWTo
+    short-id: "7876171ef1d2a639"
+  grpc-opts:
+    grpc-service-name: "a27238d690f1"
+proxy-groups:
+- name: 选择出口
+  type: select
+  proxies:
+  - DIRECT
+  - NL
+  - US
+  - NL - 02
+  - CZ
+  - TH
+  - US - 02
+  - IT
+  - TH - 02
+  - SG
+  - NL - 03
+  - TH - 03
+  - HK
+  - NL - 04
+  - LT
+  - NL - 05
+  - JP
+  - NL - 06
+  - NL - 07
+  - NL - 08
+  - VN
+  - NL - 09
+  - US - 03
+  - FR
+  - NL - 10
+  - NL - 11
+  - KR
+  - KR - 02
+  - IT - 01
+  - SG - 01
+  - FI - 01
+rules:
+- GEOSITE,CN,DIRECT
+- GEOIP,CN,DIRECT
+- MATCH,选择出口

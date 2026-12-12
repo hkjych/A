@@ -1,0 +1,582 @@
+name: 定时抓取清洗节点
+
+on:
+  schedule:
+    - cron: '0 */4 * * *'        # 每 4 小时(UTC 00/04/08/12/16/20)
+  workflow_dispatch:             # 手动触发
+    inputs:
+      dry_run:
+        description: 只生成不提交(调试用)
+        type: boolean
+        default: false
+      test_latency:
+        description: 是否测延迟/可达性(false=跳过延迟测试)
+        type: boolean
+        default: true
+      test_bandwidth:
+        description: 是否测带宽(20MB 测速,false=跳过测速)
+        type: boolean
+        default: true
+      # 两个都选 false 时:A 直接合并(不测延迟/带宽)
+
+# 同一时间只跑一轮,避免两次运行互相 push 冲突
+concurrency:
+  group: scrape
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+  MIHOMO_VERSION: latest      # 自动取 MetaCubeX/mihomo 最新发行版;要锁定版本就写成 v1.19.33
+  MIHOMO_DIR: ${{ github.workspace }}/.cache/geo
+  # 各生成脚本顺手记下的「节点数」都写到这里;后面的结果汇总与 Telegram 通知
+  # 直接读这份,不再各自把 clash.yaml / box.json / sub.txt 重新解析一遍
+  # (T/clash.yaml 7.8 万节点 19MB,两份各解析一次要 80 秒上下)。
+  # 注意:workflow / job 级 env 里不能用 ${{ runner.* }}(只有 step 级才能用),
+  # 所以放 .cache/(已在 .gitignore,不会被提交),不要写成 ${{ runner.temp }}。
+  STATS_FILE: ${{ github.workspace }}/.cache/stats.json
+  # 节点测试的三个耗时常数(原本写死在命令行里,现在提到这里方便一次改动做对比;
+  # 默认值与原来完全一致,不改就还是老行为):
+  #   DELAY_CONCURRENCY —— 可达性/延迟测试的并发。7.9 万个待测节点按 128 并发
+  #     要跑约 600 波,这是整轮 22 分钟里最贵的一段;提到 192/256 能近似成正比
+  #     缩短,但并发过高会让一部分本来可用的节点超时被误杀,建议先手动触发一次
+  #     看「可达节点数」有没有明显下降再定。
+  #   SPEED_CONCURRENCY / SPEED_MAX_NODES —— 测速并发与最多测速节点数。
+  DELAY_CONCURRENCY: "128"
+  SPEED_CONCURRENCY: "128"
+  SPEED_MAX_NODES: "6000"
+
+jobs:
+  scrape:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    steps:
+      # 记下 job 真正开始执行的时刻（不含排队），供最后的 Telegram 通知算耗时
+      - name: 记录触发来源
+        run: |
+          echo "触发方式: ${{ github.event_name }}"
+          echo "来源仓库: ${{ github.event.client_payload.source }}"
+          echo "来源运行: ${{ github.event.client_payload.run_url }}"
+          echo "来源结论: ${{ github.event.client_payload.conclusion }}"
+          echo "发送时间: ${{ github.event.client_payload.sent_at }}"
+
+      - name: 记录任务开始时间
+        run: echo "JOB_STARTED_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
+
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Setup Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # 只缓存地理库(几十 MB、几乎不变);内核本身每轮按最新版重新下载,
+      # 避免缓存把版本钉死,也省掉"版本一变就得换 key"的麻烦。
+      - name: 缓存地理库
+        uses: actions/cache@v6.1.0
+        with:
+          path: .cache/geo
+          key: geo-${{ runner.arch }}-v1
+
+      - name: Install mihomo core
+        env:
+          GH_TOKEN: ${{ github.token }}   # 带上 token:匿名 60 次/小时会被限流
+        run: bash scripts/install_mihomo.sh
+
+      # 只为校验生成的 box.json（sing-box 格式）；装不上就跳过校验，不阻断发布
+      - name: Install sing-box core（校验 box.json 用）
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}   # 同上,避免 release API 匿名限流
+        run: bash scripts/install_singbox.sh
+
+      # 自建 20MB 测速文件(私有 release 资产匿名不可读时本轮跳过,测速自动只用 Cloudflare)
+      - name: "确保 20MB 测速文件已发布(release: test)"
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/ensure_speedtest_asset.sh
+
+      # 抓取步骤都用 `|| echo warning` 容错,语法/清单错误会被吞到后面才爆;
+      # 这里先做一次静态自检,坏掉立刻红,报错位置也更直接。
+      - name: 脚本自检(语法 + 来源清单格式)
+        run: |
+          python - <<'PY'
+          import pathlib
+          import sys
+
+          errs = []
+          for p in sorted(pathlib.Path("scripts").glob("*.py")):
+              try:
+                  compile(p.read_text(encoding="utf-8"), str(p), "exec")
+              except SyntaxError as e:
+                  errs.append(f"{p}:{e.lineno}: {e.msg}")
+          if errs:  # 语法不过就别 import 了,否则只会抛原始 traceback
+              raise SystemExit("[FAIL] 脚本语法错误:\n  " + "\n  ".join(errs))
+
+          sys.path.insert(0, str(pathlib.Path("scripts").resolve()))
+          import sources
+
+          errs = [
+              f"SOURCES[{k!r}] 应为 (名称, 主页) 两元组, 实际 {v!r}"
+              for k, v in sources.SOURCES.items()
+              if not (isinstance(v, tuple) and len(v) == 2 and all(isinstance(x, str) for x in v))
+          ]
+          errs += [
+              f"FETCH_URLS[{k!r}] 应为字符串, 实际 {v!r}"
+              for k, v in sources.FETCH_URLS.items()
+              if not isinstance(v, str)
+          ]
+          # 每个 FETCH_URLS 来源都必须有 SOURCES 条目,否则 sanitize.py 的
+          # --source choices 会直接拒绝,该来源永远发不出去
+          errs += [
+              f"FETCH_URLS[{k!r}] 没有对应的 SOURCES 条目"
+              for k in sources.FETCH_URLS
+              if k not in sources.SOURCES
+          ]
+          if errs:
+              raise SystemExit("[FAIL] 自检未通过:\n  " + "\n  ".join(errs))
+
+          print("[OK] 语法与来源清单正常: SOURCES %d 个, FETCH_URLS %d 个"
+                % (len(sources.SOURCES), len(sources.FETCH_URLS)))
+          print("     抓取来源: %s" % ", ".join(sorted(sources.FETCH_URLS)))
+          print("     非 fetch 来源: %s"
+                % ", ".join(sorted(set(sources.SOURCES) - set(sources.FETCH_URLS))))
+          PY
+
+      # 私有仓库: release 资产匿名不可读, 测速统一用 Cloudflare
+      #
+      # 四个抓取任务互相独立,写的是不同目录:
+      #   scraper --skip-yoyapai -> output/T
+      #   scraper --skip-crawl   -> output/yoyapai + scripts/latest_urls.json
+      #   fetch_sources.py       -> output/<固定订阅来源>
+      #   scrape_page_sources.py -> output/<页面型来源>
+      # 并行跑,总耗时 ≈ 最慢的那个(scraper 的爬虫),而不是四个相加;
+      # 每个任务单独记日志、跑完按原顺序打印,失败照旧各发一条 warning。
+      - name: 并行抓取节点（爬虫 + yoyapai + 固定订阅 + 页面型来源）
+        run: |
+          set -uo pipefail
+          logdir="${RUNNER_TEMP:-/tmp}/fetchlogs"
+          mkdir -p "$logdir"
+          python scripts/scraper.py --skip-yoyapai >"$logdir/crawl.log" 2>&1 & pid_crawl=$!
+          python scripts/scraper.py --skip-crawl >"$logdir/yoyapai.log" 2>&1 & pid_yoyapai=$!
+          python scripts/fetch_sources.py >"$logdir/fetch.log" 2>&1 & pid_fetch=$!
+          python scripts/scrape_page_sources.py >"$logdir/page.log" 2>&1 & pid_page=$!
+
+          rc_crawl=0;   wait "$pid_crawl"   || rc_crawl=$?
+          rc_yoyapai=0; wait "$pid_yoyapai" || rc_yoyapai=$?
+          rc_fetch=0;   wait "$pid_fetch"   || rc_fetch=$?
+          rc_page=0;    wait "$pid_page"    || rc_page=$?
+
+          for pair in "crawl:$rc_crawl:爬虫(T)" "yoyapai:$rc_yoyapai:yoyapai" \
+                      "fetch:$rc_fetch:固定订阅来源" "page:$rc_page:页面型来源"; do
+            name=${pair%%:*}; rest=${pair#*:}; rc=${rest%%:*}; label=${rest#*:}
+            echo "──────── $label ────────"
+            cat "$logdir/$name.log" || true
+            if [ "$rc" -ne 0 ]; then
+              echo "::warning::$label 抓取失败(退出码 $rc),跳过该来源"
+            fi
+          done
+
+      - name: Sanitize + 内核门禁 + 发布
+        run: |
+          published=0
+          for f in output/*/clash.raw.yaml; do
+            [ -e "$f" ] || continue
+            src=$(basename "$(dirname "$f")")
+            dst="output/$src/clash.yaml"
+            args=(--source "$src" --mihomo "$MIHOMO_BIN")
+            if [ "${MIHOMO_GATE:-0}" = "1" ]; then
+              args+=(--gate --mihomo-dir "$MIHOMO_DIR")
+            fi
+            if python scripts/sanitize.py "$f" "$dst" "${args[@]}"; then
+              published=$((published+1))
+              echo "  [OK] $src 已发布"
+            else
+              echo "::warning::$src 清洗/内核校验失败，保留上一版 $dst"
+            fi
+          done
+          rm -f output/*/clash.raw.yaml
+          echo "本轮成功发布来源数: $published"
+          if [ "$published" -eq 0 ]; then
+            echo "::warning::本轮没有任何来源成功发布（可能全部抓取失败）"
+          fi
+
+      - name: 来源清单一致性检查
+        run: python scripts/check_sources.py
+
+      - name: 可达性 + 测速 + 生成 A
+        run: |
+          INPUTS=$(python scripts/list_inputs.py)
+          echo "输入: $INPUTS"
+          if [ -z "$INPUTS" ]; then
+            echo "::error::没有可用的来源文件"; exit 1
+          fi
+          # 手动触发时可以关掉延迟/带宽测试;两个都关 = 直接合并
+          TEST_LATENCY="${{ inputs.test_latency }}"
+          TEST_BANDWIDTH="${{ inputs.test_bandwidth }}"
+          FLAGS=""
+          if [ "$TEST_LATENCY" = "false" ] && [ "$TEST_BANDWIDTH" = "false" ]; then
+            FLAGS="--merge-only"
+            echo "手动参数: 不测延迟/带宽 -> A 直接合并"
+          else
+            if [ "$TEST_LATENCY" = "false" ]; then FLAGS="$FLAGS --no-delay"; fi
+            if [ "$TEST_BANDWIDTH" = "false" ]; then FLAGS="$FLAGS --no-speed"; fi
+            echo "手动参数: test_latency=${TEST_LATENCY:-true} test_bandwidth=${TEST_BANDWIDTH:-true}"
+          fi
+          python scripts/test_nodes.py $INPUTS -o output/A/clash.yaml $FLAGS \
+            --mihomo "$MIHOMO_BIN" \
+            --concurrency "${DELAY_CONCURRENCY:-128}" \
+            --timeout-ms 4500 \
+            --speed-max-nodes "${SPEED_MAX_NODES:-6000}" \
+            --speed-concurrency "${SPEED_CONCURRENCY:-128}" \
+            --speed-timeout 5 \
+            --speed-latency-timeout 3 \
+            --fast-threshold 2.0 \
+            --speed-bytes 20000000 \
+            || echo "::warning::A 生成失败（节点测试异常），保留上一版"
+
+      - name: 校验 A
+        run: |
+          if [ "${MIHOMO_GATE:-0}" = "1" ]; then
+            for f in output/A/clash.yaml; do
+              [ -f "$f" ] || { echo "::warning::$f 不存在，跳过"; continue; }
+              "$MIHOMO_BIN" -t -d "$MIHOMO_DIR" -f "$f" \
+                && echo "[OK] $f 内核校验通过" \
+                || { echo "::error::$f 未通过内核校验"; exit 1; }
+            done
+          else
+            echo "::warning::跳过 A 内核校验（地理库不可用）"
+          fi
+
+      # 端口必须是 1..65535:sing-box 的 server_port 是 uint16,
+      # 一条 port=114514 的垃圾节点就能让整份 box.json FATAL。
+      - name: 端口审计（sing-box uint16 门禁）
+        run: |
+          set -euo pipefail
+          for f in output/A/clash.yaml; do
+            if [ ! -f "$f" ]; then
+              echo "::warning::$f 不存在，跳过端口审计"
+              continue
+            fi
+            python scripts/audit_ports.py --strict "$f"
+          done
+
+      # 只把 A 精选翻成 sing-box 的 box.json（精简格式：只有 outbounds +
+      # endpoints，tag 沿用节点名）。
+      # 逐份过两道门:
+      #   1) 端口审计（uint16 越界/非数字）
+      #   2) sing-box check
+      # 任一不过:保留上一版,但本轮 run 记失败 —— 不再用 ::warning:: 把
+      # 失败吞成“绿色的 run + 旧的产物”。
+      - name: 生成 sing-box 节点清单（box.json）
+        run: |
+          set -uo pipefail
+          converted=0
+          failed=0
+          for src in output/A/clash.yaml; do
+            if [ ! -f "$src" ]; then
+              echo "::warning::$src 不存在，跳过"
+              continue
+            fi
+            dst="$(dirname "$src")/box.json"
+            if ! python scripts/clash_to_singbox.py "$src" -o "$dst.tmp" --nodes-only; then
+              rm -f "$dst.tmp"
+              echo "::error::$src 转 sing-box 失败，保留上一版 $dst"
+              failed=1
+              continue
+            fi
+            if ! python scripts/audit_ports.py --strict "$dst.tmp"; then
+              rm -f "$dst.tmp"
+              echo "::error::$dst 仍有越界端口，保留上一版"
+              failed=1
+              continue
+            fi
+            if [ -n "${SINGBOX_BIN:-}" ] && [ -x "${SINGBOX_BIN:-}" ]; then
+              if ! "$SINGBOX_BIN" check -c "$dst.tmp"; then
+                echo "::error::$dst 未通过 sing-box 内核校验，保留上一版"
+                rm -f "$dst.tmp"
+                failed=1
+                continue
+              fi
+              echo "[OK] $dst 内核校验通过"
+            else
+              echo "::warning::没有 sing-box 内核，跳过校验（box.json 照常生成）"
+            fi
+            mv -f "$dst.tmp" "$dst"
+            converted=$((converted+1))
+          done
+          echo "本轮生成 box.json: $converted 个（失败 $failed 个）"
+          if [ "$failed" -ne 0 ]; then
+            echo "::error::有 $failed 份 box.json 未通过校验，本轮失败"
+            exit 1
+          fi
+
+      # A 精选的同一批节点再出一份 base64 订阅（sub.txt）：Loom / Shadowrocket
+      # 这类只吃分享链接的客户端可以直接用；节点、顺序、名字都与 clash.yaml 一致。
+      # 失败只记警告，不挡 clash.yaml / box.json 的发布。
+      - name: 生成 base64 订阅（sub.txt）
+        run: |
+          if [ ! -f output/A/clash.yaml ]; then
+            echo "::warning::output/A/clash.yaml 不存在，跳过 sub.txt"
+            exit 0
+          fi
+          python scripts/clash_to_sub.py output/A/clash.yaml -o output/A/sub.txt --min 1 \
+            || echo "::warning::sub.txt 生成失败，保留上一版"
+
+      - name: 结果汇总
+        if: always()
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import glob
+          import os
+          import sys
+
+          sys.path.insert(0, os.path.join(os.getcwd(), "scripts"))
+          import stats
+
+          # 节点数直接取生成阶段记下的统计:写 clash.yaml / box.json / sub.txt 的
+          # 脚本本来就知道自己写了多少个,没必要在这里把 19MB 的 T/clash.yaml
+          # 再解析一遍。只有本轮没重生、统计里查不到的文件才兜底:
+          # clash.yaml 按行扫 proxies 段(约 0.1 秒/19MB),box/sub 才真解析。
+          STATS = stats.load()
+
+          def count_of(path, kind):
+              entry = STATS.get(stats.rel(path))
+              if isinstance(entry, dict) and isinstance(entry.get("count"), int):
+                  return entry["count"], True
+              if kind == "clash":
+                  return stats.fast_count(path, "clash"), False
+              if kind == "box":
+                  try:
+                      import json
+                      d = json.load(open(path, encoding="utf-8")) or {}
+                      return len(d.get("outbounds") or []) + len(d.get("endpoints") or []), False
+                  except Exception:
+                      return None, False
+              if kind == "sub":
+                  try:
+                      import base64
+                      raw = open(path, "rb").read()
+                      try:
+                          body = base64.b64decode(raw, validate=False).decode("utf-8", "replace")
+                          if "://" not in body:
+                              raise ValueError("不是 base64 订阅")
+                      except Exception:
+                          body = raw.decode("utf-8", "replace")
+                      return sum(1 for ln in body.splitlines() if ln.strip()), False
+                  except Exception:
+                      return None, False
+              return None, False
+
+          fallback = 0
+          print("## 本轮产物\n")
+          print("| 文件 | 节点数 | 大小 |")
+          print("| --- | --- | --- |")
+          rows_c = []
+          for f in glob.glob("output/*/clash.yaml"):
+              n, from_stats = count_of(f, "clash")
+              if not from_stats:
+                  fallback += 1
+              size = os.path.getsize(f) / 1024 / 1024
+              if n is None:
+                  print(f"| `{f}` | 计数失败 | {size:.2f} MB |")
+              else:
+                  # A 置顶，其余按节点数从多到少
+                  rows_c.append((f, n, size))
+          rows_c.sort(key=lambda t: (0, 0, "") if t[0] == "output/A/clash.yaml" else (1, -t[1], t[0]))
+          for f, n, size in rows_c:
+              print(f"| `{f}` | {n} | {size:.2f} MB |")
+
+          boxes = sorted(glob.glob("output/*/box.json"),
+                         key=lambda p: ({"output/A/box.json": 0}.get(p, 9), p))
+          if boxes:
+              print("\n## sing-box 节点清单\n")
+              print("| 文件 | 节点数 | 大小 |")
+              print("| --- | --- | --- |")
+              for f in boxes:
+                  n, from_stats = count_of(f, "box")
+                  if not from_stats:
+                      fallback += 1
+                  size = os.path.getsize(f) / 1024 / 1024
+                  print(f"| `{f}` | {'计数失败' if n is None else n} | {size:.2f} MB |")
+
+          if fallback:
+              print(f"\n> 其中 {fallback} 份本轮未重新生成（或统计缺失）,节点数是兜底数出来的。")
+          PY
+
+      - name: Commit and push
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.dry_run != true }}
+        run: |
+          git config user.name "proxy-node-bot"
+          git config user.email "bot@proxy-node.dev"
+          git add -A output/ scripts/latest_urls.json
+          if git diff --cached --quiet; then
+            echo "没有需要提交的变更"
+            exit 0
+          fi
+          git diff --cached --stat | tail -5
+          git commit -m "update: $(TZ=Asia/Shanghai date +%Y-%m-%d) 节点订阅"
+          # 订阅产物是每次运行重新生成的,远端若在本次运行期间也提交过,
+          # 合并时一律保留"本轮生成"的内容(生成物没有合并的意义)。
+          for i in 1 2 3; do
+            git fetch origin "${GITHUB_REF_NAME}"
+            if git rebase -X theirs "origin/${GITHUB_REF_NAME}"; then
+              if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+                echo "推送成功"
+                exit 0
+              fi
+            else
+              git rebase --abort || true
+              echo "::warning::远端与本地都改过生成物,改用 merge 保留本轮产物"
+              if git merge -X ours --no-edit "origin/${GITHUB_REF_NAME}" \
+                 && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+                echo "推送成功(merge)"
+                exit 0
+              fi
+            fi
+            echo "::warning::第 $i 次推送失败，5 秒后重试"
+            sleep 5
+          done
+          echo "::error::推送失败"
+          exit 1
+
+      - name: Telegram 通知
+        if: always()
+        # 通知是旁路：bot 被踢 / chat_id 失效 / 网络不通 / 报文解析出错，
+        # 一律只记警告，不改变本轮结论；抓取与推送完成就算这一轮完成。
+        continue-on-error: true
+        env:
+          TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+          JOB_STATUS: ${{ job.status }}
+          RUN_STARTED_AT: ${{ github.run_started_at }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$TG_TOKEN" ] || [ -z "$TG_CHAT" ]; then
+            echo "::warning::未配置 TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID，跳过通知"
+            exit 0
+          fi
+          python3 - <<'PY' || echo "::warning::通知脚本异常退出，已忽略（不影响本轮结果）"
+          import os, sys, urllib.parse, urllib.request
+
+          status = (os.environ.get("JOB_STATUS") or "unknown").strip()
+          icon, title = {
+              "success":   ("✅", "抓取任务成功"),
+              "failure":   ("❌", "抓取任务失败"),
+              "cancelled": ("⚠️", "抓取任务被取消"),
+          }.get(status, ("ℹ️", "抓取任务结束"))
+
+          # 节点数直接用「生成时顺手记下」的统计:clash.yaml / box.json / sub.txt
+          # 都是本轮刚写出来的,数量在写的时候就知道了;这里不再把 19MB 的
+          # T/clash.yaml 重新解析一遍,也不再 base64 解码 sub.txt 数行。
+          # 统计里查不到(本轮没重生、用的是上一版)才兜底。
+          sys.path.insert(0, os.path.join(os.getcwd(), "scripts"))
+          import stats
+
+          STATS = stats.load()
+
+          def num(path, kind):
+              entry = STATS.get(stats.rel(path))
+              if isinstance(entry, dict) and isinstance(entry.get("count"), int):
+                  return entry["count"]
+              if kind == "clash":
+                  return stats.fast_count(path, "clash")     # 兜底:按行扫,不解析
+              if kind == "box":
+                  try:
+                      import json
+                      d = json.load(open(path, encoding="utf-8")) or {}
+                      return len(d.get("outbounds") or []) + len(d.get("endpoints") or [])
+                  except Exception:
+                      return None
+              if kind == "sub":
+                  try:
+                      import base64
+                      raw = open(path, "rb").read()
+                      try:
+                          body = base64.b64decode(raw, validate=False).decode("utf-8", "replace")
+                          if "://" not in body:
+                              raise ValueError("不是 base64 订阅")
+                      except Exception:
+                          body = raw.decode("utf-8", "replace")
+                      return sum(1 for ln in body.splitlines() if ln.strip())
+                  except Exception:
+                      return None
+              return None
+
+          def row(label, path, kind):
+              if not os.path.exists(path):
+                  return f"{label} 未生成"
+              size = os.path.getsize(path) / 1024 / 1024
+              n = num(path, kind)
+              return f"{label} {size:.2f} MB" if n is None else f"{label} {n} 个 · {size:.2f} MB"
+
+          # 只报这几份产物;A 的 sing-box 清单与 base64 订阅紧跟在 A 那行后面
+          rows = [
+              row("A", "output/A/clash.yaml", "clash"),
+              row("A-box", "output/A/box.json", "box"),
+              row("A-sub", "output/A/sub.txt", "sub"),
+              row("T", "output/T/clash.yaml", "clash"),
+          ]
+
+          # 任务开始时间与运行消耗时间
+          # JOB_STARTED_AT 来自第一步的 date -u（不含排队）；
+          # 拿不到时退回 github.run_started_at（含排队时间）。
+          from datetime import datetime, timedelta, timezone
+
+          CST = timezone(timedelta(hours=8))
+
+          def _parse_iso(ts):
+              ts = (ts or "").strip()
+              if not ts:
+                  return None
+              try:
+                  dt = datetime.fromisoformat(ts.replace("Z", "+00:00"))
+              except ValueError:
+                  return None
+              return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+
+          started = _parse_iso(os.environ.get("JOB_STARTED_AT")) or _parse_iso(
+              os.environ.get("RUN_STARTED_AT"))
+          timing = []
+          if started:
+              elapsed = max(0, int((datetime.now(timezone.utc) - started).total_seconds()))
+              hours, rest = divmod(elapsed, 3600)
+              minutes, seconds = divmod(rest, 60)
+              if hours:
+                  duration = f"{hours} 小时 {minutes} 分 {seconds} 秒"
+              elif minutes:
+                  duration = f"{minutes} 分 {seconds} 秒"
+              else:
+                  duration = f"{seconds} 秒"
+              timing = [
+                  f"🕐 开始: {started.astimezone(CST):%H:%M}",
+                  f"⌛ 耗时: {duration}",
+              ]
+
+          lines = [f"{icon} <b>{title}</b>", "", *rows]
+          if timing:
+              lines += ["", *timing]
+          lines += ["", f'<a href="{os.environ.get("RUN_URL", "")}">运行详情</a>']
+          text = "\n".join(lines)
+
+          payload = urllib.parse.urlencode({
+              "chat_id": os.environ["TG_CHAT"],
+              "text": text,
+              "parse_mode": "HTML",
+              "disable_web_page_preview": "true",
+          }).encode()
+          url = "https://api.telegram.org/bot%s/sendMessage" % os.environ["TG_TOKEN"]
+          try:
+              with urllib.request.urlopen(urllib.request.Request(url, data=payload), timeout=30) as r:
+                  print("Telegram 通知已发送:", r.read().decode()[:200])
+          except Exception as e:
+              print("::warning::Telegram 通知发送失败:", e)
+          PY
