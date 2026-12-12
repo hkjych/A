@@ -4,292 +4,285 @@ mode: rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
+- name: PH
+  type: http
+  server: brd.superproxy.io
+  port: 44445
+  username: brd-customer-hl_e2492c71-zone-isp_proxy1-ip-72.56.137.42
+  password: 8ajed28p064z
+  tls: true
 - name: NL
   type: http
-  server: 161.129.60.66
-  port: 9443
+  server: 84.17.47.124
+  port: 9002
+  username: "null"
+  password: "null"
   tls: true
+  skip-cert-verify: true
+- name: "DE"
+  type: http
+  server: 158.173.154.5
+  port: 9002
+  username: "null"
+  password: "null"
+  tls: true
+  sni: 158.173.154.5
   skip-cert-verify: true
 - name: US
   type: http
-  server: brd.superproxy.io
-  port: 44445
-  username: brd-customer-hl_13d646af-zone-isp_proxy1-ip-176.100.139.152
-  password: 8h8yiwjh7k1k
-  tls: true
-- name: NL - 02
-  type: http
-  server: 45.11.56.133
-  port: 443
-  tls: true
-  sni: 45.11.56.133
-  skip-cert-verify: true
-- name: CZ
-  type: http
-  server: 193.35.104.196
-  port: 443
+  server: 24.142.229.178
+  port: 8090
+  username: "null"
+  password: "null"
   tls: true
   skip-cert-verify: true
-- name: TH
-  type: socks5
-  server: 102.129.139.97
-  port: 42000
-  username: 6ymFhLgB
-  password: wJEDdr08
 - name: US - 02
   type: http
-  server: 138.199.35.196
+  server: brd.superproxy.io
+  port: 44445
+  username: brd-customer-hl_e5e77144-zone-isp_proxy1-ip-158.46.130.136
+  password: lloe5qsu194c
+  tls: true
+  sni: brd.superproxy.io
+- name: US - 03
+  type: http
+  server: 50.184.176.222
+  port: 8090
+  tls: true
+  sni: 50.184.176.222
+  skip-cert-verify: true
+- name: US - 04
+  type: http
+  server: brd.superproxy.io
+  port: 44445
+  username: brd-customer-hl_4f3e0f76-zone-isp_proxy1-ip-31.204.21.146
+  password: wxm83mqupmpl
+  tls: true
+  sni: brd.superproxy.io
+- name: US - 05
+  type: http
+  server: 138.199.35.202
+  port: 9002
+  username: "null"
+  password: "null"
+  tls: true
+  sni: 138.199.35.202
+  skip-cert-verify: true
+- name: DE - 02
+  type: vless
+  server: 196.196.148.187
+  port: 443
+  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+  flow: xtls-rprx-vision
+  tls: true
+  servername: 33999at.de22.hopnode.icu
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: HTvcrX7gBbvxwZ_0Ok-P8fB_3tYJI_AxdnLi6qzpW2Q
+    short-id: "217d9020b82aa769"
+- name: PL
+  type: vless
+  server: 45.92.143.22
+  port: 443
+  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
+  tls: true
+  servername: 95e489t.pl17.hopnode.icu
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: tLuVW5LqFhQhjS23o7qxFzBABF_wqm_IOz_G9oKcoz4
+    short-id: "1463e3da6fb051f8"
+- name: US - 06
+  type: http
+  server: brd.superproxy.io
+  port: 44445
+  username: brd-customer-hl_0c63a32e-zone-isp_proxy1-ip-178.171.61.129
+  password: pxcq0elxyl75
+  tls: true
+  sni: brd.superproxy.io
+- name: SG
+  type: http
+  server: 66.42.49.247
+  port: 8443
+  tls: true
+  sni: 66.42.49.247
+  skip-cert-verify: true
+- name: US - 07
+  type: http
+  server: 38.28.185.166
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: FR
+  type: http
+  server: 80.15.99.54
+  port: 8090
+  tls: true
+  sni: 80.15.99.54
+  skip-cert-verify: true
+- name: US - 08
+  type: http
+  server: brd.superproxy.io
+  port: 44445
+  username: brd-customer-hl_1558b96b-zone-isp_proxy1-ip-31.204.16.249
+  password: mrlo2mp61vrn
+  tls: true
+  sni: brd.superproxy.io
+- name: US - 09
+  type: socks5
+  server: 104.168.249.36
+  port: 1080
+  username: test123
+  password: test123
+- name: US - 10
+  type: http
+  server: 138.199.35.205
   port: 9002
   tls: true
   skip-cert-verify: true
+- name: DE - 03
+  type: http
+  server: 158.173.154.4
+  port: 9002
+  tls: true
+  skip-cert-verify: true
+- name: US - 11
+  type: http
+  server: brd.superproxy.io
+  port: 44445
+  username: brd-customer-hl_e5e77144-zone-isp_proxy1-ip-158.46.131.28
+  password: lloe5qsu194c
+  tls: true
+  sni: brd.superproxy.io
+- name: NL - 02
+  type: http
+  server: 84.17.47.146
+  port: 9002
+  username: "null"
+  password: "null"
+  tls: true
+  skip-cert-verify: true
+- name: US - 12
+  type: http
+  server: 38.28.193.1
+  port: 443
+  tls: true
+  sni: 38.28.193.1
+  skip-cert-verify: true
+- name: PL - 02
+  type: http
+  server: 151.115.54.133
+  port: 443
+  username: "null"
+  password: "null"
+  tls: true
+  sni: 151.115.54.133
+  skip-cert-verify: true
+- name: HK
+  type: socks5
+  server: 47.242.19.215
+  port: 8899
+  username: admin
+  password: admin
+- name: HK - 02
+  type: socks5
+  server: 2.26.204.46
+  port: 31003
+  username: socks
+  password: pLBgZ2mOWDopvTI6CUWu5ZkI
+- name: JP
+  type: socks5
+  server: 101.36.104.46
+  port: 10808
+- name: JP - 02
+  type: socks5
+  server: 101.36.104.239
+  port: 10808
+- name: KR
+  type: socks5
+  server: 183.106.215.208
+  port: 1080
+- name: KR - 02
+  type: socks5
+  server: 121.169.46.116
+  port: 1090
 - name: IT
   type: ss
-  server: 202.50.253.63
+  server: 202.50.253.72
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: TH - 02
-  type: socks5
-  server: 151.246.109.86
-  port: 42000
-  username: AJ3d9gJw
-  password: 1pB7HV6u
-- name: SG
-  type: http
-  server: 154.26.139.14
-  port: 443
-  tls: true
-  skip-cert-verify: true
-- name: NL - 03
+- name: IT - 02
+  type: ss
+  server: 202.50.253.99
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: DE - 01
   type: vless
-  server: 13.141.51.162
+  server: 89.150.40.253
   port: 443
-  uuid: 1921f41b-3860-4a73-93c1-2d89e7b44b0b
-  tls: true
-  servername: 55661dt.nl9.hopnode.icu
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: 9e1s10bsHZ6Vj7yNyMOvwi0M-94A8REhBIOke_zJFRY
-    short-id: "e1fe01eaac657173"
-- name: TH - 03
-  type: socks5
-  server: 45.201.36.125
-  port: 62000
-  username: y2stTQnf
-  password: wj2sNvDu
-- name: HK
-  type: http
-  server: 202.85.53.25
-  port: 443
-  tls: true
-  skip-cert-verify: true
-- name: NL - 04
-  type: http
-  server: 51.159.225.197
-  port: 19362
-  username: "null"
-  password: "null"
-  tls: true
-  skip-cert-verify: true
-- name: LT
-  type: http
-  server: 89.124.11.9
-  port: 443
-  tls: true
-  sni: 89.124.11.9
-  skip-cert-verify: true
-- name: NL - 05
-  type: http
-  server: 89.150.35.94
-  port: 443
-  username: "null"
-  password: "null"
-  tls: true
-  sni: 89.150.35.94
-  skip-cert-verify: true
-- name: JP
-  type: vless
-  server: 139.162.91.137
-  port: 443
-  uuid: 5e6575a1-459c-4077-ac3d-92dea966ad7c
-  tls: true
-  servername: itunes.apple.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-  reality-opts:
-    public-key: 4LfX16VwHkHQzoZ04o2VnO85N1o_Y8OcoJwfYdfaIGw
-    short-id: "0c0c806b"
-- name: NL - 06
-  type: http
-  server: 185.140.209.235
-  port: 443
-  username: "null"
-  password: "null"
-  tls: true
-  sni: 185.140.209.235
-  skip-cert-verify: true
-- name: NL - 07
-  type: http
-  server: 51.158.243.91
-  port: 443
-  username: "null"
-  password: None
-  tls: true
-  skip-cert-verify: true
-- name: NL - 08
-  type: http
-  server: 51.158.243.91
-  port: 443
-  username: "null"
-  password: "null"
-  tls: true
-  skip-cert-verify: true
-- name: VN
-  type: socks5
-  server: 221.133.22.51
-  port: 62000
-  username: KUs4xRXd
-  password: 480w0Yy4
-- name: NL - 09
-  type: http
-  server: 84.17.47.125
-  port: 9002
-  tls: true
-  sni: 84.17.47.125
-  skip-cert-verify: true
-- name: US - 03
-  type: http
-  server: brd.superproxy.io
-  port: 44445
-  username: brd-customer-hl_9221adb1-zone-isp_proxy1-ip-158.46.209.96
-  password: d0rfia3gczd6
-  tls: true
-- name: FR
-  type: http
-  server: 80.124.109.22
-  port: 8090
-  tls: true
-  skip-cert-verify: true
-- name: NL - 10
-  type: vless
-  server: 196.196.148.85
-  port: 443
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  tls: true
-  servername: 5d0319t.nl7.h1clayd.click
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
-    short-id: "361d0dd59c70516f"
-- name: NL - 11
-  type: vless
-  server: 5d0319t.nl7.h1clayd.click
-  port: 443
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  tls: true
-  servername: 5d0319t.nl7.h1clayd.click
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
-    short-id: "361d0dd59c70516f"
-- name: KR
-  type: http
-  server: by-us-fmt-5-edge-1.bringyour.com
-  port: 7167
-  username: 06H2VK1M24UEOEIK4IDHB9M81L8F4FO9BF0ALSHG28D1P0GJRV5UI7FBHO
-  password: x
-  tls: true
-  sni: by-us-fmt-5-edge-1.bringyour.com
-- name: KR - 02
-  type: http
-  server: by-us-fmt-5-edge-1.bringyour.com
-  port: 7167
-  username: 06H2VK1M24UEOEIK4IDHB9M81L8F4FO9BF0ALSHG28D1P0GJRV5UI7FBHO
-  password: x
-  tls: true
-- name: IT - 01
-  type: vless
-  server: 172.213.240.54
-  port: 443
-  uuid: 385773c5-dcda-436f-a271-7226ec6da178
-  udp: true
-  network: tcp
-  flow: xtls-rprx-vision
-  tls: true
-  servername: dl.google.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: NQNGpXmYPxeXuLlEQhWppsXRqCiv1MT2M5ry7gmVSAE
-    short-id: "8d068b86dc62227f"
-- name: SG - 01
-  type: vless
-  server: 163.128.99.186
-  port: 443
-  uuid: 08e8f802-15b1-4874-8ed5-724a869a359e
-  udp: true
-  network: tcp
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.apple.com
-  client-fingerprint: safari
-  reality-opts:
-    public-key: PoU5h5MDdFiwPAjLSl0CkT4IKS_-UzfiAajXTerGv00
-    short-id: "52cec7b7cc6880ad"
-- name: FI - 01
-  type: vless
-  server: 185.223.57.105
-  port: 443
-  uuid: 92be0508-c375-42d1-a2ed-717ac362fd73
+  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
   udp: true
   network: grpc
   tls: true
-  servername: b7fc52g.fi16.safetunn.shop
+  servername: c2a3fcg.de27.hopnode.icu
   client-fingerprint: firefox
   reality-opts:
-    public-key: gNzfcjuvYxhC5lvUYrr_c4g4PvM0P8fHPU2onruZWTo
-    short-id: "7876171ef1d2a639"
+    public-key: l9xUk5kMSafuW-cA6mn1lGqS4cgIL58RP-zv90C3j1s
+    short-id: "54a479e84023e8c0"
   grpc-opts:
-    grpc-service-name: "a27238d690f1"
+    grpc-service-name: "7b9452553f64"
+- name: LT - 01
+  type: vless
+  server: 45.15.179.54
+  port: 443
+  uuid: 891f0db1-7a8c-40b5-9c47-39f540e12c64
+  udp: true
+  network: tcp
+  tls: true
+  servername: bdc5a0t.lt4.h1clayd.click
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: I-cI3okOx4SiWx96IJOm9T0EZV-MX_7NwZ4DeKS1WDo
+    short-id: "0b7a02ad3ef5b4e3"
 proxy-groups:
 - name: 选择出口
   type: select
   proxies:
   - DIRECT
+  - PH
   - NL
+  - "DE"
   - US
-  - NL - 02
-  - CZ
-  - TH
   - US - 02
-  - IT
-  - TH - 02
-  - SG
-  - NL - 03
-  - TH - 03
-  - HK
-  - NL - 04
-  - LT
-  - NL - 05
-  - JP
-  - NL - 06
-  - NL - 07
-  - NL - 08
-  - VN
-  - NL - 09
   - US - 03
+  - US - 04
+  - US - 05
+  - DE - 02
+  - PL
+  - US - 06
+  - SG
+  - US - 07
   - FR
-  - NL - 10
-  - NL - 11
+  - US - 08
+  - US - 09
+  - US - 10
+  - DE - 03
+  - US - 11
+  - NL - 02
+  - US - 12
+  - PL - 02
+  - HK
+  - HK - 02
+  - JP
+  - JP - 02
   - KR
   - KR - 02
-  - IT - 01
-  - SG - 01
-  - FI - 01
+  - IT
+  - IT - 02
+  - DE - 01
+  - LT - 01
 rules:
 - GEOSITE,CN,DIRECT
 - GEOIP,CN,DIRECT
