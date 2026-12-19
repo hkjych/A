@@ -4,150 +4,180 @@ mode: rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: "DE"
-  type: http
-  server: 158.173.154.1
-  port: 9002
-  username: "null"
-  password: "null"
-  tls: true
-  sni: 158.173.154.1
-  skip-cert-verify: true
-- name: SE
+- name: ES
   type: ss
-  server: 151.247.88.54
+  server: 93.177.115.81
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: NL
-  type: vless
-  server: 164.5.225.125
-  port: 443
-  uuid: 1921f41b-3860-4a73-93c1-2d89e7b44b0b
-  tls: true
-  servername: 55661dt.nl9.hopnode.icu
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: 9e1s10bsHZ6Vj7yNyMOvwi0M-94A8REhBIOke_zJFRY
-    short-id: "e1fe01eaac657173"
 - name: US
-  type: anytls
-  server: h1.woyaosongwaimai.top
-  port: 55008
-  password: c06066fd-e1d4-4bbc-9b7d-b8933d7476c5
-  udp: true
-  sni: atlus2.jueduibupao.top
-  skip-cert-verify: true
-- name: "CA"
-  type: vless
-  server: www.visa.com.hk
-  port: 443
-  uuid: 166d4362-62c4-4ae4-a8b7-4ccfe808d360
-  tls: true
-  servername: career-dish-diamond-campbell.trycloudflare.com
-  network: ws
-  ws-opts:
-    path: /203a4e795975a9ea
-    headers:
-      Host: career-dish-diamond-campbell.trycloudflare.com
-- name: FR
   type: http
-  server: 87.98.174.157
-  port: 6103
+  server: 138.199.35.195
+  port: 9002
   username: "null"
   password: "null"
   tls: true
-  sni: 87.98.174.157
+  sni: 138.199.35.195
   skip-cert-verify: true
-- name: NL - 02
-  type: http
-  server: 84.17.47.148
-  port: 9002
-  username: "null"
-  password: None
-  tls: true
-  sni: 84.17.47.148
-  skip-cert-verify: true
-- name: CA - 02
+- name: IT
+  type: ss
+  server: 202.50.253.72
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: "CA"
   type: vmess
-  server: 178.93.212.141
+  server: 178.93.212.69
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
   tls: true
   servername: xmfhlpy.com
-- name: FR - 02
+- name: JP
   type: http
-  server: 80.15.99.54
-  port: 8090
-  tls: true
-  skip-cert-verify: true
-- name: DE - 02
-  type: http
-  server: 158.173.154.4
-  port: 9002
-  username: "null"
-  password: "null"
-  tls: true
-  skip-cert-verify: true
-- name: NL - 03
-  type: http
-  server: 84.17.47.147
-  port: 9002
-  username: "null"
-  password: "null"
-  tls: true
-  skip-cert-verify: true
-- name: DE - 03
-  type: ss
-  server: 64.204.147.252
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: NL - 04
-  type: http
-  server: 84.17.47.123
-  port: 9002
-  username: "null"
-  password: "null"
-  tls: true
-  sni: 84.17.47.123
-  skip-cert-verify: true
-- name: US - 02
-  type: http
-  server: 3.224.225.34
+  server: fan.571589.xyz
   port: 443
   tls: true
+  sni: fan.571589.xyz
   skip-cert-verify: true
-- name: US - 03
-  type: http
-  server: 24.225.10.211
+- name: TW
+  type: anytls
+  server: a54ge.df6h451rh.xin
   port: 443
-  tls: true
-  skip-cert-verify: true
-- name: FR - 03
-  type: http
-  server: 82.66.235.221
-  port: 443
-  username: "null"
-  password: "null"
-  tls: true
-  sni: 82.66.235.221
-  skip-cert-verify: true
-- name: IL
-  type: http
-  server: 62.90.77.30
-  port: 443
-  tls: true
+  password: "0324fbc29561"
+  udp: true
+  sni: docs.microsoft.com
   skip-cert-verify: true
 - name: TH
   type: socks5
-  server: 82.47.153.33
+  server: 103.13.213.185
   port: 42000
-  username: userZIsE
-  password: KsLwF8uu
+  username: usercd7b
+  password: "7b2958"
+- name: CA - 02
+  type: ss
+  server: 178.93.212.36
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: VN
+  type: socks5
+  server: 103.184.113.236
+  port: 62000
+  username: qT46DZLv
+  password: jHsK2gqs
+- name: "DE"
+  type: http
+  server: 185.44.107.166
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: US - 02
+  type: ss
+  server: 40.27.216.27
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: JP - 02
+  type: vless
+  server: 139.162.91.209
+  port: 443
+  uuid: 3bab6a50-6e9e-49b7-b3cb-35a8b698c99e
+  tls: true
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+  reality-opts:
+    public-key: BGiNsUy2Ie9RV9oeisDR6dccAOXrUJuXK-9FfN4zI0c
+    short-id: "83fcd6d1"
 - name: CA - 03
+  type: ss
+  server: 178.93.212.108
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: US - 03
+  type: ss
+  server: 76.9.109.72
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: HK
+  type: http
+  server: fan.240104.xyz
+  port: 443
+  tls: true
+  sni: fan.240104.xyz
+  skip-cert-verify: true
+- name: NL
+  type: http
+  server: 84.17.47.150
+  port: 9002
+  username: "null"
+  password: "null"
+  tls: true
+  skip-cert-verify: true
+- name: DE - 02
+  type: ss
+  server: 82.153.62.154
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: TH - 02
+  type: socks5
+  server: 82.47.154.48
+  port: 42000
+  username: userMGEj
+  password: KsySvCAP
+- name: IT - 02
+  type: ss
+  server: 202.50.253.90
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: IT - 03
+  type: http
+  server: 93.42.177.250
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: IT - 04
+  type: socks5
+  server: 69.16.157.244
+  port: 1080
+  username: ufCobhydz4Wd
+  password: JdFlrZhqHP
+- name: TH - 03
+  type: socks5
+  server: 87.81.71.89
+  port: 42000
+  username: user9353
+  password: KsIJdV2U
+- name: TW - 02
+  type: anytls
+  server: rtifgjdr.df6h451rh.xin
+  port: 443
+  password: "2902c46c8493"
+  udp: true
+  skip-cert-verify: true
+- name: DE - 03
+  type: vless
+  server: 170.62.194.102
+  port: 443
+  uuid: e9a26cdb-9557-4575-971b-49ce16f905ac
+  flow: xtls-rprx-vision
+  tls: true
+  servername: anytype.io
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: 1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A
+    short-id: "eb3f70d5c2adb308"
+- name: CA - 04
   type: vmess
   server: 178.93.212.35
   port: 1270
@@ -156,67 +186,17 @@ proxies:
   cipher: auto
   tls: true
   servername: xmfhlpy.com
-- name: CA - 04
-  type: vless
-  server: cloudflare-ech.com
-  port: 443
-  uuid: 166d4362-62c4-4ae4-a8b7-4ccfe808d360
-  tls: true
-  servername: career-dish-diamond-campbell.trycloudflare.com
-  network: ws
-  ws-opts:
-    path: /203a4e795975a9ea
-    headers:
-      Host: career-dish-diamond-campbell.trycloudflare.com
-- name: PH
-  type: socks5
-  server: 103.18.230.166
-  port: 42000
-  username: um3v8zkl
-  password: jpmqsctc
-- name: US - 04
-  type: vless
-  server: saas.sin.fan
-  port: 443
-  uuid: 474562b1-efd0-48db-a751-fb34d034da5f
-  tls: true
-  servername: c882303c.fortitude.ccwu.cc
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: c882303c.fortitude.ccwu.cc
-- name: HK
-  type: socks5
-  server: 47.242.19.215
-  port: 8899
-  username: admin
-  password: admin
-- name: HK - 02
-  type: http
-  server: fan.240104.xyz
-  port: 443
-  tls: true
-  sni: fan.240104.xyz
-  skip-cert-verify: true
-- name: JP
-  type: socks5
-  server: 101.36.104.46
-  port: 10808
-- name: JP - 02
-  type: socks5
-  server: 101.36.104.239
-  port: 10808
 - name: KR
   type: socks5
   server: 121.169.46.116
   port: 1090
+  username: Og==
+  password: Og%253D%253D
 - name: KR - 02
   type: socks5
-  server: 183.106.215.208
-  port: 1080
+  server: 121.169.46.116
+  port: 1090
+  username: VDJjbE0wUWxNMFE2VDJjbE0wUWxNMFE9Og==
 - name: SG
   type: socks5
   server: 66.80.2.252
@@ -229,71 +209,145 @@ proxies:
   port: 443
   tls: true
   skip-cert-verify: true
-- name: PL - 01
+- name: DE - 01
   type: vless
-  server: 188.132.174.143
+  server: 170.62.194.104
   port: 443
-  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+  uuid: e9a26cdb-9557-4575-971b-49ce16f905ac
   udp: true
   network: tcp
   flow: xtls-rprx-vision
   tls: true
-  servername: c739cet.pl6.hopnode.icu
-  client-fingerprint: firefox
+  servername: anytype.io
+  client-fingerprint: chrome
   reality-opts:
-    public-key: KacNsEOTNhsYhKkrscOSYyaMTpauvoIgUUx9KKDS-GI
-    short-id: "4fe1be6dc5eb3a59"
-- name: DE - 01
+    public-key: 1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A
+    short-id: "eb3f70d5c2adb308"
+- name: CH - 01
   type: vless
-  server: api2.safebridge.ir
-  port: 8443
-  uuid: 9955847f-fa71-4179-8123-1a30c275f51a
+  server: 82.153.233.70
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   udp: true
-  network: ws
+  network: tcp
+  flow: xtls-rprx-vision
   tls: true
-  servername: uk.safebridge.ir
-  client-fingerprint: random
-  ws-opts:
-    path: /
-    headers:
-      Host: uk.safebridge.ir
+  servername: cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: CH - 02
+  type: vless
+  server: 82.153.233.25
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: DE - 06
+  type: vless
+  server: 170.62.194.101
+  port: 443
+  uuid: e9a26cdb-9557-4575-971b-49ce16f905ac
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  servername: anytype.io
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A
+    short-id: "eb3f70d5c2adb308"
+- name: SE - 03
+  type: vless
+  server: 151.247.88.61
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: SE - 01
+  type: vless
+  server: 151.247.88.88
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: US - 01
+  type: vless
+  server: 176.126.194.25
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
 proxy-groups:
 - name: 选择出口
   type: select
   proxies:
   - DIRECT
-  - "DE"
-  - SE
-  - NL
+  - ES
   - US
+  - IT
   - "CA"
-  - FR
-  - NL - 02
-  - CA - 02
-  - FR - 02
-  - DE - 02
-  - NL - 03
-  - DE - 03
-  - NL - 04
-  - US - 02
-  - US - 03
-  - FR - 03
-  - IL
-  - TH
-  - CA - 03
-  - CA - 04
-  - PH
-  - US - 04
-  - HK
-  - HK - 02
   - JP
+  - TW
+  - TH
+  - CA - 02
+  - VN
+  - "DE"
+  - US - 02
   - JP - 02
+  - CA - 03
+  - US - 03
+  - HK
+  - NL
+  - DE - 02
+  - TH - 02
+  - IT - 02
+  - IT - 03
+  - IT - 04
+  - TH - 03
+  - TW - 02
+  - DE - 03
+  - CA - 04
   - KR
   - KR - 02
   - SG
   - SG - 02
-  - PL - 01
   - DE - 01
+  - CH - 01
+  - CH - 02
+  - DE - 06
+  - SE - 03
+  - SE - 01
+  - US - 01
 rules:
 - GEOSITE,CN,DIRECT
 - GEOIP,CN,DIRECT
