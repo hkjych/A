@@ -1,0 +1,300 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+external-controller: 127.0.0.1:9090
+proxies:
+- name: "DE"
+  type: http
+  server: 158.173.154.1
+  port: 9002
+  username: "null"
+  password: "null"
+  tls: true
+  sni: 158.173.154.1
+  skip-cert-verify: true
+- name: SE
+  type: ss
+  server: 151.247.88.54
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: NL
+  type: vless
+  server: 164.5.225.125
+  port: 443
+  uuid: 1921f41b-3860-4a73-93c1-2d89e7b44b0b
+  tls: true
+  servername: 55661dt.nl9.hopnode.icu
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 9e1s10bsHZ6Vj7yNyMOvwi0M-94A8REhBIOke_zJFRY
+    short-id: "e1fe01eaac657173"
+- name: US
+  type: anytls
+  server: h1.woyaosongwaimai.top
+  port: 55008
+  password: c06066fd-e1d4-4bbc-9b7d-b8933d7476c5
+  udp: true
+  sni: atlus2.jueduibupao.top
+  skip-cert-verify: true
+- name: "CA"
+  type: vless
+  server: www.visa.com.hk
+  port: 443
+  uuid: 166d4362-62c4-4ae4-a8b7-4ccfe808d360
+  tls: true
+  servername: career-dish-diamond-campbell.trycloudflare.com
+  network: ws
+  ws-opts:
+    path: /203a4e795975a9ea
+    headers:
+      Host: career-dish-diamond-campbell.trycloudflare.com
+- name: FR
+  type: http
+  server: 87.98.174.157
+  port: 6103
+  username: "null"
+  password: "null"
+  tls: true
+  sni: 87.98.174.157
+  skip-cert-verify: true
+- name: NL - 02
+  type: http
+  server: 84.17.47.148
+  port: 9002
+  username: "null"
+  password: None
+  tls: true
+  sni: 84.17.47.148
+  skip-cert-verify: true
+- name: CA - 02
+  type: vmess
+  server: 178.93.212.141
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+- name: FR - 02
+  type: http
+  server: 80.15.99.54
+  port: 8090
+  tls: true
+  skip-cert-verify: true
+- name: DE - 02
+  type: http
+  server: 158.173.154.4
+  port: 9002
+  username: "null"
+  password: "null"
+  tls: true
+  skip-cert-verify: true
+- name: NL - 03
+  type: http
+  server: 84.17.47.147
+  port: 9002
+  username: "null"
+  password: "null"
+  tls: true
+  skip-cert-verify: true
+- name: DE - 03
+  type: ss
+  server: 64.204.147.252
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: NL - 04
+  type: http
+  server: 84.17.47.123
+  port: 9002
+  username: "null"
+  password: "null"
+  tls: true
+  sni: 84.17.47.123
+  skip-cert-verify: true
+- name: US - 02
+  type: http
+  server: 3.224.225.34
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: US - 03
+  type: http
+  server: 24.225.10.211
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: FR - 03
+  type: http
+  server: 82.66.235.221
+  port: 443
+  username: "null"
+  password: "null"
+  tls: true
+  sni: 82.66.235.221
+  skip-cert-verify: true
+- name: IL
+  type: http
+  server: 62.90.77.30
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: TH
+  type: socks5
+  server: 82.47.153.33
+  port: 42000
+  username: userZIsE
+  password: KsLwF8uu
+- name: CA - 03
+  type: vmess
+  server: 178.93.212.35
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+- name: CA - 04
+  type: vless
+  server: cloudflare-ech.com
+  port: 443
+  uuid: 166d4362-62c4-4ae4-a8b7-4ccfe808d360
+  tls: true
+  servername: career-dish-diamond-campbell.trycloudflare.com
+  network: ws
+  ws-opts:
+    path: /203a4e795975a9ea
+    headers:
+      Host: career-dish-diamond-campbell.trycloudflare.com
+- name: PH
+  type: socks5
+  server: 103.18.230.166
+  port: 42000
+  username: um3v8zkl
+  password: jpmqsctc
+- name: US - 04
+  type: vless
+  server: saas.sin.fan
+  port: 443
+  uuid: 474562b1-efd0-48db-a751-fb34d034da5f
+  tls: true
+  servername: c882303c.fortitude.ccwu.cc
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: c882303c.fortitude.ccwu.cc
+- name: HK
+  type: socks5
+  server: 47.242.19.215
+  port: 8899
+  username: admin
+  password: admin
+- name: HK - 02
+  type: http
+  server: fan.240104.xyz
+  port: 443
+  tls: true
+  sni: fan.240104.xyz
+  skip-cert-verify: true
+- name: JP
+  type: socks5
+  server: 101.36.104.46
+  port: 10808
+- name: JP - 02
+  type: socks5
+  server: 101.36.104.239
+  port: 10808
+- name: KR
+  type: socks5
+  server: 121.169.46.116
+  port: 1090
+- name: KR - 02
+  type: socks5
+  server: 183.106.215.208
+  port: 1080
+- name: SG
+  type: socks5
+  server: 66.80.2.252
+  port: 62000
+  username: usereb7d
+  password: "c0a34a"
+- name: SG - 02
+  type: http
+  server: 154.26.139.24
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: PL - 01
+  type: vless
+  server: 188.132.174.143
+  port: 443
+  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  servername: c739cet.pl6.hopnode.icu
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: KacNsEOTNhsYhKkrscOSYyaMTpauvoIgUUx9KKDS-GI
+    short-id: "4fe1be6dc5eb3a59"
+- name: DE - 01
+  type: vless
+  server: api2.safebridge.ir
+  port: 8443
+  uuid: 9955847f-fa71-4179-8123-1a30c275f51a
+  udp: true
+  network: ws
+  tls: true
+  servername: uk.safebridge.ir
+  client-fingerprint: random
+  ws-opts:
+    path: /
+    headers:
+      Host: uk.safebridge.ir
+proxy-groups:
+- name: 选择出口
+  type: select
+  proxies:
+  - DIRECT
+  - "DE"
+  - SE
+  - NL
+  - US
+  - "CA"
+  - FR
+  - NL - 02
+  - CA - 02
+  - FR - 02
+  - DE - 02
+  - NL - 03
+  - DE - 03
+  - NL - 04
+  - US - 02
+  - US - 03
+  - FR - 03
+  - IL
+  - TH
+  - CA - 03
+  - CA - 04
+  - PH
+  - US - 04
+  - HK
+  - HK - 02
+  - JP
+  - JP - 02
+  - KR
+  - KR - 02
+  - SG
+  - SG - 02
+  - PL - 01
+  - DE - 01
+rules:
+- GEOSITE,CN,DIRECT
+- GEOIP,CN,DIRECT
+- MATCH,选择出口
