@@ -4,247 +4,202 @@ mode: rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
+- name: RU
+  type: http
+  server: 178.219.43.226
+  port: 443
+  tls: true
+  skip-cert-verify: true
 - name: JP
-  type: vless
-  server: 172.105.197.24
-  port: 443
-  uuid: 81f4e114-5a60-41b5-9038-8d742380c84f
-  tls: true
-  servername: itunes.apple.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-  reality-opts:
-    public-key: EfNOl6-YAuW-WSg7Op-1YOqKZV9emIuLwH8YPhzc7ms
-    short-id: "772bef67"
-- name: PL
   type: http
-  server: 37.120.156.18
+  server: fan.587475.xyz
   port: 443
   tls: true
-  skip-cert-verify: true
-- name: "DE"
+- name: SG
   type: http
-  server: 158.173.154.4
-  port: 9002
+  server: 154.26.138.157
+  port: 443
   tls: true
   skip-cert-verify: true
 - name: JP - 02
-  type: socks5
-  server: 103.248.150.166
-  port: 42000
-  username: x0dM1dTw
-  password: ZWCdC3C1
-- name: DE - 02
   type: http
-  server: 158.173.154.1
-  port: 9002
+  server: fan.571589.xyz
+  port: 443
   tls: true
   skip-cert-verify: true
 - name: US
   type: http
-  server: 23.169.224.34
-  port: 9443
-  tls: true
-  skip-cert-verify: true
-- name: JP - 03
-  type: vless
-  server: 139.162.91.182
+  server: 38.28.193.188
   port: 443
-  uuid: b4ec7f6b-b41e-4018-9f76-19204e138db9
   tls: true
-  servername: itunes.apple.com
   skip-cert-verify: true
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-  reality-opts:
-    public-key: k0o_QkU2gSE5m1a6tWbkkZ-Z28GTj30UHW8cHWCulzU
-    short-id: "db1a5f5e"
+- name: NL
+  type: http
+  server: 84.17.47.126
+  port: 9002
+  username: "null"
+  password: "null"
+  tls: true
+  skip-cert-verify: true
+- name: CZ
+  type: http
+  server: 185.216.35.130
+  port: 443
+  tls: true
+  skip-cert-verify: true
 - name: US - 02
   type: http
-  server: 137.175.22.84
+  server: 20.42.108.114
   port: 443
   tls: true
   skip-cert-verify: true
 - name: US - 03
   type: http
-  server: fan.365747.xyz
-  port: 443
-  username: "null"
-  password: "null"
+  server: 138.199.35.198
+  port: 9002
   tls: true
-  sni: fan.365747.xyz
   skip-cert-verify: true
+- name: TH
+  type: socks5
+  server: 82.47.152.95
+  port: 42000
+  username: userLjVB
+  password: Ks4Iab43
+- name: SG - 02
+  type: http
+  server: 154.26.138.236
+  port: 443
+  tls: true
+  sni: 154.26.138.236
+  skip-cert-verify: true
+- name: JP - 03
+  type: http
+  server: 18.182.134.122
+  port: 443
+  tls: true
+  sni: 18.182.134.122
+  skip-cert-verify: true
+- name: "DE"
+  type: http
+  server: 158.173.154.3
+  port: 9002
+  tls: true
+  sni: 158.173.154.3
+  skip-cert-verify: true
+- name: TH - 02
+  type: socks5
+  server: 87.83.236.186
+  port: 62000
+  username: ks8783236c597
+  password: -D3s0GRfhYcd9Z4vaBy04ina
 - name: US - 04
   type: http
-  server: 138.199.35.205
+  server: 138.199.35.210
   port: 9002
   username: "null"
   password: "null"
   tls: true
   skip-cert-verify: true
-- name: HK
-  type: vless
-  server: spacex.com
+- name: DE - 02
+  type: http
+  server: 176.94.74.21
   port: 443
-  uuid: cced2d3b-9840-4579-a6b3-5de365f3bf50
   tls: true
-  servername: wallweb6.pages.dev
+  sni: 176.94.74.21
+  skip-cert-verify: true
+- name: VN
+  type: socks5
+  server: 103.184.113.84
+  port: 62000
+  username: qT46DZLv
+  password: jHsK2gqs
+- name: SG - 03
+  type: http
+  server: 154.26.139.23
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: JP - 04
+  type: http
+  server: jpgmo101-cdn-route.couldflare-cdn.com
+  port: 443
+  username: mrwdfNTD8M79LCukCieldrqZWqs=
+  password: exaxgqkKkd0TAMrCxeonWg==
+  tls: true
+  skip-cert-verify: true
+- name: DE - 03
+  type: http
+  server: 158.173.154.3
+  port: 9002
+  username: "null"
+  password: "null"
+  tls: true
+  sni: 158.173.154.3
+  skip-cert-verify: true
+- name: GB
+  type: http
+  server: 37.120.233.50
+  port: 443
+  tls: true
+  sni: 37.120.233.50
+  skip-cert-verify: true
+- name: SG - 04
+  type: http
+  server: 154.26.138.249
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: HU
+  type: http
+  server: 146.70.203.18
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: AU
+  type: http
+  server: 103.62.50.130
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: HK
+  type: socks5
+  server: 2.26.204.46
+  port: 31003
+  username: socks
+  password: pLBgZ2mOWDopvTI6CUWu5ZkI
+- name: HK - 02
+  type: socks5
+  server: 8.210.222.7
+  port: 6666
+  username: "6666"
+  password: "6666"
+- name: KR
+  type: socks5
+  server: 183.106.215.208
+  port: 1080
+- name: JP - 05
+  type: vless
+  server: www.visa.com.hk
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  tls: true
+  servername: xx.jimobenpao.com
   client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /
     headers:
-      Host: wallweb6.pages.dev
-- name: KH
-  type: socks5
-  server: 111.118.152.207
-  port: 1080
-- name: US - 05
-  type: http
-  server: 137.175.22.89
-  port: 443
-  tls: true
-  sni: 137.175.22.89
-  skip-cert-verify: true
-- name: US - 06
-  type: http
-  server: 138.199.35.197
-  port: 9002
-  username: "null"
-  password: None
-  tls: true
-  skip-cert-verify: true
-- name: US - 07
-  type: http
-  server: 138.199.35.197
-  port: 9002
-  tls: true
-  sni: 138.199.35.197
-  skip-cert-verify: true
-- name: GB
-  type: vless
-  server: 194.147.173.117
-  port: 443
-  uuid: fda89998-7e9a-4494-857a-cd0d00661b58
-  tls: true
-  servername: uk1.connectsuite.org
-  client-fingerprint: chrome
+      Host: xx.jimobenpao.com
+- name: CN
+  type: vmess
+  server: 120.48.133.162
+  port: 10086
+  uuid: 6ff08aee-7083-4ba1-a454-4555cde8dc18
+  alterId: 0
+  cipher: auto
   network: ws
   ws-opts:
-    path: /cdn-cgi/ws
-    headers:
-      Host: uk1.connectsuite.org
-- name: US - 08
-  type: http
-  server: 138.199.35.212
-  port: 9002
-  tls: true
-  sni: 138.199.35.212
-  skip-cert-verify: true
-- name: US - 09
-  type: http
-  server: 138.199.35.204
-  port: 9002
-  tls: true
-  sni: 138.199.35.204
-  skip-cert-verify: true
-- name: CH
-  type: http
-  server: 169.150.197.247
-  port: 9443
-  tls: true
-  skip-cert-verify: true
-- name: "EE"
-  type: http
-  server: 95.153.32.2
-  port: 9443
-  tls: true
-  sni: 95.153.32.2
-  skip-cert-verify: true
-- name: US - 10
-  type: http
-  server: 138.199.35.217
-  port: 9002
-  username: "null"
-  password: None
-  tls: true
-  skip-cert-verify: true
-- name: US - 11
-  type: http
-  server: 138.199.35.201
-  port: 9002
-  username: "null"
-  password: None
-  tls: true
-  skip-cert-verify: true
-- name: EE - 02
-  type: http
-  server: 95.153.32.2
-  port: 443
-  tls: true
-  sni: 95.153.32.2
-  skip-cert-verify: true
-- name: US - 12
-  type: http
-  server: 138.199.35.208
-  port: 9002
-  username: "null"
-  password: "null"
-  tls: true
-  skip-cert-verify: true
-- name: FR
-  type: http
-  server: 146.70.253.162
-  port: 9443
-  tls: true
-  skip-cert-verify: true
-- name: KR
-  type: socks5
-  server: 121.169.46.116
-  port: 1090
-- name: KR - 02
-  type: socks5
-  server: 183.106.215.208
-  port: 1080
-- name: SG
-  type: socks5
-  server: 66.80.2.252
-  port: 62000
-  username: usereb7d
-  password: "c0a34a"
-- name: SG - 02
-  type: http
-  server: 38.55.192.122
-  port: 443
-  tls: true
-  skip-cert-verify: true
-- name: VN
-  type: socks5
-  server: 221.133.22.195
-  port: 62000
-  username: KUs4xRXd
-  password: 480w0Yy4
-- name: ID
-  type: socks5
-  server: 203.84.138.59
-  port: 62000
-  username: 9tcjLp2W
-  password: RRWtX6XP
-- name: TH
-  type: hysteria2
-  server: hy0.kipfel.dev
-  port: 33000
-  password: 21a94b87-449a-4542-8537-af5f97599d5b
-  sni: hy0.kipfel.dev
+    path: /
 - name: TW
   type: anytls
   server: mfjh645drfj1dr6j5.df6h451rh.xin
@@ -253,117 +208,32 @@ proxies:
   udp: true
   sni: px.ads.linkedin.com
   skip-cert-verify: true
-- name: US - 35
+  client-fingerprint: chrome
+- name: US - 05
+  type: anytls
+  server: us014.fjolskylduoryggisverndar.com
+  port: 443
+  password: 01a2471c-8430-7592-81d4-f7ae9bfa2a00
+  udp: true
+  sni: us014.fjolskylduoryggisverndar.com
+  skip-cert-verify: true
+- name: FR - 03
   type: vless
-  server: 45.43.206.79
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  server: 164.138.2.35
+  port: 8443
+  uuid: 5d01aab9-4daf-4d0b-b4b7-467774895419
   udp: true
   network: tcp
   flow: xtls-rprx-vision
   tls: true
-  servername: cloudflare.com
-  client-fingerprint: random
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: US - 32
-  type: vless
-  server: 108.181.14.35
-  port: 443
-  uuid: 0c537c79-8bf2-450b-a713-6cbe938df91c
-  udp: true
-  network: tcp
-  tls: true
-  servername: www.cloudflare.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: grv-cXqC1lkiff7RHIdylDZXBFowubLzG7i9CndZjgg
-    short-id: "f31e089fd01a4285"
-- name: US - 34
-  type: vless
-  server: 188.208.49.7
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  network: tcp
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: US - 33
-  type: vless
-  server: 140.174.60.5
-  port: 443
-  uuid: 1fc77a9a-def5-4dd1-8700-d588f630190a
-  udp: true
-  network: tcp
-  tls: true
-  servername: www.cloudflare.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: yDDYTYtkbUzQX8ednwVfTzTr82b4ZyAumHxXO9rHRRI
-    short-id: "203a26ad1f416a64"
-- name: JP - 01
-  type: vless
-  server: time.is
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  udp: true
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: DE - 03
-  type: vless
-  server: de-tube-02.wl-hub.stre4m.net
-  port: 443
-  uuid: 67289a8d-0af5-40cb-84ba-8574bf65650e
-  udp: true
-  network: tcp
-  flow: xtls-rprx-vision
-  tls: true
-  servername: mother-earth.fyi
-  client-fingerprint: chrome
+  servername: apple.com
+  client-fingerprint: edge
   reality-opts:
     public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
-- name: LT - 01
+    short-id: "6ba85179e30d4fc2"
+- name: BR - 01
   type: vless
-  server: 84.32.215.27
-  port: 443
-  uuid: a5d47cbf-5cc7-4054-a4af-9db90eb080f1
-  udp: true
-  network: tcp
-  flow: xtls-rprx-vision
-  tls: true
-  servername: lt.bvps.cloud
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: U7HBZ8z_lEujP46JoRz5YmA_iKLd4Gx3TP3nG5LV7VQ
-    short-id: "8cb4b6e9719e"
-- name: TH - 12
-  type: vless
-  server: 119.59.98.52
-  port: 443
-  uuid: 64f1b1f0-6544-41c0-9ebf-c57997383b63
-  udp: true
-  network: tcp
-  tls: true
-  servername: www.cloudflare.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: bmQbCKcwi4TgSEPMOd9q0mcsvHc50R9NS3IHpHJyq3A
-    short-id: "a6d88500078b6e0e"
-- name: US - 36
-  type: vless
-  server: 216.106.176.112
+  server: 151.244.213.61
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   udp: true
@@ -380,48 +250,39 @@ proxy-groups:
   type: select
   proxies:
   - DIRECT
+  - RU
   - JP
-  - PL
-  - "DE"
+  - SG
   - JP - 02
-  - DE - 02
   - US
-  - JP - 03
+  - NL
+  - CZ
   - US - 02
   - US - 03
-  - US - 04
-  - HK
-  - KH
-  - US - 05
-  - US - 06
-  - US - 07
-  - GB
-  - US - 08
-  - US - 09
-  - CH
-  - "EE"
-  - US - 10
-  - US - 11
-  - EE - 02
-  - US - 12
-  - FR
-  - KR
-  - KR - 02
-  - SG
-  - SG - 02
-  - VN
-  - ID
   - TH
-  - TW
-  - US - 35
-  - US - 32
-  - US - 34
-  - US - 33
-  - JP - 01
+  - SG - 02
+  - JP - 03
+  - "DE"
+  - TH - 02
+  - US - 04
+  - DE - 02
+  - VN
+  - SG - 03
+  - JP - 04
   - DE - 03
-  - LT - 01
-  - TH - 12
-  - US - 36
+  - GB
+  - SG - 04
+  - HU
+  - AU
+  - HK
+  - HK - 02
+  - KR
+  - JP - 05
+  - CN
+  - TW
+  - US - 05
+  - FR - 03
+  - BR - 01
 rules:
 - GEOSITE,CN,DIRECT
 - GEOIP,CN,DIRECT
