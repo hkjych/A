@@ -5,7 +5,7 @@ proxies:
 - type: vmess
   server: 120.48.133.162
   port: 10086
-  uuid: 44e4b174-fc3d-44da-94c5-4ef12ddedd33
+  uuid: c2739007-0b45-4799-8c8f-63265965d926
   alterId: 0
   cipher: auto
   udp: true
@@ -14,35 +14,47 @@ proxies:
   ws-opts:
     path: /
   name: 8元老牌专线机场
+- type: hysteria2
+  server: 13.196.35.44
+  port: 49307
+  password: tpzxaho1n5mupwef
+  udp: true
+  sni: 3x-iu2.huanghaha.ccwu.cc
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: 44pj46y61b51vh47
+  name: 日本_Tokyo_01
 - type: ss
-  server: 130.78.27.172
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: gAw6IR1oWX52SIqv3kQJPl3pOWcBI-Z20F3YpXYsADo
+  server: 169.197.141.221
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-  name: 德国_黑森州_01
-- type: ss
-  server: a-3f5364904830.cuivert.ir
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: gAw6IR1oWX52SIqv3kQJPl3pOWcBI-Z20F3YpXYsADo
+  name: 美国_纽约州_01
+- type: vmess
+  server: 82.23.165.33
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
   udp: true
-  name: 德国_黑森州_02
-- type: vless
-  server: 95.169.5.53
-  port: 443
-  udp: true
-  uuid: 97375bf7-8692-417e-bf97-96868001d593
-  flow: xtls-rprx-vision
   tls: true
-  reality-opts:
-    public-key: WlhMv-VLz_0hZTD8Bs3cbQYeKzWRnjIvInNKC6hFMQU
-    short-id: "e04e5bd35eda1b07"
+  servername: xmfhlpy.com
+  name: 荷兰_北荷兰省_01
+- type: anytls
+  server: ip5.934618.xyz
+  port: 55001
+  password: dongtaiwang.com
+  udp: true
   client-fingerprint: chrome
-  servername: luna.llmrelay.ai
-  name: 美国_加州_01
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 1
+  sni: ip5.934618.xyz
+  skip-cert-verify: true
+  name: 法国_法兰西岛_01
 - type: hysteria
-  server: 38.174.184.195
+  server: 137.175.82.41
   port: 25674
   protocol: udp
   up: 20 Mbps
@@ -52,7 +64,34 @@ proxies:
   skip-cert-verify: true
   alpn:
   - h3
+  name: 美国_加州_01
+- type: hysteria2
+  server: 198.44.19.125
+  port: 8444
+  password: "9180a5d0c6d210deafd3"
+  udp: true
+  sni: 198-44-19-125.sslip.io
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: "f8ceea3b22c936043d4e"
   name: 美国_加州_02
+- type: ss
+  server: 38.109.228.106
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  name: 法国_Île-de-France_01
+- type: vmess
+  server: 31.56.102.33
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  name: 美国_麻萨诸塞州_01
 - type: hysteria
   server: 137.175.82.41
   port: 25671
@@ -65,30 +104,16 @@ proxies:
   alpn:
   - h3
   name: 美国_加州_03
-- type: hysteria
-  server: 137.175.82.41
-  port: 25674
-  protocol: udp
-  up: 20 Mbps
-  down: 20 Mbps
-  auth-str: dongtaiwang.com
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  name: 美国_加州_04
-- type: hysteria
-  server: 137.175.82.41
-  port: 20022
-  protocol: udp
-  up: 11 Mbps
-  down: 55 Mbps
-  auth-str: dongtaiwang.com
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  name: 美国_加州_05
+- type: vmess
+  server: 95.155.131.132
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  name: 荷兰_北荷兰省_02
 - type: hysteria
   server: 137.175.82.42
   port: 25671
@@ -100,7 +125,52 @@ proxies:
   skip-cert-verify: true
   alpn:
   - h3
+  name: 美国_加州_04
+- type: vless
+  server: static5.cnavippanel.com
+  port: 6655
+  udp: true
+  uuid: 6ca382d7-4d2d-4982-8d1b-4152e5858761
+  tls: true
+  reality-opts:
+    public-key: Tqaj1t2O6IgtkpPSv864aEteMBYI8soPDCYsaJ93BRE
+    short-id: "6ab3373ea7da156f"
+  client-fingerprint: edge
+  servername: tgju.org
+  name: 德国_萨克森自由州_01
+- type: hysteria
+  server: 204.202.24.22
+  port: 35678
+  protocol: udp
+  up: 20 Mbps
+  down: 20 Mbps
+  auth-str: dongtaiwang.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  name: 美国_加州_05
+- type: hysteria
+  server: 204.202.24.21
+  port: 35678
+  protocol: udp
+  up: 20 Mbps
+  down: 20 Mbps
+  auth-str: dongtaiwang.com
+  skip-cert-verify: true
+  alpn:
+  - h3
   name: 美国_加州_06
+- type: vmess
+  server: 38.91.100.217
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  name: 美国_纽约州_02
 - type: hysteria
   server: 137.175.82.41
   port: 25673
@@ -113,144 +183,6 @@ proxies:
   alpn:
   - h3
   name: 美国_加州_07
-- type: vless
-  server: 47.251.172.5
-  port: 443
-  udp: true
-  uuid: d37e011f-9db7-4a80-ad00-7ebdaf07a04e
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: mBXv6dcwQX-O7qOdDzP2Z5OIy84BDo_ssfQKGFKPVWs
-    short-id: "8c83497c"
-  client-fingerprint: chrome
-  servername: www.intel.com
-  name: 美国_加州_08
-- type: hysteria
-  server: 137.175.82.44
-  port: 25673
-  protocol: udp
-  up: 11 Mbps
-  down: 55 Mbps
-  auth-str: dongtaiwang.com
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  name: 美国_加州_09
-- type: hysteria
-  server: 137.175.82.42
-  port: 20022
-  protocol: udp
-  up: 20 Mbps
-  down: 20 Mbps
-  auth-str: dongtaiwang.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  name: 美国_加州_10
-- type: hysteria
-  server: 137.175.82.41
-  port: 25672
-  protocol: udp
-  up: 11 Mbps
-  down: 55 Mbps
-  auth-str: dongtaiwang.com
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  name: 美国_加州_11
-- type: hysteria
-  server: 137.175.82.41
-  port: 25674
-  protocol: udp
-  up: 20 Mbps
-  down: 20 Mbps
-  auth-str: dongtaiwang.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  name: 美国_加州_12
-- type: hysteria
-  server: 137.175.82.43
-  port: 25672
-  protocol: udp
-  up: 11 Mbps
-  down: 55 Mbps
-  auth-str: dongtaiwang.com
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  name: 美国_加州_13
-- type: vless
-  server: grs2.camellora1.ir
-  port: 80
-  udp: true
-  uuid: f45a9021-3ce4-419b-9c43-c1f1703ee168
-  encryption: mlkem768x25519plus.native.0rtt.pm7ViVtIHt3CBajw2BBghBgNIHHC8F8AWxKSOVD0eUM
-  packet-encoding: none
-  servername: grs2.camellora1.ir
-  network: http
-  http-opts:
-    path:
-    - /api/v1/stream
-    headers:
-      Host:
-      - tgju.org
-  name: 德国_萨克森自由州_01
-- type: hysteria
-  server: 137.175.82.42
-  port: 20022
-  protocol: udp
-  up: 20 Mbps
-  down: 20 Mbps
-  auth-str: dongtaiwang.com
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  name: 美国_加州_14
-- type: hysteria
-  server: 38.174.184.194
-  port: 20022
-  protocol: udp
-  up: 20 Mbps
-  down: 20 Mbps
-  auth-str: dongtaiwang.com
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  name: 美国_加州_15
-- type: vless
-  server: grs3.camellora1.ir
-  port: 80
-  udp: true
-  uuid: f45a9021-3ce4-419b-9c43-c1f1703ee168
-  encryption: mlkem768x25519plus.native.0rtt.pm7ViVtIHt3CBajw2BBghBgNIHHC8F8AWxKSOVD0eUM
-  packet-encoding: none
-  servername: grs3.camellora1.ir
-  network: http
-  http-opts:
-    path:
-    - /api/v1/stream
-    headers:
-      Host:
-      - tgju.org
-  name: 德国_萨克森自由州_02
-- type: hysteria
-  server: 137.175.82.43
-  port: 25672
-  protocol: udp
-  up: 11 Mbps
-  down: 55 Mbps
-  auth-str: dongtaiwang.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  name: 美国_加州_16
 - type: hysteria
   server: 137.175.82.41
   port: 45678
@@ -262,120 +194,22 @@ proxies:
   skip-cert-verify: true
   alpn:
   - h3
-  name: 美国_加州_17
+  name: 美国_加州_08
 - type: hysteria
-  server: 137.175.82.41
-  port: 25671
-  protocol: udp
-  up: 11 Mbps
-  down: 55 Mbps
-  auth-str: dongtaiwang.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  name: 美国_加州_18
-- type: hysteria
-  server: 137.175.82.43
+  server: 137.175.82.42
   port: 20022
   protocol: udp
   up: 20 Mbps
   down: 20 Mbps
   auth-str: dongtaiwang.com
+  sni: bing.com
   skip-cert-verify: true
   alpn:
   - h3
-  name: 美国_加州_19
-- type: vless
-  server: 50.7.41.78
-  port: 443
-  udp: true
-  uuid: b8268b48-dc57-44b7-9c27-c1baa65329af
-  packet-encoding: none
-  tls: true
-  reality-opts:
-    public-key: 7eBcYafWQgihIs2N94IwsLESV3GKZvS-ODPduBx5mAM
-    short-id: "b89bbfb5ea84da89"
-  client-fingerprint: chrome
-  servername: cloudflarestatus.com
-  network: xhttp
-  xhttp-opts:
-    path: /account/verify
-    host: cloudflarestatus.com
-  name: 荷兰_北荷兰省_01
-- type: vless
-  server: 201.24.113.15
-  port: 7443
-  udp: true
-  uuid: 69d4ab17-6127-4dd2-a5da-b583f29c1993
-  tls: true
-  servername: rockdash113.argonaft2.online
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /api
-    headers:
-      Host: rockdash113.argonaft2.online
-  name: 俄罗斯联邦_Moscow_01
-- type: vless
-  server: starling.antiviruses.cc
-  port: 443
-  udp: true
-  uuid: 9079c417-1540-4e4f-b405-e63aa4df7842
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: JAnDjHKuc2biWdqqXD9nPtARVsR2oJ8DgqpTljhcfUM
-    short-id: "5483a67ef2a63f1a"
-  client-fingerprint: firefox
-  servername: starling.antiviruses.cc
-  name: 俄罗斯联邦_Moscow_02
+  name: 美国_加州_09
 - type: hysteria
-  server: 204.202.24.22
-  port: 35678
-  protocol: udp
-  up: 20 Mbps
-  down: 20 Mbps
-  auth-str: dongtaiwang.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  name: 美国_加州_20
-- type: hysteria
-  server: 204.202.24.21
-  port: 35678
-  protocol: udp
-  up: 20 Mbps
-  down: 20 Mbps
-  auth-str: dongtaiwang.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  name: 美国_加州_21
-- type: hysteria
-  server: 204.202.24.20
-  port: 35678
-  protocol: udp
-  up: 100 Mbps
-  down: 100 Mbps
-  auth-str: dongtaiwang.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  name: 美国_加州_22
-- type: hysteria
-  server: 204.202.24.20
-  port: 35678
-  protocol: udp
-  up: 100 Mbps
-  down: 100 Mbps
-  auth-str: dongtaiwang.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  name: 美国_加州_23
-- type: hysteria
-  server: 38.6.222.131
-  port: 11008
+  server: 137.175.82.41
+  port: 20022
   protocol: udp
   up: 11 Mbps
   down: 55 Mbps
@@ -384,10 +218,10 @@ proxies:
   skip-cert-verify: true
   alpn:
   - h3
-  name: 美国_加州_24
+  name: 美国_加州_10
 - type: hysteria
-  server: 38.6.222.132
-  port: 11008
+  server: 137.175.82.44
+  port: 25673
   protocol: udp
   up: 11 Mbps
   down: 55 Mbps
@@ -396,35 +230,139 @@ proxies:
   skip-cert-verify: true
   alpn:
   - h3
-  name: 美国_加州_25
+  name: 美国_加州_11
 - type: hysteria
-  server: 62.210.70.191
-  port: 24667
+  server: 38.174.184.195
+  port: 25674
+  protocol: udp
+  up: 20 Mbps
+  down: 20 Mbps
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  name: 美国_加州_12
+- type: vmess
+  server: 82.22.99.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  name: 保加利亚_Sofia-Capital_01
+- type: hysteria
+  server: 137.175.82.41
+  port: 25672
   protocol: udp
   up: 11 Mbps
   down: 55 Mbps
   auth-str: dongtaiwang.com
+  sni: bing.com
   skip-cert-verify: true
   alpn:
   - h3
-  name: 法国_法兰西岛_01
+  name: 美国_加州_13
 - type: vless
-  server: 87.82.61.124
+  server: 207.210.103.16
   port: 52014
   udp: true
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   flow: xtls-rprx-vision
-  packet-encoding: xudp
   tls: true
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
   client-fingerprint: random
   servername: cloudflare.com
-  name: 英国_英格兰_01
+  name: 美国_加州_14
+- type: vless
+  server: 185.126.66.103
+  port: 8444
+  udp: true
+  uuid: 68e18236-7c1d-4649-b7a1-34a530e50b16
+  packet-encoding: xudp
+  tls: true
+  servername: ru-366-72e2.tunel-to-russia.site
+  client-fingerprint: firefox
+  alpn:
+  - h2
+  - http/1.1
+  network: xhttp
+  xhttp-opts:
+    path: /xh
+    host: ru-366-72e2.tunel-to-russia.site
+    mode: auto
+  name: 拉脱维亚_Riga_01
+- type: vless
+  server: 177.202.71.170
+  port: 443
+  udp: true
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 0pHfu_qLUW9ZwWoc-XD86zA3eunem5_xCptVmBs3lTA
+    short-id: "58b281371fb21d07"
+  client-fingerprint: firefox
+  servername: plcdn-a1.msemse.ru
+  skip-cert-verify: true
+  name: 波兰_Mazovia_01
+- type: vless
+  server: 180.131.145.30
+  port: 443
+  udp: true
+  uuid: 53bda1a6-82d2-44e1-a1fe-47b9065e96bc
+  flow: xtls-rprx-vision
+  packet-encoding: xudp
+  tls: true
+  reality-opts:
+    public-key: Pq9IZOCAjF_TuwdqVoGTr0pbZkCsMdhLoFb7P0PtjS4
+    short-id: "1357c0a9ac12743a"
+  client-fingerprint: firefox
+  servername: www.cloudflare.com
+  name: 美国_纽约州_03
+- type: vless
+  server: 95.155.131.115
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  name: 荷兰_北荷兰省_03
 - type: hysteria
-  server: 62.210.70.191
-  port: 33221
+  server: 204.202.24.20
+  port: 35678
+  protocol: udp
+  up: 100 Mbps
+  down: 100 Mbps
+  auth-str: dongtaiwang.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  name: 美国_加州_15
+- type: hysteria
+  server: 38.174.184.194
+  port: 20022
+  protocol: udp
+  up: 20 Mbps
+  down: 20 Mbps
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  name: 美国_加州_16
+- type: hysteria
+  server: 137.175.82.43
+  port: 25672
   protocol: udp
   up: 11 Mbps
   down: 55 Mbps
@@ -433,36 +371,34 @@ proxies:
   skip-cert-verify: true
   alpn:
   - h3
-  name: 法国_法兰西岛_02
+  name: 美国_加州_17
 - type: vless
-  server: 8.210.92.38
+  server: 31.70.206.203
   port: 443
   udp: true
-  uuid: 4fc9dc3d-0d57-49e7-9bc0-e323165241bf
+  uuid: cb50423e-92a1-4afb-b767-8bd6bc435b67
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: vhu6gifBQ8-hRzW1gqKFkEXDlQbf6Ex8kKj1FcxhmzA
-    short-id: "d78318845237d9a9"
-  client-fingerprint: chrome
-  servername: www.ebay.com
-  name: 香港_中西區_01
-- type: vmess
-  server: guanwang.awsno.com
+    public-key: k9BuzZPnzofDcPTaa7ROHNIc9ww2jy3tLAJ04GuKvAQ
+    short-id: "c44bcdb731f12c41"
+  client-fingerprint: safari
+  servername: storage.yandexcloud.net
+  name: 德国_北莱茵-威斯特法伦_01
+- type: vless
+  server: 18.239.83.186
   port: 443
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  alterId: 0
-  cipher: auto
   udp: true
+  uuid: 3021ba56-3ed4-40b4-93a1-d5f4cee3d119
   tls: true
-  servername: guanwang.awsno.com
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /hls/cctv5phd.m3u8
-    headers:
-      Host: guanwang.awsno.com
-  name: 美国_新泽西州_01
+  servername: uk.marzex-special.sbs
+  client-fingerprint: chrome
+  alpn:
+  - h3
+  network: xhttp
+  xhttp-opts:
+    path: /
+  name: 荷兰_北荷兰省_04
 - type: vmess
   server: 188.114.99.137
   port: 443
@@ -479,6 +415,160 @@ proxies:
     headers:
       Host: guanwang.awsno.com
   name: 美国_哥伦比亚特区_01
+- type: hysteria
+  server: 38.6.222.132
+  port: 11008
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  name: 美国_加州_18
+- type: vless
+  server: 18.239.83.102
+  port: 443
+  udp: true
+  uuid: 3021ba56-3ed4-40b4-93a1-d5f4cee3d119
+  tls: true
+  servername: uk.marzex-special.sbs
+  client-fingerprint: chrome
+  alpn:
+  - h3
+  network: xhttp
+  xhttp-opts:
+    path: /
+  name: 荷兰_北荷兰省_05
+- type: vless
+  server: 18.239.83.214
+  port: 443
+  udp: true
+  uuid: 3021ba56-3ed4-40b4-93a1-d5f4cee3d119
+  tls: true
+  servername: uk.marzex-special.sbs
+  client-fingerprint: chrome
+  alpn:
+  - h3
+  network: xhttp
+  xhttp-opts:
+    path: /
+  name: 荷兰_北荷兰省_06
+- type: hysteria
+  server: 38.6.222.131
+  port: 11008
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  name: 美国_加州_19
+- type: vless
+  server: 18.239.83.57
+  port: 443
+  udp: true
+  uuid: 3021ba56-3ed4-40b4-93a1-d5f4cee3d119
+  tls: true
+  servername: uk.marzex-special.sbs
+  client-fingerprint: chrome
+  alpn:
+  - h3
+  network: xhttp
+  xhttp-opts:
+    path: /
+  name: 荷兰_北荷兰省_07
+- type: vless
+  server: 201.24.113.15
+  port: 7443
+  udp: true
+  uuid: 69d4ab17-6127-4dd2-a5da-b583f29c1993
+  tls: true
+  servername: rockdash113.argonaft2.online
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /api
+    headers:
+      Host: rockdash113.argonaft2.online
+  name: 俄罗斯联邦_Moscow_01
+- type: vmess
+  server: guanwang.awsno.com
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: guanwang.awsno.com
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
+  name: 美国_新泽西州_01
+- type: vless
+  server: 18.239.83.88
+  port: 443
+  udp: true
+  uuid: 3021ba56-3ed4-40b4-93a1-d5f4cee3d119
+  tls: true
+  servername: uk.marzex-special.sbs
+  client-fingerprint: chrome
+  alpn:
+  - h3
+  network: xhttp
+  xhttp-opts:
+    path: /
+  name: 荷兰_北荷兰省_08
+- type: vless
+  server: 18.239.83.168
+  port: 443
+  udp: true
+  uuid: 3021ba56-3ed4-40b4-93a1-d5f4cee3d119
+  tls: true
+  servername: uk.marzex-special.sbs
+  client-fingerprint: chrome
+  alpn:
+  - h3
+  network: xhttp
+  xhttp-opts:
+    path: /
+  name: 荷兰_北荷兰省_09
+- type: vmess
+  server: 172.67.190.164
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: guanwang.awsno.com
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
+  name: 美国_新泽西州_02
+- type: vless
+  server: 18.239.83.225
+  port: 443
+  udp: true
+  uuid: 3021ba56-3ed4-40b4-93a1-d5f4cee3d119
+  tls: true
+  servername: uk.marzex-special.sbs
+  client-fingerprint: chrome
+  alpn:
+  - h3
+  network: xhttp
+  xhttp-opts:
+    path: /
+  name: 荷兰_北荷兰省_10
 - type: vmess
   server: 172.67.190.164
   port: 443
@@ -494,65 +584,87 @@ proxies:
     path: /hls/cctv5phd.m3u8
     headers:
       Host: guanwang.awsno.com
-  name: 美国_新泽西州_02
+  name: 美国_新泽西州_03
 - type: vless
-  server: 8.217.1.203
-  port: 8443
+  server: 38.91.100.217
+  port: 52014
   udp: true
-  uuid: 8b17beac-b143-447d-aa68-14cbb121a602
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  packet-encoding: xudp
+  tls: true
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+  client-fingerprint: random
+  servername: cloudflare.com
+  name: 美国_纽约州_04
+- type: vless
+  server: 95.155.131.115
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: 74P0QFvaK6B13rHsxR_t0lqRlg4YLuORD4VaHr5Jd38
-    short-id: "0bf55f64"
-  client-fingerprint: chrome
-  servername: www.apple.com
-  name: 香港_Kowloon_01
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+  client-fingerprint: random
+  servername: cloudflare.com
+  name: 荷兰_北荷兰省_11
 proxy-groups:
 - name: PROXY
   type: select
   proxies:
   - 8元老牌专线机场
-  - 德国_黑森州_01
-  - 德国_黑森州_02
+  - 日本_Tokyo_01
+  - 美国_纽约州_01
+  - 荷兰_北荷兰省_01
+  - 法国_法兰西岛_01
   - 美国_加州_01
   - 美国_加州_02
+  - 法国_Île-de-France_01
+  - 美国_麻萨诸塞州_01
   - 美国_加州_03
+  - 荷兰_北荷兰省_02
   - 美国_加州_04
+  - 德国_萨克森自由州_01
   - 美国_加州_05
   - 美国_加州_06
+  - 美国_纽约州_02
   - 美国_加州_07
   - 美国_加州_08
   - 美国_加州_09
   - 美国_加州_10
   - 美国_加州_11
   - 美国_加州_12
+  - 保加利亚_Sofia-Capital_01
   - 美国_加州_13
-  - 德国_萨克森自由州_01
   - 美国_加州_14
+  - 拉脱维亚_Riga_01
+  - 波兰_Mazovia_01
+  - 美国_纽约州_03
+  - 荷兰_北荷兰省_03
   - 美国_加州_15
-  - 德国_萨克森自由州_02
   - 美国_加州_16
   - 美国_加州_17
-  - 美国_加州_18
-  - 美国_加州_19
-  - 荷兰_北荷兰省_01
-  - 俄罗斯联邦_Moscow_01
-  - 俄罗斯联邦_Moscow_02
-  - 美国_加州_20
-  - 美国_加州_21
-  - 美国_加州_22
-  - 美国_加州_23
-  - 美国_加州_24
-  - 美国_加州_25
-  - 法国_法兰西岛_01
-  - 英国_英格兰_01
-  - 法国_法兰西岛_02
-  - 香港_中西區_01
-  - 美国_新泽西州_01
+  - 德国_北莱茵-威斯特法伦_01
+  - 荷兰_北荷兰省_04
   - 美国_哥伦比亚特区_01
+  - 美国_加州_18
+  - 荷兰_北荷兰省_05
+  - 荷兰_北荷兰省_06
+  - 美国_加州_19
+  - 荷兰_北荷兰省_07
+  - 俄罗斯联邦_Moscow_01
+  - 美国_新泽西州_01
+  - 荷兰_北荷兰省_08
+  - 荷兰_北荷兰省_09
   - 美国_新泽西州_02
-  - 香港_Kowloon_01
+  - 荷兰_北荷兰省_10
+  - 美国_新泽西州_03
+  - 美国_纽约州_04
+  - 荷兰_北荷兰省_11
   - DIRECT
 rules:
 - MATCH,PROXY
