@@ -4,68 +4,157 @@ mode: rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
+- name: PL
+  type: vless
+  server: 177.202.71.170
+  port: 443
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
+  flow: xtls-rprx-vision
+  tls: true
+  servername: plcdn-a1.msemse.ru
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: 0pHfu_qLUW9ZwWoc-XD86zA3eunem5_xCptVmBs3lTA
+    short-id: "58b281371fb21d07"
+- name: JP
+  type: http
+  server: fan.571589.xyz
+  port: 443
+  tls: true
+  sni: fan.571589.xyz
+  skip-cert-verify: true
 - name: US
   type: http
-  server: 184.188.139.2
-  port: 8090
-  tls: true
-  skip-cert-verify: true
-- name: "DE"
-  type: http
-  server: 158.173.154.4
+  server: 138.199.35.215
   port: 9002
   username: "null"
   password: "null"
   tls: true
-  sni: 158.173.154.4
+  sni: 138.199.35.215
   skip-cert-verify: true
-- name: GB
+- name: SG
   type: http
-  server: 206.189.118.214
+  server: 43.160.239.37
   port: 443
-  username: testuser1
-  password: "e4b72b531a2d10900519"
   tls: true
-  sni: 206.189.118.214
+  sni: 43.160.239.37
   skip-cert-verify: true
-- name: BR
+- name: NL
   type: http
-  server: 134.65.17.77
-  port: 443
-  username: "null"
-  password: "null"
-  tls: true
-  sni: 134.65.17.77
-  skip-cert-verify: true
-- name: DE - 02
-  type: http
-  server: 158.173.154.5
+  server: 84.17.47.149
   port: 9002
   tls: true
-  sni: 158.173.154.5
   skip-cert-verify: true
-- name: VN
-  type: socks5
-  server: 103.184.113.164
-  port: 62000
-  username: qT46DZLv
-  password: jHsK2gqs
-- name: TH
-  type: socks5
-  server: 102.129.139.97
-  port: 42000
-  username: 6ymFhLgB
-  password: wJEDdr08
 - name: US - 02
   type: http
-  server: 138.199.35.206
+  server: 138.199.35.201
+  port: 9002
+  username: "null"
+  password: "null"
+  tls: true
+  skip-cert-verify: true
+- name: FR
+  type: http
+  server: 82.66.235.221
+  port: 443
+  username: "null"
+  password: "null"
+  tls: true
+  sni: 82.66.235.221
+  skip-cert-verify: true
+- name: US - 03
+  type: http
+  server: 138.199.35.202
   port: 9002
   username: "null"
   password: None
   tls: true
-  sni: 138.199.35.206
   skip-cert-verify: true
-- name: NL
+- name: FR - 02
+  type: http
+  server: 31.32.19.111
+  port: 8081
+  tls: true
+  sni: 31.32.19.111
+  skip-cert-verify: true
+- name: SG - 02
+  type: http
+  server: 149.88.99.209
+  port: 9443
+  tls: true
+  skip-cert-verify: true
+- name: TW
+  type: http
+  server: tw4-cdn-route.couldflare-cdn.com
+  port: 443
+  username: mrwdfNTD8M79LCukCieldrqZWqs=
+  password: exaxgqkKkd0TAMrCxeonWg==
+  tls: true
+  sni: tw4-cdn-route.couldflare-cdn.com
+- name: SG - 03
+  type: http
+  server: 185.250.38.135
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: NL - 02
+  type: http
+  server: 89.150.35.94
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: US - 04
+  type: vless
+  server: 129.153.122.50
+  port: 443
+  uuid: 71358559-2d34-4ba3-b58e-39d2509e5638
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.microsoft.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: vIB_-3lWrSG46k_L85Wwd2lsq8Mlgu7pticguMqKjjY
+    short-id: "d38c896e2b8f946d"
+- name: NL - 03
+  type: http
+  server: 103.97.88.154
+  port: 443
+  username: "null"
+  password: "null"
+  tls: true
+  skip-cert-verify: true
+- name: US - 05
+  type: http
+  server: 138.199.35.210
+  port: 9002
+  username: "null"
+  password: "null"
+  tls: true
+  skip-cert-verify: true
+- name: NL - 04
+  type: http
+  server: 82.196.9.7
+  port: 443
+  username: testuser1
+  password: "e4b72b531a2d10900519"
+  tls: true
+  sni: 82.196.9.7
+  skip-cert-verify: true
+- name: "DE"
+  type: socks5
+  server: 161.35.70.249
+  port: 1080
+- name: US - 06
+  type: http
+  server: 162.243.146.243
+  port: 443
+  username: testuser1
+  password: "e4b72b531a2d10900519"
+  tls: true
+  sni: a2f392f3.acsnet.co
+  skip-cert-verify: true
+- name: NL - 05
   type: http
   server: 185.140.209.235
   port: 443
@@ -74,135 +163,6 @@ proxies:
   tls: true
   sni: 185.140.209.235
   skip-cert-verify: true
-- name: US - 03
-  type: http
-  server: 138.199.35.217
-  port: 9002
-  tls: true
-  sni: 138.199.35.217
-  skip-cert-verify: true
-- name: GB - 02
-  type: http
-  server: 206.189.118.214
-  port: 443
-  username: testuser1
-  password: "e4b72b531a2d10900519"
-  tls: true
-  sni: cebd76d6.acsnet.co
-  skip-cert-verify: true
-- name: TH - 02
-  type: socks5
-  server: 104.234.70.136
-  port: 42000
-  username: rnt2L4XO
-  password: KT5hiU8o
-- name: NL - 02
-  type: ss
-  server: a-3f5364904830.cuivert.ir
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: gAw6IR1oWX52SIqv3kQJPl3pOWcBI-Z20F3YpXYsADo
-- name: CN
-  type: vmess
-  server: 120.48.133.162
-  port: 10086
-  uuid: 44e4b174-fc3d-44da-94c5-4ef12ddedd33
-  alterId: 0
-  cipher: auto
-  network: ws
-  ws-opts:
-    path: /
-- name: NL - 03
-  type: http
-  server: 51.159.225.196
-  port: 23856
-  username: "null"
-  password: "null"
-  tls: true
-  skip-cert-verify: true
-- name: NL - 04
-  type: http
-  server: 89.150.35.94
-  port: 443
-  tls: true
-  sni: 89.150.35.94
-  skip-cert-verify: true
-- name: SG
-  type: http
-  server: 154.26.139.29
-  port: 443
-  tls: true
-  skip-cert-verify: true
-- name: SG - 02
-  type: http
-  server: 154.26.138.253
-  port: 443
-  tls: true
-  sni: 154.26.138.253
-  skip-cert-verify: true
-- name: SG - 03
-  type: http
-  server: 154.26.138.166
-  port: 443
-  tls: true
-  skip-cert-verify: true
-- name: NL - 05
-  type: http
-  server: 84.17.47.147
-  port: 9002
-  tls: true
-  sni: 84.17.47.147
-  skip-cert-verify: true
-- name: SG - 04
-  type: http
-  server: 154.26.138.233
-  port: 443
-  tls: true
-  skip-cert-verify: true
-- name: GB - 03
-  type: http
-  server: 185.163.110.194
-  port: 443
-  tls: true
-  skip-cert-verify: true
-- name: NL - 06
-  type: http
-  server: 84.17.47.124
-  port: 9002
-  tls: true
-  sni: 84.17.47.124
-  skip-cert-verify: true
-- name: US - 04
-  type: http
-  server: 138.199.35.217
-  port: 9002
-  tls: true
-  skip-cert-verify: true
-- name: SG - 05
-  type: http
-  server: 194.233.73.140
-  port: 443
-  tls: true
-  sni: 194.233.73.140
-  skip-cert-verify: true
-- name: HK
-  type: hysteria2
-  server: 209.9.200.190
-  port: 443
-  password: 4d4a9fc5-d64f-48d2-b77d-abfefc674640
-  skip-cert-verify: true
-- name: HK - 02
-  type: socks5
-  server: 8.210.157.145
-  port: 6666
-  username: "6666"
-  password: "6666"
-- name: JP
-  type: socks5
-  server: 103.248.150.238
-  port: 42000
-  username: tB4vN7qP
-  password: J5rM2xL9
 - name: JP - 02
   type: http
   server: jpgmo102-cdn-route.couldflare-cdn.com
@@ -210,36 +170,79 @@ proxies:
   username: mrwdfNTD8M79LCukCieldrqZWqs=
   password: exaxgqkKkd0TAMrCxeonWg==
   tls: true
+  sni: jpgmo102-cdn-route.couldflare-cdn.com
+  skip-cert-verify: true
+- name: US - 07
+  type: http
+  server: 24.225.10.211
+  port: 443
+  tls: true
+  sni: 24.225.10.211
+  skip-cert-verify: true
+- name: PL - 02
+  type: http
+  server: 151.115.54.133
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: NL - 06
+  type: vless
+  server: 95.155.131.115
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: NL - 07
+  type: http
+  server: 51.159.225.196
+  port: 23856
+  tls: true
+  skip-cert-verify: true
+- name: HK
+  type: socks5
+  server: 47.242.19.215
+  port: 8899
+  username: admin
+  password: admin
+- name: HK - 02
+  type: socks5
+  server: 8.217.208.190
+  port: 3060
+  username: "123"
+  password: "123"
 - name: KR
   type: socks5
   server: 183.106.215.208
   port: 1080
-- name: BR - 01
-  type: vless
-  server: 151.243.137.69
+- name: ID
+  type: http
+  server: 103.86.117.202
   port: 443
-  uuid: 93cd0a98-d0f4-4d4b-87af-e026bdf3d131
-  udp: true
-  network: tcp
-  flow: xtls-rprx-vision
   tls: true
-  servername: www.ubuntu.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: N4ym-y5_K6P6Uza5pW9G7EORhpWce4glDJ_T4uI72BI
-    short-id: "6e2db02bd362b772"
-- name: LV - 01
-  type: vless
-  server: 31.76.104.19
-  port: 2083
-  uuid: c41d4411-a8d7-4ac4-83ed-4f0398f171ed
-  udp: true
-  network: ws
-  tls: true
-  servername: onecloudstream.com
-  client-fingerprint: firefox
-  ws-opts:
-    path: /vless-ws
+  skip-cert-verify: true
+- name: ID - 02
+  type: socks5
+  server: 203.84.138.59
+  port: 62000
+  username: 9tcjLp2W
+  password: RRWtX6XP
+- name: NL - 08
+  type: ss
+  server: a-3f5364904830.cuivert.ir
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: gAw6IR1oWX52SIqv3kQJPl3pOWcBI-Z20F3YpXYsADo
+- name: DE - 02
+  type: ss
+  server: 34.247.66.20
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: c/bwraFtXztWMXYr2+1fnF6F3sfTZSITFRjMt7P1upY=
 - name: GB - 01
   type: vless
   server: 201.24.113.15
@@ -259,38 +262,38 @@ proxy-groups:
   type: select
   proxies:
   - DIRECT
+  - PL
+  - JP
   - US
-  - "DE"
-  - GB
-  - BR
-  - DE - 02
-  - VN
-  - TH
-  - US - 02
-  - NL
-  - US - 03
-  - GB - 02
-  - TH - 02
-  - NL - 02
-  - CN
-  - NL - 03
-  - NL - 04
   - SG
+  - NL
+  - US - 02
+  - FR
+  - US - 03
+  - FR - 02
   - SG - 02
+  - TW
   - SG - 03
-  - NL - 05
-  - SG - 04
-  - GB - 03
-  - NL - 06
+  - NL - 02
   - US - 04
-  - SG - 05
+  - NL - 03
+  - US - 05
+  - NL - 04
+  - "DE"
+  - US - 06
+  - NL - 05
+  - JP - 02
+  - US - 07
+  - PL - 02
+  - NL - 06
+  - NL - 07
   - HK
   - HK - 02
-  - JP
-  - JP - 02
   - KR
-  - BR - 01
-  - LV - 01
+  - ID
+  - ID - 02
+  - NL - 08
+  - DE - 02
   - GB - 01
 rules:
 - GEOSITE,CN,DIRECT
